@@ -1,0 +1,49 @@
+@use '../abstracts/breakpoints' as bp;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--tag-height);
+  padding: 0 10px;
+  border-radius: var(--radius-tag);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--urgent,
+  &--joint {
+    color: var(--color-white);
+  }
+
+  &--urgent {
+    background-color: var(--color-urgent);
+  }
+
+  &--joint {
+    background-color: var(--color-accent-turquoise-strong);
+  }
+
+  &--info {
+    background-color: var(--color-surface-cream);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+  }
+
+  &--large {
+    font-size: var(--font-size-sm);
+
+    @media (min-width: bp.$tablet-min) {
+      height: auto;
+      padding: var(--space-1) var(--space-3);
+      font-size: 1rem;
+    }
+  }
+}
+
+.gender-icon {
+  color: var(--color-accent-turquoise);
+
+  &--female {
+    color: var(--color-gender-female);
+  }
+}

@@ -3,3 +3,20 @@
   border-radius: var(--radius-media);
   object-fit: cover;
 }
+
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-text-muted);
+  font-size: 2.5rem;
+}
+
+.media-badges {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
