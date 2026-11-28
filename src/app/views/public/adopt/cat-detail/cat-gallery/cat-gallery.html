@@ -1,0 +1,73 @@
+<div class="gallery__main">
+  @if (current(); as photo) {
+    <img
+      class="gallery__photo"
+      [src]="photo.src"
+      [alt]="photo.alt"
+      [attr.width]="photoWidth"
+      [attr.height]="photoHeight"
+      loading="eager"
+      fetchpriority="high"
+    />
+  } @else {
+    <span class="media-placeholder" aria-hidden="true">
+      <i class="fa-solid fa-paw"></i>
+    </span>
+  }
+
+  @if (isUrgent() || isJointAdoption()) {
+    <div class="media-badges">
+      @if (isUrgent()) {
+        <span class="tag tag--urgent tag--large">{{ urgentLabel }}</span>
+      }
+      @if (isJointAdoption()) {
+        <span class="tag tag--joint tag--large">{{ jointAdoptionLabel }}</span>
+      }
+    </div>
+  }
+</div>
+
+@if (photos().length > 1) {
+  <div class="gallery__nav">
+    <button
+      type="button"
+      class="gallery__arrow"
+      aria-label="Foto anterior"
+      (click)="show(active() - 1)"
+    >
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+
+    <ul class="gallery__thumbs" role="list">
+      @for (photo of photos(); track $index) {
+        <li>
+          <button
+            #thumb
+            type="button"
+            class="gallery__thumb"
+            [attr.aria-label]="'Veure la foto ' + ($index + 1)"
+            [attr.aria-current]="$index === active() ? 'true' : null"
+            (click)="show($index)"
+          >
+            <img
+              [src]="photo.src"
+              alt=""
+              [attr.width]="thumbWidth"
+              [attr.height]="thumbHeight"
+              loading="lazy"
+            />
+          </button>
+        </li>
+      }
+    </ul>
+
+    <button
+      type="button"
+      class="gallery__arrow"
+      aria-label="Foto següent"
+      (click)="show(active() + 1)"
+    >
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+}

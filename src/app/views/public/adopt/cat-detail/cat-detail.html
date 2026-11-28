@@ -1,0 +1,117 @@
+@if (cat(); as cat) {
+  <div class="cat-detail">
+    <div class="cat-detail__top">
+      <app-breadcrumb [items]="breadcrumb()" />
+
+      <section
+        class="cat-detail__hero"
+        [class.cat-detail__hero--photo-base]="!cat.pairedCat && cat.images.length > 1"
+        aria-labelledby="cat-name"
+      >
+        <app-cat-gallery
+          [images]="cat.images"
+          [isUrgent]="cat.isUrgent"
+          [isJointAdoption]="cat.pairedCat !== null"
+        />
+
+        <div class="cat-detail__info">
+          <div class="cat-detail__heading">
+            <h1 id="cat-name" tabindex="-1">{{ cat.name }}</h1>
+            <dl class="cat-detail__facts">
+              <div>
+                <dt>Sexe</dt>
+                <dd>
+                  <i
+                    class="gender-icon fa-solid"
+                    [class.fa-venus]="cat.gender === 'female'"
+                    [class.fa-mars]="cat.gender === 'male'"
+                    [class.gender-icon--female]="cat.gender === 'female'"
+                    aria-hidden="true"
+                  ></i>
+                  {{ genderLabels[cat.gender] }}
+                </dd>
+              </div>
+              <div>
+                <dt>Edat</dt>
+                <dd>{{ cat.ageLabel }}</dd>
+              </div>
+            </dl>
+          </div>
+
+          @if (tags().length) {
+            <ul class="cat-detail__tags" role="list" aria-label="Caràcter i compatibilitat">
+              @for (tag of tags(); track tag) {
+                <li class="tag tag--info tag--large">{{ tag }}</li>
+              }
+            </ul>
+          }
+
+          <a class="cat-detail__adopt btn btn--primary" [routerLink]="[]" fragment="sollicitud">
+            Adoptar
+          </a>
+
+          @if (cat.pairedCat; as pairedCat) {
+            <app-paired-cat [cat]="pairedCat" />
+          }
+
+          <div class="cat-detail__cost">
+            <div class="cat-detail__cost-total">
+              <p class="cat-detail__label">Cost de l'adopció</p>
+              <p class="cat-detail__amount">{{ cost() }}</p>
+            </div>
+            <p class="cat-detail__cost-info">{{ costInfo }}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="cat-detail__content">
+      <section class="cat-detail__text" aria-labelledby="cat-story">
+        <h2 id="cat-story">Història</h2>
+        <p>{{ cat.story }}</p>
+      </section>
+
+      <section class="cat-detail__text" aria-labelledby="cat-health">
+        <h2 id="cat-health">Salut</h2>
+        <p>{{ cat.healthStatus }}</p>
+        @if (healthChecks().length) {
+          <ul class="cat-detail__health" role="list">
+            @for (check of healthChecks(); track check) {
+              <li>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                {{ check }}
+              </li>
+            }
+          </ul>
+        }
+
+        @if (cat.specialNeeds) {
+          <div class="cat-detail__text cat-detail__special-needs">
+            <h3>Necessitats especials</h3>
+            <p>{{ cat.specialNeeds }}</p>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+} @else if (result() === 'not-found') {
+  <div class="cat-detail cat-detail--message">
+    <h1 tabindex="-1">Aquest gat ja no està disponible</h1>
+    <p>Potser ja ha trobat una llar. Descobreix els altres gats que busquen família.</p>
+    <a class="btn btn--primary" [routerLink]="catalogPath">Veure els gats en adopció</a>
+  </div>
+} @else if (result() === 'error') {
+  <div class="cat-detail cat-detail--message">
+    <h1 tabindex="-1">No s'ha pogut carregar el gat</h1>
+    <p>Torna-ho a provar d'aquí a una estona.</p>
+    <button type="button" class="btn btn--secondary" (click)="retry()">Reintentar</button>
+  </div>
+} @else {
+  <div class="cat-detail" aria-busy="true">
+    <h1 class="visually-hidden" tabindex="-1">Carregant el gat…</h1>
+    <div class="cat-detail__loading">
+      <span class="cat-detail__placeholder"></span>
+      <span class="cat-detail__placeholder"></span>
+    </div>
+  </div>
+}

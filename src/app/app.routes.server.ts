@@ -47,7 +47,7 @@ export const serverRoutes: ServerRoute[] = [
   },
   {
     path: 'adopta/gats-adopcio/:slug',
-    renderMode: RenderMode.Client,
+    renderMode: RenderMode.Server,
   },
   {
     path: 'admin/cats/create',

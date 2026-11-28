@@ -20,63 +20,72 @@ export const routes: Routes = [
       },
       {
         path: 'adopta/gats-adopcio/:slug',
-        title: 'Fitxa del gat | Sa Gatonera',
-        data: { title: 'Fitxa del gat' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        title: 'Gats en adopció | Sa Gatonera',
+        loadComponent: () =>
+          import('./views/public/adopt/cat-detail/cat-detail').then((m) => m.CatDetail),
       },
       {
         path: 'adopta/troba-el-teu-company',
         title: 'Troba el teu company de vida | Sa Gatonera',
         data: { title: 'Troba el teu company de vida' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'adopta/proces-adopcio',
         title: "Procés d'adopció | Sa Gatonera",
         data: { title: "Procés d'adopció" },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'adopta/condicions-adopcio',
         title: "Condicions d'adopció | Sa Gatonera",
         data: { title: "Condicions d'adopció" },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'collabora',
         title: 'Col·labora | Sa Gatonera',
         data: { title: 'Col·labora' },
-        loadComponent: () => import('./views/public/collaborate/collaborate').then((m) => m.CollaboratePage),
+        loadComponent: () =>
+          import('./views/public/collaborate/collaborate').then((m) => m.CollaboratePage),
       },
       {
         path: 'actualitat',
         title: 'Actualitat | Sa Gatonera',
         data: { title: 'Actualitat' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'sobre-nosaltres',
         title: 'Sobre nosaltres | Sa Gatonera',
         data: { title: 'Sobre nosaltres' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'contacte',
         title: 'Contacte | Sa Gatonera',
         data: { title: 'Contacte' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'avis-legal',
         title: 'Avís legal | Sa Gatonera',
         data: { title: 'Avís legal' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'politica-privacitat',
         title: 'Política de privacitat | Sa Gatonera',
         data: { title: 'Política de privacitat' },
-        loadComponent: () => import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () =>
+          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
     ],
   },

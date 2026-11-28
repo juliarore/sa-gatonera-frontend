@@ -1,0 +1,108 @@
+@use '../../../../../../styles/abstracts/breakpoints' as bp;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+}
+
+.gallery {
+  &__main {
+    position: relative;
+    aspect-ratio: 636 / 500;
+    overflow: hidden;
+    border: 1px solid var(--color-border-cream);
+    border-radius: var(--radius-media);
+    background-color: var(--color-surface-gray);
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__nav {
+    display: flex;
+    height: var(--gallery-nav-height);
+    align-items: center;
+    gap: var(--space-4);
+
+    @include bp.below-tablet {
+      gap: var(--space-2);
+    }
+  }
+
+  &__arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--size-touch);
+    height: var(--size-touch);
+    padding: 0;
+    border: 1px solid var(--color-border-cream);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--color-surface-cream);
+    }
+  }
+
+  &__thumbs {
+    --thumbs-visible: 4;
+    --thumbs-gap: var(--space-4);
+
+    display: flex;
+    flex: 1;
+    gap: var(--thumbs-gap);
+    min-width: 0;
+    margin: calc(-1 * var(--space-1));
+    padding: var(--space-1);
+    overflow-x: auto;
+    list-style: none;
+
+    > li {
+      flex: none;
+      width: calc((100% - (var(--thumbs-visible) - 1) * var(--thumbs-gap)) / var(--thumbs-visible));
+    }
+
+    @include bp.below-tablet {
+      --thumbs-visible: 3;
+      --thumbs-gap: var(--space-1);
+
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__thumb {
+    display: block;
+    width: 100%;
+    height: var(--gallery-nav-height);
+    aspect-ratio: 102 / 90;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border-cream);
+    border-radius: var(--radius-media);
+    background-color: var(--color-surface-gray);
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      border-color: var(--color-primary);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
