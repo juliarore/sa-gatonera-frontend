@@ -11,18 +11,18 @@
         decoding="async"
       />
     } @else {
-      <span class="cat-card__placeholder" aria-hidden="true">
+      <span class="media-placeholder" aria-hidden="true">
         <i class="fa-solid fa-paw"></i>
       </span>
     }
 
     @if (isUrgent() || isJointAdoption()) {
-      <div class="cat-card__badges">
+      <div class="media-badges">
         @if (isUrgent()) {
-          <span class="cat-card__tag cat-card__tag--urgent">{{ urgentLabel }}</span>
+          <span class="tag tag--urgent">{{ urgentLabel }}</span>
         }
         @if (isJointAdoption()) {
-          <span class="cat-card__tag cat-card__tag--joint">{{ jointAdoptionLabel }}</span>
+          <span class="tag tag--joint">{{ jointAdoptionLabel }}</span>
         }
       </div>
     }
@@ -33,10 +33,10 @@
       <h3 class="cat-card__name">{{ name() }}</h3>
       <p class="cat-card__meta">
         <i
-          class="cat-card__gender fa-solid"
+          class="gender-icon fa-solid"
           [class.fa-venus]="gender() === 'female'"
           [class.fa-mars]="gender() === 'male'"
-          [class.cat-card__gender--female]="gender() === 'female'"
+          [class.gender-icon--female]="gender() === 'female'"
           aria-hidden="true"
         ></i>
         {{ genderLabels[gender()] }} | {{ age() }}
@@ -64,6 +64,6 @@
 
 <ng-template #tagItems>
   @for (tag of tags(); track tag) {
-    <li class="cat-card__tag cat-card__tag--info">{{ tag }}</li>
+    <li class="tag tag--info">{{ tag }}</li>
   }
 </ng-template>

@@ -7,12 +7,8 @@ import {
   input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  COMPATIBILITY_TAG_LABELS,
-  GENDER_LABELS,
-  JOINT_ADOPTION_LABEL,
-  URGENT_LABEL,
-} from '../../cats/cat.constants';
+import { GENDER_LABELS, JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../cats/cat.constants';
+import { catTags } from '../../cats/cat-tags';
 import { CatCharacteristic, CatGender, Compatibility } from '../../cats/cat.models';
 
 export interface CatCardImage {
@@ -50,13 +46,12 @@ export class CatCard {
   protected readonly imageWidth = IMAGE_WIDTH;
   protected readonly imageHeight = IMAGE_HEIGHT;
 
-  protected readonly tags = computed(() => {
-    const compatibility = [
-      this.compatibleWithCats() === 'yes' && COMPATIBILITY_TAG_LABELS.compatibleWithCats,
-      this.compatibleWithDogs() === 'yes' && COMPATIBILITY_TAG_LABELS.compatibleWithDogs,
-      this.compatibleWithChildren() === 'yes' && COMPATIBILITY_TAG_LABELS.compatibleWithChildren,
-    ].filter((label) => label !== false);
-
-    return [...compatibility, ...this.characteristics().map(({ label }) => label)];
-  });
+  protected readonly tags = computed(() =>
+    catTags({
+      compatibleWithCats: this.compatibleWithCats(),
+      compatibleWithDogs: this.compatibleWithDogs(),
+      compatibleWithChildren: this.compatibleWithChildren(),
+      characteristics: this.characteristics(),
+    }),
+  );
 }

@@ -6,7 +6,6 @@
 }
 
 .cat-card {
-  --tag-height: 28px;
   --tag-rows: 2;
 
   position: relative;
@@ -39,53 +38,6 @@
     object-fit: cover;
   }
 
-  &__placeholder {
-    display: grid;
-    place-items: center;
-    height: 100%;
-    color: var(--color-text-muted);
-    font-size: 2.5rem;
-  }
-
-  &__badges {
-    position: absolute;
-    top: var(--space-4);
-    left: var(--space-4);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  &__tag {
-    display: inline-flex;
-    align-items: center;
-    height: var(--tag-height);
-    padding: 0 10px;
-    border-radius: var(--radius-tag);
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
-
-    &--urgent,
-    &--joint {
-      color: var(--color-white);
-    }
-
-    &--urgent {
-      background-color: var(--color-urgent);
-    }
-
-    &--joint {
-      background-color: var(--color-accent-turquoise-strong);
-    }
-
-    &--info {
-      background-color: var(--color-surface-cream);
-      font-size: var(--font-size-sm);
-      font-weight: 400;
-    }
-  }
-
   &__body {
     display: flex;
     flex: 1;
@@ -108,14 +60,6 @@
     gap: 6px;
     margin: 0;
     line-height: 1.25;
-  }
-
-  &__gender {
-    color: var(--color-accent-turquoise);
-
-    &--female {
-      color: var(--color-gender-female);
-    }
   }
 
   &__tags {

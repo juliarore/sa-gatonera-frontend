@@ -28,6 +28,35 @@ export interface PublicCat {
   coverImageAlt: string | null;
 }
 
+export interface PublicCatImage {
+  url: string;
+  alt: string;
+}
+
+export type PublicPairedCat = Pick<PublicCat, 'slug' | 'name' | 'gender' | 'coverImageUrl'>;
+
+export interface PublicCatDetail extends Pick<
+  PublicCat,
+  | 'slug'
+  | 'name'
+  | 'gender'
+  | 'ageLabel'
+  | 'isUrgent'
+  | 'compatibleWithCats'
+  | 'compatibleWithDogs'
+  | 'compatibleWithChildren'
+  | 'characteristics'
+> {
+  story: string;
+  specialNeeds: string | null;
+  healthStatus: string;
+  vaccinated: boolean;
+  sterilized: boolean;
+  images: PublicCatImage[];
+  adoptionCost: number;
+  pairedCat: PublicPairedCat | null;
+}
+
 export interface PublicCatsPage {
   items: PublicCat[];
   total: number;
@@ -79,5 +108,11 @@ export class PublicCatsService {
 
   getFeaturedCats(): Observable<PublicCat[]> {
     return this.http.get<PublicCat[]>(`${this.url}/featured`);
+  }
+
+  getCat(slug: string): Observable<PublicCatDetail> {
+    return this.http.get<PublicCatDetail>(`${this.url}/${encodeURIComponent(slug)}`, {
+      transferCache: false,
+    });
   }
 }
