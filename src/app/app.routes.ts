@@ -117,10 +117,22 @@ export const routes: Routes = [
         loadComponent: () => import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
       },
       {
-        path: 'requests',
+        path: 'adoption-requests',
         title: "Sol·licituds d'adopció | Sa Gatonera",
         data: { title: "Sol·licituds d'adopció" },
-        loadComponent: () => import('./views/admin/requests/requests').then((m) => m.Requests),
+        loadComponent: () =>
+          import('./views/admin/adoption-requests/adoption-requests').then(
+            (m) => m.AdoptionRequests,
+          ),
+      },
+      {
+        path: 'adoption-requests/:id',
+        title: 'Detall de la sol·licitud | Sa Gatonera',
+        data: { title: 'Detall de la sol·licitud' },
+        loadComponent: () =>
+          import('./views/admin/adoption-request-detail/adoption-request-detail').then(
+            (m) => m.AdoptionRequestDetail,
+          ),
       },
       {
         path: 'news',

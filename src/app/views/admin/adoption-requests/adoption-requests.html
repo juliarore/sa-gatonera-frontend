@@ -1,0 +1,192 @@
+<header class="page-header">
+  <div>
+    <h1 class="page-header__title" #heading>{{ text.title }}</h1>
+    <p class="page-header__subtitle">{{ text.subtitle }}</p>
+  </div>
+</header>
+
+<app-status-notice [notice]="notice()" (closed)="closeNotice()" (expired)="notice.set(null)" />
+
+<section class="card" aria-labelledby="filters-title">
+  <h2 class="card__title" id="filters-title">{{ listText.filtersTitle }}</h2>
+  <div class="filters">
+    <div class="filters__controls">
+      <div class="field field--search">
+        <label class="visually-hidden" for="adoption-requests-search">{{ text.searchLabel }}</label>
+        <i class="fa-solid fa-magnifying-glass field__icon" aria-hidden="true"></i>
+        <input
+          id="adoption-requests-search"
+          class="control control--with-icon"
+          [class.control--active]="state().search"
+          type="search"
+          autocomplete="off"
+          [placeholder]="text.searchLabel"
+          [value]="searchDraft()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label class="visually-hidden" for="adoption-requests-status">{{ text.statusLabel }}</label>
+        <select
+          id="adoption-requests-status"
+          class="control"
+          [class.control--active]="state().status"
+          (change)="onStatusChange($event)"
+        >
+          <option value="" [selected]="state().status === ''">{{ listText.allStatuses }}</option>
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value" [selected]="state().status === option.value">
+              {{ option.label }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="link-button"
+      [style.visibility]="hasFilters() ? null : 'hidden'"
+      (click)="clearFilters()"
+    >
+      {{ listText.clearFilters }}
+    </button>
+  </div>
+</section>
+
+<section class="card card--table" aria-labelledby="adoption-requests-title">
+  <div class="card__header">
+    <h2 class="card__title" id="adoption-requests-title">{{ text.tableTitle }}</h2>
+    <p class="card__meta" aria-live="polite">
+      @if (requestsPage(); as result) {
+        {{ listText.records(result.total) }} · {{ sortSummary() }}
+      }
+    </p>
+  </div>
+
+  @if (loading()) {
+    <p class="state" role="status">{{ text.loading }}</p>
+  } @else if (error()) {
+    <div class="state" role="alert">
+      <p>{{ text.error }}</p>
+      <button type="button" class="btn btn--secondary btn--auto-width" (click)="load()">
+        {{ adminText.retry }}
+      </button>
+    </div>
+  } @else if (requestsPage(); as result) {
+    @if (result.items.length === 0) {
+      <p class="state" role="status">{{ hasFilters() ? text.emptyFiltered : text.empty }}</p>
+    } @else {
+      <div
+        class="table-wrapper"
+        role="region"
+        aria-labelledby="adoption-requests-title"
+        tabindex="0"
+      >
+        <table class="table">
+          <caption class="visually-hidden">
+            {{
+              text.caption
+            }}
+          </caption>
+          <thead>
+            <tr>
+              @for (column of columns; track column.header) {
+                @if (column.sort; as sort) {
+                  <th scope="col" [attr.aria-sort]="ariaSort(sort)">
+                    <button type="button" class="table__sort" (click)="sortBy(sort)">
+                      {{ column.header }}
+                      <i
+                        class="fa-solid"
+                        [class]="{
+                          'fa-sort': ariaSort(sort) === 'none',
+                          'fa-sort-up': ariaSort(sort) === 'ascending',
+                          'fa-sort-down': ariaSort(sort) === 'descending',
+                        }"
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  </th>
+                } @else {
+                  <th scope="col">{{ column.header }}</th>
+                }
+              }
+              <th scope="col">{{ listText.actions }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (request of result.items; track request.id) {
+              <tr>
+                <th scope="row">
+                  <a class="table__link" [routerLink]="['/admin/adoption-requests', request.id]"
+                    >#{{ request.referenceNumber }}</a
+                  >
+                </th>
+                <td>
+                  <a class="table__cat" [routerLink]="['/admin/cats', request.cat.id]">{{
+                    request.cat.name
+                  }}</a>
+                </td>
+                <td>{{ request.firstName }} {{ request.lastName }}</td>
+                <td>
+                  <p>{{ request.email }}</p>
+                  <p class="table__detail">{{ request.phone }}</p>
+                </td>
+                <td class="table__date">{{ request.createdAt }}</td>
+                <td>
+                  <span class="pill pill--{{ request.status }}">{{
+                    statusLabels[request.status]
+                  }}</span>
+                </td>
+                <td>
+                  <div class="actions">
+                    <a
+                      class="btn-icon"
+                      [routerLink]="['/admin/adoption-requests', request.id]"
+                      [queryParams]="{ edit: true }"
+                      [attr.aria-label]="text.editFor(request.referenceNumber)"
+                    >
+                      <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-icon btn-icon--danger"
+                      [attr.aria-label]="deleteText.actionFor(request.referenceNumber)"
+                      (click)="deleteTarget.set(request)"
+                    >
+                      <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="card__footer">
+        <p class="card__meta">
+          {{ listText.showing(shown().first, shown().last, result.total, text.noun) }}
+        </p>
+        <app-pagination
+          [page]="result.page"
+          [totalPages]="result.totalPages"
+          [links]="false"
+          (pageChange)="goToPage($event)"
+        />
+      </footer>
+    }
+  }
+</section>
+
+@if (deleteTarget(); as target) {
+  <app-delete-dialog
+    [question]="deleteText.question(target.referenceNumber)"
+    [errorMessage]="deleteText.error"
+    [action]="deleteRequest"
+    (deleted)="afterDelete(deleteText.deleted)"
+    (gone)="afterDelete(deleteText.gone)"
+    (cancelled)="deleteTarget.set(null)"
+  />
+}

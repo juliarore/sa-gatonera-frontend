@@ -1,0 +1,26 @@
+@use '../../../../styles/abstracts/admin';
+
+@include admin.list;
+
+.table {
+  th,
+  td {
+    padding-inline: var(--space-4);
+  }
+
+  &__link {
+    @include admin.quiet-link;
+  }
+
+  &__cat {
+    color: inherit;
+  }
+
+  &__date {
+    white-space: nowrap;
+  }
+
+  &__detail {
+    @include admin.help-text;
+  }
+}

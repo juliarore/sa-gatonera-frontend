@@ -1,0 +1,258 @@
+<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="saved.set(null)" />
+
+<a class="back-link" routerLink="/admin/adoption-requests">
+  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+  <span class="back-link__text">{{ text.backToList }}</span>
+</a>
+
+@if (loading()) {
+  <p class="state" role="status">{{ text.loading }}</p>
+} @else if (notFound()) {
+  <div class="state" role="alert">
+    <p>{{ text.notFound }}</p>
+    <a class="btn btn--secondary" routerLink="/admin/adoption-requests">{{ text.backToList }}</a>
+  </div>
+} @else if (error()) {
+  <div class="state" role="alert">
+    <p>{{ text.error }}</p>
+    <button type="button" class="btn btn--secondary" (click)="reload()">
+      {{ adminText.retry }}
+    </button>
+  </div>
+} @else if (request(); as request) {
+  <h1 #heading>{{ adoptionRequestTitle(request.referenceNumber) }}</h1>
+
+  <div class="sections adoption-request-layout">
+    <section class="card adoption-request-layout__applicant" aria-labelledby="applicant-title">
+      <div class="card__header">
+        <h2 class="card__title" id="applicant-title">{{ text.applicant.title }}</h2>
+      </div>
+      <dl class="details">
+        <div class="details__row">
+          <dt>{{ text.applicant.firstName }}</dt>
+          <dd>{{ request.firstName }}</dd>
+        </div>
+        @if (request.lastName) {
+          <div class="details__row">
+            <dt>{{ text.applicant.lastName }}</dt>
+            <dd>{{ request.lastName }}</dd>
+          </div>
+        }
+        <div class="details__row">
+          <dt>{{ text.applicant.email }}</dt>
+          <dd>
+            <a class="details__link" [href]="'mailto:' + request.email">{{ request.email }}</a>
+          </dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.applicant.phone }}</dt>
+          <dd>
+            <a class="details__link" [href]="'tel:' + request.phone">{{ request.phone }}</a>
+          </dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.applicant.postalCode }}</dt>
+          <dd>{{ request.postalCode }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.applicant.town }}</dt>
+          <dd>{{ request.town }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.applicant.privacy }}</dt>
+          <dd>{{ text.applicant.privacyAccepted(request.privacyAcceptedAt) }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card adoption-request-layout__summary" aria-labelledby="summary-title">
+      <div class="card__header">
+        <h2 class="card__title" id="summary-title">{{ text.summary.title }}</h2>
+        @if (!editing()) {
+          <div class="card__actions">
+            <button #editButton type="button" class="btn btn--secondary" (click)="startEdit()">
+              <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+              {{ adminText.edit }}
+            </button>
+            <button
+              type="button"
+              class="btn btn--secondary btn--danger"
+              [attr.aria-label]="deleteText.actionFor(request.referenceNumber)"
+              (click)="deleting.set(true)"
+            >
+              <i class="fa-solid fa-trash" aria-hidden="true"></i>
+              {{ deleteText.confirm }}
+            </button>
+          </div>
+        }
+      </div>
+
+      <ng-template #facts>
+        <div class="details__row">
+          <dt>{{ text.summary.cat }}</dt>
+          <dd>
+            <ul class="paired-cat">
+              <li>
+                <a class="paired-cat__link" [routerLink]="['/admin/cats', request.cat.id]">{{
+                  request.cat.name
+                }}</a>
+              </li>
+            </ul>
+          </dd>
+        </div>
+        @if (request.pairedCat; as pairedCat) {
+          <div class="details__row">
+            <dt>{{ jointAdoptionLabel }}</dt>
+            <dd>
+              <ul class="paired-cat">
+                <li>
+                  <a class="paired-cat__link" [routerLink]="['/admin/cats', pairedCat.id]">{{
+                    pairedCat.name
+                  }}</a>
+                </li>
+              </ul>
+            </dd>
+          </div>
+        }
+        <div class="details__row">
+          <dt>{{ text.createdAt }}</dt>
+          <dd>{{ request.createdAt }}</dd>
+        </div>
+      </ng-template>
+
+      @if (editing()) {
+        <form class="summary-form" novalidate [formGroup]="form" (ngSubmit)="save()">
+          <div class="field">
+            <label class="field__label" for="adoption-request-status">{{
+              text.summary.status
+            }}</label>
+            <select
+              #statusSelect
+              id="adoption-request-status"
+              class="control"
+              formControlName="status"
+              aria-describedby="adoption-request-status-help"
+            >
+              @for (option of statusOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+            <p class="field__help" id="adoption-request-status-help">
+              {{ statusDescriptions[form.controls.status.value] }}
+            </p>
+          </div>
+          <dl class="details">
+            <ng-container [ngTemplateOutlet]="facts" />
+          </dl>
+          <div class="field">
+            <label class="field__label" for="adoption-request-notes">{{
+              text.summary.notes
+            }}</label>
+            <textarea
+              id="adoption-request-notes"
+              class="control control--textarea"
+              rows="5"
+              formControlName="internalNotes"
+              [attr.aria-invalid]="notesTooLong() ? 'true' : null"
+              [attr.aria-describedby]="notesTooLong() ? 'adoption-request-notes-error' : null"
+            ></textarea>
+            @if (notesTooLong()) {
+              <p class="form-field__error" id="adoption-request-notes-error">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                {{ text.summary.notesTooLong }}
+              </p>
+            }
+          </div>
+
+          @if (saveError(); as message) {
+            <div class="form-alert" role="alert">
+              <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+              <p>{{ message }}</p>
+            </div>
+          }
+
+          <div class="summary-form__actions">
+            <button type="submit" class="btn btn--primary" [disabled]="saving()">
+              {{ saving() ? savingLabel : text.summary.save }}
+            </button>
+            <button type="button" class="btn btn--secondary" (click)="cancelEdit()">
+              {{ deleteText.cancel }}
+            </button>
+          </div>
+        </form>
+      } @else {
+        <dl class="details">
+          <div class="details__row">
+            <dt>{{ text.summary.status }}</dt>
+            <dd>
+              <span class="pill pill--{{ request.status }}">{{
+                statusLabels[request.status]
+              }}</span>
+            </dd>
+          </div>
+          <ng-container [ngTemplateOutlet]="facts" />
+          <div class="details__row">
+            <dt>{{ text.summary.notes }}</dt>
+            @if (request.internalNotes) {
+              <dd class="details__text message">{{ request.internalNotes }}</dd>
+            } @else {
+              <dd class="muted">{{ text.summary.noNotes }}</dd>
+            }
+          </div>
+        </dl>
+      }
+    </section>
+
+    <section class="card" aria-labelledby="home-title">
+      <h2 class="card__title" id="home-title">{{ text.home.title }}</h2>
+      <dl class="details details--stacked">
+        @for (question of homeQuestions; track question.name) {
+          <div class="details__row">
+            <dt>{{ question.legend }}</dt>
+            <dd>{{ request[question.name] ? adminText.yes : adminText.no }}</dd>
+          </div>
+          @if (question.details && request[question.details.name]; as details) {
+            <div class="details__row">
+              <dt>{{ detailLabels[question.details!.name] }}</dt>
+              <dd class="details__text">{{ details }}</dd>
+            </div>
+          }
+        }
+      </dl>
+    </section>
+    <div class="adoption-request-layout__side">
+      <section class="card" aria-labelledby="safety-title">
+        <h2 class="card__title" id="safety-title">{{ text.safety.title }}</h2>
+        <dl class="details details--stacked">
+          <div class="details__row">
+            <dt>{{ safetyQuestions.windowProtections }}</dt>
+            <dd>{{ request.hasWindowProtections ? adminText.yes : adminText.no }}</dd>
+          </div>
+          @if (request.willingToInstallProtections; as willingness) {
+            <div class="details__row">
+              <dt>{{ safetyQuestions.willingToInstall }}</dt>
+              <dd>{{ willingnessLabels[willingness] }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+      @if (request.message) {
+        <section class="card" aria-labelledby="message-title">
+          <h2 class="card__title" id="message-title">{{ text.message.title }}</h2>
+          <p class="details__text message">{{ request.message }}</p>
+        </section>
+      }
+    </div>
+  </div>
+
+  @if (deleting()) {
+    <app-delete-dialog
+      [question]="deleteText.question(request.referenceNumber)"
+      [errorMessage]="deleteText.error"
+      [action]="deleteRequest"
+      (deleted)="onDeleted()"
+      (gone)="onGone()"
+      (cancelled)="deleting.set(false)"
+    />
+  }
+}
