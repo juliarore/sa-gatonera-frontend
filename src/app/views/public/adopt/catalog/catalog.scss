@@ -14,8 +14,8 @@
       flex-direction: column;
       justify-content: center;
       min-height: 550px;
-      margin-top: calc(-1 * var(--public-header-height));
-      padding: var(--public-header-height) var(--public-inline) 0;
+      margin-top: calc(-1 * var(--header-height));
+      padding: var(--header-height) var(--public-inline) 0;
       overflow: hidden;
     }
   }
@@ -81,13 +81,13 @@
     align-items: center;
     gap: var(--space-2);
 
-    @include bp.mobile {
+    @include bp.below-desktop {
       margin-left: auto;
     }
   }
 
   &__separator {
-    @include bp.mobile {
+    @include bp.below-desktop {
       display: none;
     }
   }
@@ -95,7 +95,7 @@
   &__sort {
     margin-left: auto;
 
-    @include bp.mobile {
+    @include bp.below-desktop {
       display: none;
     }
   }
@@ -115,7 +115,7 @@
     padding: 0;
     list-style: none;
 
-    @include bp.tablet {
+    @include bp.tablet-to-desktop {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 

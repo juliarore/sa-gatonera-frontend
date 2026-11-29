@@ -1,5 +1,5 @@
-<div class="admin" (keydown.escape)="closeMenuAndFocusToggle()">
-  <aside #sidebar id="admin-sidebar" class="sidebar" [class.sidebar--open]="menuOpen()">
+<div class="admin" (keydown.escape)="menu.closeAndFocusToggle()">
+  <aside #sidebar id="admin-sidebar" class="sidebar" [class.sidebar--open]="menu.isOpen()">
     <div class="sidebar__brand">
       <img
         class="sidebar__logo"
@@ -39,7 +39,7 @@
         <li>
           <a
             class="menu__item"
-            routerLink="/admin/requests"
+            routerLink="/admin/adoption-requests"
             routerLinkActive="menu__item--active"
             ariaCurrentWhenActive="page"
           >
@@ -85,8 +85,8 @@
     </div>
   </aside>
 
-  @if (menuOpen()) {
-    <div class="backdrop" (click)="closeMenuAndFocusToggle()" aria-hidden="true"></div>
+  @if (menu.isOpen()) {
+    <div class="backdrop" (click)="menu.closeAndFocusToggle()" aria-hidden="true"></div>
   }
 
   <div class="content">
@@ -98,26 +98,16 @@
         width="680"
         height="268"
       />
-      <button
-        #menuToggle
-        type="button"
+      <app-menu-toggle
         class="topbar__toggle"
-        aria-controls="admin-sidebar"
-        aria-label="Menú de navegació"
-        [attr.aria-expanded]="menuOpen()"
-        (click)="toggleMenu()"
-      >
-        <i
-          class="fa-solid"
-          [class.fa-bars]="!menuOpen()"
-          [class.fa-xmark]="menuOpen()"
-          aria-hidden="true"
-        ></i>
-      </button>
+        controls="admin-sidebar"
+        [open]="menu.isOpen()"
+        (toggled)="menu.toggle()"
+      />
       <app-breadcrumb class="breadcrumb" [items]="breadcrumb()" />
     </header>
 
-    <main id="main-content" class="main" tabindex="-1" [attr.inert]="menuOpen() ? '' : null">
+    <main id="main-content" class="main" tabindex="-1" [attr.inert]="menu.isOpen() ? '' : null">
       <router-outlet />
     </main>
   </div>

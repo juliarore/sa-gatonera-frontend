@@ -1,73 +1,85 @@
-$desktop-min: 960px;
-$tablet-min: 768px;
-$laptop-min: 1100px;
-$wide-min: 1280px;
-$ultrawide-min: 1440px;
-$phone-min: 480px;
-$narrow-min: 360px;
+$narrow: 360px;
+$phone: 480px;
+$tablet: 768px;
+$desktop: 1024px;
+$nav: 1100px;
+$wide: 1280px;
+$ultrawide: 1440px;
 
-@mixin desktop {
-  @media (min-width: $desktop-min) {
+@mixin below-narrow {
+  @media (width < #{$narrow}) {
     @content;
   }
 }
 
-@mixin desktop-hover {
-  @media (min-width: $desktop-min) and (hover: hover) {
-    @content;
-  }
-}
-
-@mixin mobile {
-  @media (width < #{$desktop-min}) {
-    @content;
-  }
-}
-
-@mixin phone {
-  @media (width < #{$phone-min}) {
-    @content;
-  }
-}
-
-@mixin narrow {
-  @media (width < #{$narrow-min}) {
+@mixin below-phone {
+  @media (width < #{$phone}) {
     @content;
   }
 }
 
 @mixin below-tablet {
-  @media (width < #{$tablet-min}) {
+  @media (width < #{$tablet}) {
     @content;
   }
 }
 
 @mixin tablet {
-  @media (width >= #{$tablet-min}) and (width < #{$desktop-min}) {
+  @media (width >= #{$tablet}) {
     @content;
   }
 }
 
-@mixin midrange {
-  @media (width >= #{$tablet-min}) and (width < #{$wide-min}) {
+@mixin tablet-to-desktop {
+  @media (width >= #{$tablet}) and (width < #{$desktop}) {
     @content;
   }
 }
 
-@mixin laptop {
-  @media (min-width: $laptop-min) {
+@mixin tablet-to-wide {
+  @media (width >= #{$tablet}) and (width < #{$wide}) {
+    @content;
+  }
+}
+
+@mixin below-desktop {
+  @media (width < #{$desktop}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (width >= #{$desktop}) {
+    @content;
+  }
+}
+
+@mixin desktop-hover {
+  @media (width >= #{$desktop}) and (hover: hover) {
+    @content;
+  }
+}
+
+@mixin below-nav {
+  @media (width < #{$nav}) {
+    @content;
+  }
+}
+
+@mixin nav {
+  @media (width >= #{$nav}) {
     @content;
   }
 }
 
 @mixin wide {
-  @media (min-width: $wide-min) {
+  @media (width >= #{$wide}) {
     @content;
   }
 }
 
 @mixin ultrawide {
-  @media (min-width: $ultrawide-min) {
+  @media (width >= #{$ultrawide}) {
     @content;
   }
 }

@@ -1,5 +1,5 @@
 <header class="header" (keydown.escape)="closeOpenMenuOnEscape()">
-  <div class="header__bar" [attr.inert]="isMobileMenuOpen() ? '' : null">
+  <div class="header__bar">
     <a class="header__brand" [routerLink]="homePath">
       <img
         class="header__logo"
@@ -10,74 +10,21 @@
         loading="eager"
       />
     </a>
-    <button
-      #mobileToggle
-      type="button"
-      class="icon-button header__toggle"
-      aria-controls="public-menu"
-      aria-label="Obre el menú"
-      [attr.aria-expanded]="isMobileMenuOpen()"
-      (click)="toggleMobileMenu()"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        width="24"
-        height="24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M3 6h18M3 12h18M3 18h18" />
-      </svg>
-    </button>
+    <app-menu-toggle
+      class="header__toggle"
+      controls="public-menu"
+      [open]="menu.isOpen()"
+      (toggled)="menu.toggle()"
+    />
   </div>
 
   <div
     #panel
     id="public-menu"
     class="panel"
-    [class.panel--open]="isMobileMenuOpen()"
-    [attr.inert]="isMobileViewport() && !isMobileMenuOpen() ? '' : null"
-    (keydown)="trapFocusInPanel($event)"
+    [class.panel--open]="menu.isOpen()"
+    [attr.inert]="menu.isCompact() && !menu.isOpen() ? '' : null"
   >
-    <div class="panel__bar">
-      <a class="header__brand" [routerLink]="homePath">
-        <img
-          class="header__logo"
-          src="images/logos/logo-sa-gatonera-horizontal.png"
-          alt="Sa Gatonera Blanes, inici"
-          width="1722"
-          height="573"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-      <button
-        #closeButton
-        type="button"
-        class="icon-button"
-        aria-label="Tanca el menú"
-        (click)="closeMobileMenuAndFocusToggle()"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M5 5l14 14M19 5L5 19" />
-        </svg>
-      </button>
-    </div>
-
     <nav class="nav" aria-label="Menú principal">
       <ul class="nav__list">
         @for (item of menuItems; track item.label) {
@@ -138,4 +85,8 @@
       </ul>
     </nav>
   </div>
+
+  @if (menu.isOpen()) {
+    <div class="backdrop" (click)="menu.closeAndFocusToggle()" aria-hidden="true"></div>
+  }
 </header>

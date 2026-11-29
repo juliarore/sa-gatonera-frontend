@@ -43,7 +43,7 @@
       min-width: 0;
     }
 
-    @include bp.tablet {
+    @include bp.tablet-to-desktop {
       --cards-per-row: 2;
 
       > :nth-child(n + 3) {

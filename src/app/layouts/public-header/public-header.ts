@@ -1,27 +1,22 @@
-import {
-  afterNextRender,
-  Component,
-  DestroyRef,
-  effect,
-  ElementRef,
-  inject,
-  Injector,
-  model,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Component, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { IsActiveMatchOptions, NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import {
+  IsActiveMatchOptions,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+} from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { MOBILE_VIEWPORT_QUERY } from '../../shared/navigation/breakpoints';
+import { MenuToggle } from '../../shared/components/menu-toggle/menu-toggle';
+import { CompactMenu } from '../../shared/navigation/compact-menu';
 import { HOME_PATH } from '../../shared/navigation/routes';
 import { MENU_ITEMS, MenuGroupItem } from './public-menu';
 
 const HOVER_POINTER_QUERY = '(hover: hover)';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [MenuToggle, RouterLink, RouterLinkActive],
   selector: 'app-public-header',
   templateUrl: './public-header.html',
   styleUrl: './public-header.scss',
@@ -29,14 +24,10 @@ const HOVER_POINTER_QUERY = '(hover: hover)';
 })
 export class PublicHeader {
   private readonly router = inject(Router);
-  private readonly injector = inject(Injector);
-  private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly document = inject(DOCUMENT);
 
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
-  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
-  private readonly mobileToggle = viewChild.required<ElementRef<HTMLButtonElement>>('mobileToggle');
+  private readonly menuToggle = viewChild.required(MenuToggle);
 
   private hoverOpenedGroupKey: string | null = null;
 
@@ -48,8 +39,7 @@ export class PublicHeader {
     matrixParams: 'ignored',
     fragment: 'exact',
   };
-  protected readonly isMobileViewport = signal(false);
-  readonly isMobileMenuOpen = model(false);
+  protected readonly menu = inject(CompactMenu);
   protected readonly openGroupKey = signal<string | null>(null);
 
   private readonly currentPath = toSignal(
@@ -68,12 +58,22 @@ export class PublicHeader {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.closeAllMenus());
+      .subscribe(() => this.closeDropdown());
 
-    afterNextRender(() => this.watchMobileViewport());
+    this.menu.connect(
+      () => this.panel().nativeElement,
+      () => this.menuToggle(),
+    );
 
-    effect(() => this.setPageScrollLocked(this.isMobileMenuOpen()));
-    this.destroyRef.onDestroy(() => this.setPageScrollLocked(false));
+    effect(() => {
+      const compactOpen = this.menu.isCompact() && this.menu.isOpen();
+      untracked(() => {
+        this.closeDropdown();
+        if (compactOpen) {
+          this.openGroupKey.set(this.findActiveGroupKey());
+        }
+      });
+    });
   }
 
   protected getButtonId(groupKey: string): string {
@@ -88,13 +88,11 @@ export class PublicHeader {
     return group.links.some((link) => link.path === this.currentPath());
   }
 
-  protected toggleMobileMenu(): void {
-    if (this.isMobileMenuOpen()) {
-      this.closeMobileMenuAndFocusToggle();
-      return;
-    }
-    this.isMobileMenuOpen.set(true);
-    afterNextRender(() => this.closeButton().nativeElement.focus(), { injector: this.injector });
+  private findActiveGroupKey(): string | null {
+    const group = this.menuItems.find(
+      (item): item is MenuGroupItem => item.kind === 'group' && this.isRouteInGroup(item),
+    );
+    return group?.key ?? null;
   }
 
   protected toggleDropdown(groupKey: string): void {
@@ -122,7 +120,7 @@ export class PublicHeader {
   }
 
   protected closeDropdownOnFocusLeave(event: FocusEvent, groupKey: string): void {
-    if (this.isMobileViewport()) {
+    if (this.menu.isCompact()) {
       return;
     }
     const group = event.currentTarget as HTMLElement;
@@ -139,39 +137,14 @@ export class PublicHeader {
   }
 
   protected closeOpenMenuOnEscape(): void {
-    if (this.isMobileMenuOpen()) {
-      this.closeMobileMenuAndFocusToggle();
+    if (this.menu.isOpen()) {
+      this.menu.closeAndFocusToggle();
       return;
     }
     const groupKey = this.openGroupKey();
     if (groupKey) {
       this.closeDropdown();
       this.focusElement(`#${this.getButtonId(groupKey)}`);
-    }
-  }
-
-  protected closeMobileMenuAndFocusToggle(): void {
-    if (!this.isMobileMenuOpen()) {
-      return;
-    }
-    this.closeAllMenus();
-    afterNextRender(() => this.mobileToggle().nativeElement.focus(), { injector: this.injector });
-  }
-
-  protected trapFocusInPanel(event: KeyboardEvent): void {
-    if (event.key !== 'Tab' || !this.isMobileMenuOpen()) {
-      return;
-    }
-    const focusable = this.getPanelFocusableElements();
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    const active = this.document.activeElement;
-    if (event.shiftKey && active === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
     }
   }
 
@@ -182,34 +155,14 @@ export class PublicHeader {
 
   protected closeAllMenus(): void {
     this.closeDropdown();
-    this.isMobileMenuOpen.set(false);
+    this.menu.close();
   }
 
   private canOpenOnHover(): boolean {
-    return !this.isMobileViewport() && window.matchMedia(HOVER_POINTER_QUERY).matches;
-  }
-
-  private getPanelFocusableElements(): HTMLElement[] {
-    const elements = this.panel().nativeElement.querySelectorAll<HTMLElement>('a[href], button');
-    return Array.from(elements).filter((element) => !element.closest('[hidden]'));
-  }
-
-  private setPageScrollLocked(isLocked: boolean): void {
-    this.document.body.style.overflow = isLocked ? 'hidden' : '';
+    return !this.menu.isCompact() && window.matchMedia(HOVER_POINTER_QUERY).matches;
   }
 
   private focusElement(selector: string): void {
     this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus();
-  }
-
-  private watchMobileViewport(): void {
-    const query = window.matchMedia(MOBILE_VIEWPORT_QUERY);
-    const syncViewport = () => {
-      this.isMobileViewport.set(query.matches);
-      this.closeAllMenus();
-    };
-    this.isMobileViewport.set(query.matches);
-    query.addEventListener('change', syncViewport);
-    this.destroyRef.onDestroy(() => query.removeEventListener('change', syncViewport));
   }
 }

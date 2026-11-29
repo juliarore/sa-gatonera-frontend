@@ -8,7 +8,7 @@
 
 @mixin desktop-midrange {
   @include bp.desktop {
-    @include bp.midrange {
+    @include bp.tablet-to-wide {
       @content;
     }
   }
@@ -68,7 +68,7 @@
   }
 
   &__bar {
-    @include bp.mobile {
+    @include bp.below-desktop {
       display: none;
     }
   }
@@ -99,7 +99,7 @@
   }
 
   &__open-label {
-    @include bp.narrow {
+    @include bp.below-narrow {
       @include visually-hidden.visually-hidden;
     }
   }

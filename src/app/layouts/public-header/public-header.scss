@@ -1,6 +1,7 @@
 @use '../../../styles/abstracts/accordion';
 @use '../../../styles/abstracts/dropdown';
 @use '../../../styles/abstracts/breakpoints' as bp;
+@use '../../../styles/abstracts/menu-panel' as menu;
 
 :host {
   position: sticky;
@@ -15,24 +16,12 @@ ul {
   list-style: none;
 }
 
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: var(--size-control);
-  height: var(--size-control);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: none;
-  color: var(--color-text-primary);
-  cursor: pointer;
-}
-
 .header {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--public-header-height);
+  height: var(--header-height);
   padding: 0 var(--public-inline);
 
   &__bar {
@@ -48,7 +37,7 @@ ul {
   &__logo {
     display: block;
     width: auto;
-    height: var(--public-logo-height);
+    height: var(--header-logo-height);
   }
 }
 
@@ -81,27 +70,42 @@ ul {
   }
 }
 
+.backdrop {
+  @include menu.backdrop;
+}
+
 @include bp.desktop {
   .header {
-    background-color: color-mix(in srgb, var(--color-white) 80%, transparent);
-    backdrop-filter: blur(6px);
-
-    &::before {
+    &::before,
+    &::after {
       content: '';
       position: absolute;
-      inset: 0 0 0 50%;
-      background: var(--public-edge-fade);
       pointer-events: none;
     }
-  }
 
-  .header__toggle,
-  .panel__bar {
+    &::before {
+      inset: 0 0 0 50%;
+      background: var(--public-edge-fade);
+    }
+
+    &::after {
+      inset: 0;
+      z-index: -1;
+      background-color: color-mix(in srgb, var(--color-white) 80%, transparent);
+      backdrop-filter: blur(6px);
+    }
+  }
+}
+
+@include bp.below-desktop {
+  .header {
+    background-color: var(--color-white);
+  }
+}
+
+@include bp.nav {
+  .header__toggle {
     display: none;
-  }
-
-  .panel {
-    display: block;
   }
 
   .nav {
@@ -179,45 +183,25 @@ ul {
   }
 }
 
-@include bp.mobile {
-  .header {
-    background-color: var(--color-white);
+@include bp.below-nav {
+  .header__bar {
+    flex: 1;
+  }
 
-    &__bar {
-      flex: 1;
-    }
+  .header__toggle {
+    position: relative;
   }
 
   .panel {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    background-color: var(--color-white);
-    visibility: hidden;
-    transform: translateX(100%);
-    transition:
-      transform 0.25s ease,
-      visibility 0s linear 0.25s;
+    @include menu.panel;
 
     &--open {
-      visibility: visible;
-      transform: none;
-      transition-delay: 0s;
-    }
-
-    &__bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: var(--public-header-height);
-      padding: 0 var(--public-gutter);
+      @include menu.panel-open;
     }
   }
 
   .nav {
-    padding: 0 var(--public-gutter);
+    padding: 0 var(--space-4);
 
     &__list {
       flex-direction: column;
@@ -225,21 +209,36 @@ ul {
 
     &__item {
       @include accordion.item;
+
+      padding-block: var(--space-1);
     }
 
     &__control {
       @include accordion.button;
+
+      min-height: var(--size-control);
+      padding-inline: var(--space-2);
+      font-size: 1rem;
+      font-weight: 600;
     }
   }
 
   .dropdown {
-    padding: 0 0 var(--space-3) var(--space-4);
+    padding: 0 0 var(--space-2) var(--space-4);
 
     &__link {
       display: flex;
       align-items: center;
       min-height: var(--size-control);
-      font-size: 1.125rem;
+      padding-block: 0;
+      padding-inline: var(--space-2);
+      font-size: 1rem;
+      font-weight: 400;
     }
+  }
+
+  a.nav__control:is(.nav__control--active, :active),
+  .dropdown__link:is(.dropdown__link--active, :active) {
+    @include menu.active-item;
   }
 }

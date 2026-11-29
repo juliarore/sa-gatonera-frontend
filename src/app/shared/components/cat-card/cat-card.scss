@@ -26,7 +26,7 @@
     border-radius: var(--radius-media) var(--radius-media) 0 0;
     background-color: var(--color-surface-gray);
 
-    @include bp.midrange {
+    @include bp.tablet-to-wide {
       aspect-ratio: 4 / 3;
     }
   }

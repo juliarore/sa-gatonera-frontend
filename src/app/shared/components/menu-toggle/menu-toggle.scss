@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}

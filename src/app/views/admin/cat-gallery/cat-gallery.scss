@@ -1,3 +1,5 @@
+@use '../../../../styles/abstracts/admin';
+@use '../../../../styles/abstracts/breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -29,10 +31,7 @@ ul {
 }
 
 .card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  @include admin.card-header;
 }
 
 .empty {
@@ -218,13 +217,13 @@ ul {
   }
 }
 
-@media (max-width: 1099px) {
+@include bp.below-nav {
   .card {
     --columns: 2;
   }
 }
 
-@media (max-width: 639px) {
+@include bp.below-tablet {
   .card {
     --columns: 1;
   }

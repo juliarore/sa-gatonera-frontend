@@ -14,11 +14,11 @@
     padding: var(--space-10) var(--public-inline);
     background-color: var(--color-surface-cream);
 
-    @include bp.phone {
+    @include bp.below-phone {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    @include bp.laptop {
+    @include bp.nav {
       --footer-link-padding: 0;
 
       grid-template-columns: repeat(4, auto);
@@ -40,7 +40,7 @@
     font-weight: 700;
     line-height: 1.5;
 
-    @include bp.laptop {
+    @include bp.nav {
       min-height: 0;
       margin-bottom: var(--space-4);
     }
@@ -54,7 +54,7 @@
     padding: 0;
     list-style: none;
 
-    @include bp.laptop {
+    @include bp.nav {
       gap: var(--space-4);
     }
 
@@ -119,20 +119,19 @@
     background-color: var(--color-surface-cream-strong);
     text-align: center;
 
-    @include bp.laptop {
+    @include bp.nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       column-gap: 48px;
     }
-
   }
 
   &__brand {
     display: block;
     border-radius: var(--radius-media);
 
-    @include bp.laptop {
+    @include bp.nav {
       justify-self: start;
     }
   }
@@ -142,7 +141,7 @@
     width: auto;
     height: 56px;
 
-    @include bp.laptop {
+    @include bp.nav {
       height: 64px;
     }
   }
@@ -151,11 +150,10 @@
     align-items: center;
     gap: var(--space-2);
 
-    @include bp.laptop {
+    @include bp.nav {
       flex-direction: row;
       justify-self: end;
       gap: var(--space-8);
     }
-
   }
 }

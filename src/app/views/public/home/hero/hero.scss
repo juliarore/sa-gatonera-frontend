@@ -13,14 +13,14 @@
   justify-content: center;
   align-items: flex-end;
   min-height: var(--hero-height);
-  margin-top: calc(-1 * var(--public-header-height));
-  padding: var(--public-header-height) var(--public-inline) 0;
+  margin-top: calc(-1 * var(--header-height));
+  padding: var(--header-height) var(--public-inline) 0;
   overflow: hidden;
 
   &::after {
     content: '';
     position: absolute;
-    inset: var(--public-header-height) 0 0 50%;
+    inset: var(--header-height) 0 0 50%;
     background: var(--public-edge-fade);
   }
 
@@ -51,7 +51,7 @@
   }
 }
 
-@include bp.mobile {
+@include bp.below-desktop {
   .hero {
     --hero-height: 600px;
 
@@ -103,7 +103,7 @@
   }
 }
 
-@include bp.tablet {
+@include bp.tablet-to-desktop {
   .hero {
     --hero-height: 560px;
 

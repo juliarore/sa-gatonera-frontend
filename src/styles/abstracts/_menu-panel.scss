@@ -1,0 +1,47 @@
+$panel-width: 280px;
+
+@mixin panel {
+  position: fixed;
+  inset: var(--header-height) 0 auto auto;
+  z-index: 20;
+  width: min($panel-width, 100vw);
+  // dvh evita que la barra del navegador mòbil tapi el peu del panell.
+  height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  border-left: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  visibility: hidden;
+  transform: translateX(100%);
+  // El menú tancat s'amaga quan acaba l'animació, perquè quedi fora de l'ordre de tabulació; en obrir-lo es mostra de seguida.
+  transition:
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin panel-open {
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    transform 0.2s ease,
+    visibility 0s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin backdrop {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  z-index: 10;
+  background-color: color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+}
+
+@mixin active-item {
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-cream);
+}

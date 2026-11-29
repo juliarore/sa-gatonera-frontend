@@ -1,4 +1,7 @@
-export const TABLET_MIN_WIDTH = 768;
-export const DESKTOP_MIN_WIDTH = 960;
-export const PHONE_VIEWPORT_QUERY = `(width < ${TABLET_MIN_WIDTH}px)`;
-export const MOBILE_VIEWPORT_QUERY = `(width < ${DESKTOP_MIN_WIDTH}px)`;
+const TABLET = 768;
+const DESKTOP = 1024;
+const NAV = 1100;
+
+export const BELOW_TABLET_QUERY = `(width < ${TABLET}px)`;
+export const DESKTOP_QUERY = `(width >= ${DESKTOP}px)`;
+export const BELOW_NAV_QUERY = `(width < ${NAV}px)`;

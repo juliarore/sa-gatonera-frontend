@@ -1,3 +1,5 @@
+@use '../abstracts/breakpoints' as bp;
+
 :root {
   --color-primary: #f0ab6a;
   --color-primary-hover: #f3bb86;
@@ -34,6 +36,8 @@
   --font-size-sm: 0.875rem;
   --line-height-body: 1.5;
   --size-touch: 44px;
+  --header-logo-height: 44px;
+  --header-height: calc(var(--header-logo-height) + 20px);
   --size-control: 48px;
   --cat-card-min-height: 508px;
   --tag-height: 28px;
@@ -46,4 +50,16 @@
   --space-7: 28px;
   --space-8: 32px;
   --space-10: 40px;
+}
+
+@include bp.nav {
+  :root {
+    --header-logo-height: 56px;
+  }
+}
+
+@include bp.ultrawide {
+  :root {
+    --header-logo-height: 64px;
+  }
 }

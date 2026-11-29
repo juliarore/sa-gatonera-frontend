@@ -44,7 +44,7 @@ import {
   PublicCatsService,
   PublicCharacteristic,
 } from '../../../../shared/cats/public-cats.service';
-import { PHONE_VIEWPORT_QUERY } from '../../../../shared/navigation/breakpoints';
+import { BELOW_TABLET_QUERY } from '../../../../shared/navigation/breakpoints';
 import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
 
 interface CatalogQuery {
@@ -209,7 +209,7 @@ export class Catalog {
   }
 
   private watchPageSize(): void {
-    const query = window.matchMedia(PHONE_VIEWPORT_QUERY);
+    const query = window.matchMedia(BELOW_TABLET_QUERY);
     const syncPageSize = () => {
       this.pageSize = query.matches ? PAGE_SIZES.phone : PAGE_SIZES.default;
     };

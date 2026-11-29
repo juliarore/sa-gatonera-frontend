@@ -1,9 +1,14 @@
 <div class="public">
-  <app-public-header [(isMobileMenuOpen)]="isMenuOpen" />
+  <app-public-header />
 
-  <main id="main-content" class="public__main" tabindex="-1" [attr.inert]="isMenuOpen() ? '' : null">
+  <main
+    id="main-content"
+    class="public__main"
+    tabindex="-1"
+    [attr.inert]="menu.isOpen() ? '' : null"
+  >
     <router-outlet />
   </main>
 
-  <app-public-footer [attr.inert]="isMenuOpen() ? '' : null" />
+  <app-public-footer [attr.inert]="menu.isOpen() ? '' : null" />
 </div>

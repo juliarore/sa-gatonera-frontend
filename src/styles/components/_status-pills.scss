@@ -1,28 +1,26 @@
 .pill {
-  display: inline-block;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-
-  &--available {
+  &--available,
+  &--accepted {
     background-color: var(--color-status-success);
   }
 
-  &--in_foster {
+  &--in_foster,
+  &--pending {
     background-color: var(--color-status-warning);
   }
 
-  &--urgent {
+  &--urgent,
+  &--rejected {
     background-color: var(--color-status-danger);
   }
 
-  &--reserved {
+  &--reserved,
+  &--in_progress {
     background-color: var(--color-status-info);
   }
 
-  &--adopted {
+  &--adopted,
+  &--closed {
     background-color: var(--color-surface-gray);
   }
 }

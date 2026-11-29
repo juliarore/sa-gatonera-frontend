@@ -1,13 +1,4 @@
-import {
-  afterNextRender,
-  Component,
-  computed,
-  ElementRef,
-  inject,
-  Injector,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, ElementRef, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
@@ -17,13 +8,16 @@ import {
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
-import { filter, map, startWith, tap } from 'rxjs';
+import { filter, map, startWith } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb';
+import { MenuToggle } from '../../shared/components/menu-toggle/menu-toggle';
+import { CompactMenu } from '../../shared/navigation/compact-menu';
 
 const DASHBOARD_LABEL = "Panell d'administració";
 
 @Component({
-  imports: [Breadcrumb, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [Breadcrumb, MenuToggle, RouterOutlet, RouterLink, RouterLinkActive],
+  providers: [CompactMenu],
   selector: 'app-admin-layout',
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.scss',
@@ -31,17 +25,14 @@ const DASHBOARD_LABEL = "Panell d'administració";
 export class AdminLayout {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly injector = inject(Injector);
-
   private readonly sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
-  private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
+  private readonly menuToggle = viewChild.required(MenuToggle);
 
-  protected readonly menuOpen = signal(false);
+  protected readonly menu = inject(CompactMenu);
 
   protected readonly pageTitle = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
-      tap(() => this.menuOpen.set(false)),
       startWith(null),
       map(() => {
         let current = this.route;
@@ -70,27 +61,10 @@ export class AdminLayout {
       : [{ label: DASHBOARD_LABEL, link: '/admin' }, { label: this.pageTitle() }],
   );
 
-  protected toggleMenu(): void {
-    if (this.menuOpen()) {
-      this.closeMenuAndFocusToggle();
-      return;
-    }
-    this.menuOpen.set(true);
-    afterNextRender(
-      () => this.sidebar().nativeElement.querySelector<HTMLElement>('a[href]')?.focus(),
-      { injector: this.injector },
+  constructor() {
+    this.menu.connect(
+      () => this.sidebar().nativeElement,
+      () => this.menuToggle(),
     );
-  }
-
-  protected closeMenu(): void {
-    this.menuOpen.set(false);
-  }
-
-  protected closeMenuAndFocusToggle(): void {
-    if (!this.menuOpen()) {
-      return;
-    }
-    this.closeMenu();
-    this.menuToggle().nativeElement.focus();
   }
 }
