@@ -1,41 +1,8 @@
-import { ProtectionsWillingness } from './adoption-request.models';
+import { SAFETY_QUESTIONS } from '../../../../../shared/adoption/adoption-questions';
+import { ProtectionsWillingness } from '../../../../../shared/adoption/adoption-request.models';
 
 export const TOWN_MAX_LENGTH = 100;
 export const DETAILS_MAX_LENGTH = 1000;
-
-interface HomeQuestion {
-  name: 'hasOtherAnimals' | 'hasChildren' | 'hasAllergies' | 'familyAgrees' | 'hasCatExperience';
-  legend: string;
-  details?: { name: 'otherAnimalsDetails' | 'childrenDetails'; label: string };
-}
-
-export const HOME_QUESTIONS: readonly HomeQuestion[] = [
-  {
-    name: 'hasOtherAnimals',
-    legend: 'Actualment, hi conviuen altres animals al domicili?',
-    details: {
-      name: 'otherAnimalsDetails',
-      label: "Indica'n l'espècie, l'edat i si estan esterilitzats.",
-    },
-  },
-  {
-    name: 'hasChildren',
-    legend: "Hi ha nens a l'habitatge?",
-    details: { name: 'childrenDetails', label: "Indica'n les edats." },
-  },
-  {
-    name: 'hasAllergies',
-    legend: 'Hi ha algun membre de la família amb al·lèrgia als animals?',
-  },
-  {
-    name: 'familyAgrees',
-    legend: "Tots els membres de la família estan d'acord amb l'adopció?",
-  },
-  {
-    name: 'hasCatExperience',
-    legend: 'Tens experiència prèvia amb gats?',
-  },
-];
 
 export const YES_NO_OPTIONS = [
   { value: true, label: 'Sí', suffix: 'yes' },
@@ -67,10 +34,8 @@ export const ADOPTION_FORM_TEXT = {
   safetyNoteLabel: 'Nota informativa:',
   safetyNote:
     'Per a la nostra associació, la protecció dels habitatges i, en conseqüència, la seguretat dels gats és un aspecte de màxima prioritat. Els felins són animals àgils i curiosos per naturalesa; les caigudes o fugides fortuïtes a través de finestres o balcons representen un dels principals riscos per a la seva salut. Per aquest motiu, cal assegurar les vies de sortida.',
-  windowProtections:
-    "L'habitatge disposa d'elements de protecció a finestres, balcons, terrasses o zones exteriors per evitar accidents o fugides? (xarxes de seguretat, mosquiteres reforçades, tancaments, etc.)",
-  willingToInstall:
-    "Estaries disposat/da a instal·lar les proteccions abans de formalitzar l'arribada del gat?",
+  windowProtections: SAFETY_QUESTIONS.windowProtections,
+  willingToInstall: SAFETY_QUESTIONS.willingToInstall,
   message: 'Missatge',
   privacyBefore: 'He llegit i accepto la ',
   privacyLink: 'política de privacitat',

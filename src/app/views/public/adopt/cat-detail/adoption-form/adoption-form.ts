@@ -39,12 +39,15 @@ import {
   ADOPTION_FORM_ERRORS,
   ADOPTION_FORM_TEXT,
   DETAILS_MAX_LENGTH,
-  HOME_QUESTIONS,
   TOWN_MAX_LENGTH,
   WILLINGNESS_OPTIONS,
   YES_NO_OPTIONS,
 } from './adoption-form.constants';
-import { CreateAdoptionRequest, ProtectionsWillingness } from './adoption-request.models';
+import { HOME_QUESTIONS } from '../../../../../shared/adoption/adoption-questions';
+import {
+  CreateAdoptionRequest,
+  ProtectionsWillingness,
+} from '../../../../../shared/adoption/adoption-request.models';
 import { AdoptionRequestsService } from './adoption-requests.service';
 
 type SubmitError = 'unavailable' | 'failed';
