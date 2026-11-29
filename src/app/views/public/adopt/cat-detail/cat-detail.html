@@ -46,7 +46,11 @@
             </ul>
           }
 
-          <a class="cat-detail__adopt btn btn--primary" [routerLink]="[]" fragment="sollicitud">
+          <a
+            class="cat-detail__adopt btn btn--primary"
+            [routerLink]="[]"
+            fragment="formulari-adopcio"
+          >
             Adoptar
           </a>
 
@@ -93,6 +97,8 @@
         }
       </section>
     </div>
+
+    <app-adoption-form [catSlug]="cat.slug" />
   </div>
 } @else if (result() === 'not-found') {
   <div class="cat-detail cat-detail--message">

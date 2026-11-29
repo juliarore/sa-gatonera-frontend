@@ -32,6 +32,7 @@ import { GENDER_LABELS } from '../../../../shared/cats/cat.constants';
 import { catTags } from '../../../../shared/cats/cat-tags';
 import { PublicCatDetail, PublicCatsService } from '../../../../shared/cats/public-cats.service';
 import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
+import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
 
@@ -59,7 +60,7 @@ function summarize(text: string): string {
 }
 
 @Component({
-  imports: [Breadcrumb, CatGallery, PairedCat, RouterLink],
+  imports: [AdoptionForm, Breadcrumb, CatGallery, PairedCat, RouterLink],
   selector: 'app-cat-detail',
   templateUrl: './cat-detail.html',
   styleUrl: './cat-detail.scss',

@@ -2,12 +2,13 @@
 
 @mixin section {
   --section-gap: var(--space-7);
+  --section-space: 60px;
 
-  padding: 60px var(--public-inline);
+  padding: var(--section-space) var(--public-inline);
 
   @include bp.desktop {
-    padding-block: 80px;
     --section-gap: var(--space-10);
+    --section-space: 80px;
   }
 }
 

@@ -20,7 +20,6 @@ export const routes: Routes = [
       },
       {
         path: 'adopta/gats-adopcio/:slug',
-        title: 'Gats en adopció | Sa Gatonera',
         loadComponent: () =>
           import('./views/public/adopt/cat-detail/cat-detail').then((m) => m.CatDetail),
       },

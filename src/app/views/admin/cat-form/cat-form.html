@@ -1,14 +1,14 @@
 <form class="cat-form" novalidate [formGroup]="form" (ngSubmit)="submit()">
   @if (errorMessage(); as message) {
-    <div class="alert" role="alert">
-      <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+    <div class="form-alert" role="alert">
+      <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
       <p>{{ message }}</p>
     </div>
   }
 
   @if (showSummary()) {
-    <div class="alert" role="alert">
-      <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+    <div class="form-alert" role="alert">
+      <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
       <p>{{ formText.summary }}</p>
     </div>
   }

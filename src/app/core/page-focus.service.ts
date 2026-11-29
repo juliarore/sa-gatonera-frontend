@@ -23,6 +23,8 @@ export class PageFocusService {
         takeUntilDestroyed(),
       )
       .subscribe((event) => this.onScroll(event));
+
+    this.viewportScroller.setOffset(() => [0, this.anchorScrollMargin()]);
   }
 
   skipToContent(event: Event): void {
@@ -48,6 +50,13 @@ export class PageFocusService {
       },
       { injector: this.injector },
     );
+  }
+
+  private anchorScrollMargin(): number {
+    const view = this.document.defaultView;
+    const anchor = decodeURIComponent(view?.location.hash.slice(1) ?? '');
+    const target = anchor ? this.document.getElementById(anchor) : null;
+    return target && view ? parseFloat(view.getComputedStyle(target).scrollMarginTop) || 0 : 0;
   }
 
   private focusPageHeading(): void {

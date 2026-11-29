@@ -36,20 +36,11 @@ import {
   Characteristic,
   UpdateCatRequest,
 } from '../cats/cat.models';
+import { personName, requiredText } from '../../../shared/forms/validators';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const NAME_MAX_LENGTH = 100;
-const NAME_PATTERN = /^[\p{L}][\p{L}\s.'’-]*$/u;
 const API_ERROR_FIELDS = ['isFeatured', 'pairedCatId', 'characteristicIds'] as const;
-
-function requiredText(control: AbstractControl): ValidationErrors | null {
-  return (control.value as string).trim() === '' ? { required: true } : null;
-}
-
-function validName(control: AbstractControl): ValidationErrors | null {
-  const value = (control.value as string).trim();
-  return value === '' || NAME_PATTERN.test(value) ? null : { namePattern: true };
-}
 
 function atLeastOne(control: AbstractControl): ValidationErrors | null {
   return (control.value as string[]).length === 0 ? { atLeastOne: true } : null;
@@ -102,7 +93,7 @@ export class CatForm {
   private readonly serverError = signal<CatFieldError | null>(null);
 
   protected readonly form = this.fb.group({
-    name: ['', [requiredText, validName, Validators.maxLength(NAME_MAX_LENGTH)]],
+    name: ['', [requiredText, personName, Validators.maxLength(NAME_MAX_LENGTH)]],
     status: ['available' as CatStatus],
     isUrgent: [false],
     isFeatured: [false],
@@ -225,7 +216,7 @@ export class CatForm {
     if (control.hasError('maxlength')) {
       return CAT_FORM_TEXT.errors.nameMaxLength;
     }
-    if (control.hasError('namePattern')) {
+    if (control.hasError('personName')) {
       return CAT_FORM_TEXT.errors.namePattern;
     }
     if (control.hasError('pattern')) {
