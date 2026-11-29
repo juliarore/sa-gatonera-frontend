@@ -1,3 +1,4 @@
+import { ADMIN_LOGO_ALT } from '../../../layouts/admin-layout/admin-menu';
 export const LOGIN_TEXT = {
   title: 'Inicia sessió',
   backToPublic: 'Torna a la web pública',
@@ -6,7 +7,7 @@ export const LOGIN_TEXT = {
   submit: 'Inicia la sessió',
   sending: 'Iniciant la sessió...',
   expired: 'La sessió ha caducat. Torna a iniciar-la.',
-  logoAlt: 'Sa Gatonera Blanes',
+  logoAlt: ADMIN_LOGO_ALT,
 } as const;
 
 export const LOGIN_SERVER_ERRORS = {

@@ -16,7 +16,7 @@ import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../core/auth/auth.constants
 import { AuthService } from '../../core/auth/auth.service';
 import { hasRole } from '../../core/auth/auth.utils';
 import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../shared/navigation/routes';
-import { ADMIN_ACCOUNT_TEXT, ADMIN_MENU } from './admin-menu';
+import { ADMIN_ACCOUNT_TEXT, ADMIN_LAYOUT_TEXT, ADMIN_LOGO_ALT, ADMIN_MENU } from './admin-menu';
 import { AdminPageLabel } from './admin-page-label';
 
 @Component({
@@ -38,6 +38,8 @@ export class AdminLayout {
   protected readonly user = this.auth.user;
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly accountText = ADMIN_ACCOUNT_TEXT;
+  protected readonly layoutText = ADMIN_LAYOUT_TEXT;
+  protected readonly logoAlt = ADMIN_LOGO_ALT;
   protected readonly adminPath = ADMIN_PATH;
   protected readonly menuItems = computed(() =>
     ADMIN_MENU.filter(

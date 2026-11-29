@@ -4,14 +4,14 @@
       <img
         class="sidebar__logo"
         src="images/logos/logo-sa-gatonera-horizontal.png"
-        alt="Sa Gatonera Blanes"
+        [alt]="logoAlt"
         width="680"
         height="268"
       />
     </div>
 
-    <nav class="sidebar__nav" aria-label="Menú principal">
-      <p class="sidebar__label" id="menu-principal">Menú principal</p>
+    <nav class="sidebar__nav" [attr.aria-label]="layoutText.mainMenu">
+      <p class="sidebar__label" id="menu-principal">{{ layoutText.mainMenu }}</p>
       <ul class="menu" aria-labelledby="menu-principal">
         @for (item of menuItems(); track item.path) {
           <li>
@@ -29,7 +29,7 @@
         }
       </ul>
 
-      <p class="sidebar__label" id="compte">Compte</p>
+      <p class="sidebar__label" id="compte">{{ layoutText.account }}</p>
       <ul class="menu" aria-labelledby="compte">
         <li>
           @if (user(); as user) {
@@ -59,7 +59,7 @@
 
     <div class="sidebar__footer">
       <a class="sidebar__public-link" routerLink="/" target="_blank" rel="noopener">
-        <span>Veure la web pública</span>
+        <span>{{ layoutText.publicSite }}</span>
         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
     </div>
@@ -74,7 +74,7 @@
       <img
         class="topbar__logo"
         src="images/logos/logo-sa-gatonera-horizontal.png"
-        alt="Sa Gatonera Blanes"
+        [alt]="logoAlt"
         width="680"
         height="268"
       />
@@ -87,7 +87,9 @@
     </header>
 
     <main id="main-content" class="main" tabindex="-1" [attr.inert]="menu.isOpen() ? '' : null">
-      <app-breadcrumb class="breadcrumb" [items]="breadcrumb()" />
+      @if (breadcrumb().length > 1) {
+        <app-breadcrumb class="breadcrumb" [items]="breadcrumb()" />
+      }
       <router-outlet />
     </main>
   </div>

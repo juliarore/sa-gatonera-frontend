@@ -58,6 +58,22 @@ export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
 };
 
 export const CATS_LIST_TEXT = {
+  title: 'Gats',
+  subtitle: "Consulta i gestiona els gats de l'associació.",
+  addCat: 'Afegir un gat',
+  searchLabel: 'Cerca pel nom del gat',
+  searchPlaceholder: 'Cerca pel nom del gat...',
+  statusLabel: 'Estat',
+  ageLabel: 'Edat',
+  allAges: 'Totes les edats',
+  urgent: 'Urgents',
+  featured: 'Destacats',
+  catalogTitle: 'Catàleg de gats',
+  caption: "Llistat de gats de l'associació",
+  loading: 'Carregant gats...',
+  error: "No s'han pogut carregar els gats. Torna-ho a provar.",
+  empty: "No s'ha trobat cap gat amb aquests filtres.",
+  editFor: (name: string) => `Editar ${name}`,
   sortedBy: 'Ordenats per',
   noun: 'gats',
 } as const;

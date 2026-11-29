@@ -29,3 +29,31 @@ export function toDisplayDateTime(isoDateTime: string): string {
   );
   return `${parts['day']}/${parts['month']}/${parts['year']} ${parts['hour']}:${parts['minute']}`;
 }
+
+const RELATIVE_AGE_TEXT = {
+  today: 'avui',
+  yesterday: 'ahir',
+  daysAgo: (days: number) => `fa ${days} dies`,
+} as const;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const RELATIVE_AGE_MAX_DAYS = 14;
+
+function startOfDay(date: Date): number {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+export function toRelativeAge(isoDateTime: string, now: Date = new Date()): string {
+  const date = new Date(isoDateTime);
+  const days = Math.round((startOfDay(now) - startOfDay(date)) / DAY_MS);
+  if (days <= 0) {
+    return RELATIVE_AGE_TEXT.today;
+  }
+  if (days === 1) {
+    return RELATIVE_AGE_TEXT.yesterday;
+  }
+  if (days < RELATIVE_AGE_MAX_DAYS) {
+    return RELATIVE_AGE_TEXT.daysAgo(days);
+  }
+  return toDisplayDate(todayInputDate(date));
+}

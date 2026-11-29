@@ -1,0 +1,275 @@
+@use 'sass:list';
+@use '../../../../styles/abstracts/admin';
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/controls';
+@use '../../../../styles/abstracts/dropdown';
+
+$stat-value-size: 2rem;
+$featured-ratio: list.slash(3, 2);
+
+@include admin.list;
+
+:host {
+  gap: var(--space-7);
+}
+
+h3,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.hero {
+  align-items: center;
+  border-color: var(--color-border-cream);
+  background-color: var(--color-surface-cream);
+}
+
+.raise {
+  @include admin.soft-transition;
+
+  color: var(--color-text-primary);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-within {
+    @include dropdown.soft-shadow;
+
+    border-color: var(--color-border-cream);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+
+  @include bp.below-phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include bp.nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    > li {
+      grid-column: span 2;
+    }
+
+    > li:nth-last-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+
+  @include bp.wide {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    > li,
+    > li:nth-last-child(-n + 2) {
+      grid-column: auto;
+    }
+  }
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: var(--space-2) var(--space-3);
+  height: 100%;
+
+  &__label {
+    grid-area: 1 / 1;
+    font-weight: 600;
+  }
+
+  &__value {
+    grid-area: 2 / 1;
+    align-self: end;
+    font-family: var(--font-heading);
+    font-size: $stat-value-size;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &__icon {
+    @include admin.icon-box;
+
+    grid-area: 1 / 2 / 3 / 3;
+
+    &--available {
+      color: var(--color-text-primary);
+    }
+
+    &--reserved {
+      color: var(--color-accent-turquoise-strong);
+    }
+
+    &--in_foster {
+      color: var(--color-urgent);
+    }
+
+    &--adopted {
+      color: var(--color-text-muted);
+    }
+
+    &--urgent {
+      color: var(--color-error-icon);
+    }
+  }
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-6);
+
+  @include bp.nav {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.column .panel:last-child {
+  flex: 1;
+}
+
+.panel {
+  @include admin.card-stack;
+
+  &__header {
+    @include admin.card-header;
+  }
+
+  &__empty {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  &__action {
+    @include admin.soft-link;
+
+    justify-content: center;
+    margin-top: auto;
+  }
+}
+
+.count {
+  @include controls.count-badge;
+
+  flex-shrink: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-3);
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+
+  &--linked {
+    position: relative;
+  }
+
+  &__icon {
+    @include admin.icon-box;
+
+    background-color: var(--color-surface-cream);
+    color: var(--color-urgent);
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__link {
+    @include admin.quiet-link;
+
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+
+    &--stretched {
+      min-height: 0;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  &__meta {
+    @include admin.help-text;
+  }
+}
+
+.avatar {
+  @include admin.avatar;
+
+  &__photo {
+    @include admin.avatar-photo;
+  }
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+
+  @include bp.tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: $featured-ratio;
+    background-color: var(--color-surface-gray);
+  }
+
+  &__image {
+    @include admin.avatar-photo;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+}

@@ -1,11 +1,15 @@
 $filter-panel-min-width: 280px;
 
+@mixin soft-shadow {
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
 @mixin dropdown-panel {
   padding: var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-white);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  @include soft-shadow;
 }
 
 @mixin dropdown-option {
@@ -27,5 +31,5 @@ $filter-panel-min-width: 280px;
   padding: var(--space-2);
   border-radius: var(--radius-media);
   background-color: var(--color-white);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  @include soft-shadow;
 }

@@ -27,6 +27,14 @@ export const ADMIN_MENU: readonly AdminMenuItem[] = [
   { label: ADMIN_LABELS.news, icon: 'fa-newspaper', path: `${ADMIN_PATH}/news`, section: 'news' },
 ];
 
+export const ADMIN_LOGO_ALT = 'Sa Gatonera Blanes';
+
+export const ADMIN_LAYOUT_TEXT = {
+  mainMenu: 'Menú principal',
+  account: 'Compte',
+  publicSite: 'Veure la web pública',
+} as const;
+
 export const ADMIN_ACCOUNT_TEXT = {
   manageAccount: 'Gestió del compte',
   logout: 'Tanca la sessió',

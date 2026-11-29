@@ -1,1 +1,218 @@
-<h1>Panell de control</h1>
+<header class="card page-header hero">
+  <div>
+    <h1 class="page-header__title" #heading>{{ title() }}</h1>
+    <p class="page-header__subtitle">{{ text.subtitle }}</p>
+  </div>
+  @if (dashboard()?.cats) {
+    <a class="btn btn--primary" [routerLink]="[catsPath, 'create']">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      {{ addCatLabel }}
+    </a>
+  }
+</header>
+
+@if (loading()) {
+  <p class="card state" role="status">{{ text.loading }}</p>
+} @else if (error()) {
+  <div class="card state" role="alert">
+    <p>{{ text.error }}</p>
+    <button type="button" class="btn btn--secondary btn--auto-width" (click)="retry()">
+      {{ adminText.retry }}
+    </button>
+  </div>
+} @else if (!hasSections()) {
+  <p class="card state" role="status">{{ text.noSections }}</p>
+} @else if (dashboard(); as data) {
+  @if (data.cats; as cats) {
+    <section aria-labelledby="cats-title">
+      <h2 class="visually-hidden" id="cats-title">{{ text.cats.title }}</h2>
+      <ul class="stats" role="list">
+        @for (stat of catStats; track stat.key) {
+          <li>
+            <a
+              class="card raise stat"
+              [routerLink]="catsPath"
+              [queryParams]="stat.queryParams"
+              [attr.aria-label]="stat.accessibleName(cats.counts[stat.key])"
+            >
+              <span class="stat__label">{{ stat.label }}</span>
+              <span class="stat__value">{{ cats.counts[stat.key] }}</span>
+              <span
+                class="stat__icon stat__icon--{{ stat.tone }} pill--{{ stat.tone }}"
+                aria-hidden="true"
+              >
+                <i class="fa-solid" [class]="stat.icon"></i>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (data.adoptionRequests || data.cats) {
+    <div class="columns">
+      @if (data.adoptionRequests; as requests) {
+        <div class="column">
+          <section class="card panel" aria-labelledby="pending-title">
+            <div class="panel__header">
+              <h2 class="card__title" id="pending-title">{{ text.pending.title }}</h2>
+              <span class="count">
+                <span aria-hidden="true">{{ requests.pendingCount }}</span>
+                <span class="visually-hidden">{{ text.pending.count(requests.pendingCount) }}</span>
+              </span>
+            </div>
+            @if (requests.oldestPending.length === 0) {
+              <p class="panel__empty">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                {{ text.pending.empty }}
+              </p>
+            } @else {
+              <ul class="items" role="list">
+                @for (request of requests.oldestPending; track request.id) {
+                  <li class="item item--linked">
+                    <span class="item__icon" aria-hidden="true">
+                      <i class="fa-solid fa-file-lines"></i>
+                    </span>
+                    <div class="item__info">
+                      <a
+                        class="item__link item__link--stretched"
+                        [routerLink]="[requestsPath, request.id]"
+                        >#{{ request.referenceNumber }}</a
+                      >
+                      <p class="item__meta">
+                        <span class="visually-hidden">{{ text.pending.catLabel }}:</span>
+                        {{ request.catName }}
+                        <span aria-hidden="true">·</span>
+                        <span class="visually-hidden">{{ text.pending.applicantLabel }}:</span>
+                        {{ request.applicantName }}
+                      </p>
+                    </div>
+                    <time
+                      class="item__meta"
+                      [attr.datetime]="request.createdAt"
+                      [title]="exactDate(request.createdAt)"
+                      >{{ relativeAge(request.createdAt) }}</time
+                    >
+                  </li>
+                }
+              </ul>
+            }
+            <a
+              class="panel__action"
+              [routerLink]="requestsPath"
+              [queryParams]="pendingQuery"
+              [attr.aria-label]="text.pending.manageLabel"
+              >{{ text.pending.manage }}</a
+            >
+          </section>
+        </div>
+      }
+
+      @if (data.cats; as cats) {
+        <div class="column">
+          <section class="card panel" aria-labelledby="urgent-title">
+            <h2 class="card__title" id="urgent-title">{{ text.attention.title }}</h2>
+            @if (cats.urgentCats.length === 0) {
+              <p class="panel__empty">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                {{ text.attention.empty }}
+              </p>
+            } @else {
+              <ul class="items" role="list">
+                @for (cat of cats.urgentCats; track cat.id) {
+                  <li class="item">
+                    <span class="avatar" aria-hidden="true">
+                      <i class="fa-solid fa-cat"></i>
+                      @if (cat.coverImageUrl) {
+                        <img
+                          class="avatar__photo"
+                          [src]="imageUrl(cat.coverImageUrl)"
+                          alt=""
+                          width="48"
+                          height="48"
+                          loading="lazy"
+                          (error)="$any($event.target).hidden = true"
+                        />
+                      }
+                    </span>
+                    <div class="item__info">
+                      <a class="item__link" [routerLink]="[catsPath, cat.id]">{{ cat.name }}</a>
+                    </div>
+                    <div class="pills">
+                      <span class="tag tag--urgent">{{ urgentLabel }}</span>
+                      <span class="pill pill--{{ cat.status }}">{{
+                        statusLabels[cat.status]
+                      }}</span>
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+            @if (cats.counts.urgent > cats.urgentCats.length) {
+              <a
+                class="panel__action"
+                [routerLink]="catsPath"
+                [queryParams]="urgentQuery"
+                [attr.aria-label]="text.attention.seeAllLabel(cats.counts.urgent)"
+                >{{ text.attention.seeAll(cats.counts.urgent) }}</a
+              >
+            }
+          </section>
+        </div>
+      }
+    </div>
+  }
+
+  @if (data.cats; as cats) {
+    <section class="dashboard-section" aria-labelledby="featured-title">
+      <h2 id="featured-title">{{ text.featured.title }}</h2>
+      @if (cats.featuredCats.length === 0) {
+        <p class="card state" role="status">{{ text.featured.empty }}</p>
+      } @else {
+        <ul class="featured" role="list">
+          @for (cat of cats.featuredCats; track cat.id) {
+            <li>
+              <a
+                class="card raise featured__card"
+                [routerLink]="[catsPath, cat.id]"
+                [attr.aria-label]="
+                  text.featured.cardLabel(
+                    cat.name,
+                    statusLabels[cat.status],
+                    cat.isUrgent ? urgentLabel : null
+                  )
+                "
+              >
+                <div class="featured__media">
+                  <span class="media-placeholder" aria-hidden="true">
+                    <i class="fa-solid fa-paw"></i>
+                  </span>
+                  @if (cat.coverImageUrl) {
+                    <img
+                      class="featured__image"
+                      [src]="imageUrl(cat.coverImageUrl)"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      (error)="$any($event.target).hidden = true"
+                    />
+                  }
+                </div>
+                <div class="featured__body">
+                  <h3 class="card__title">{{ cat.name }}</h3>
+                  <div class="pills">
+                    <span class="pill pill--{{ cat.status }}">{{ statusLabels[cat.status] }}</span>
+                    @if (cat.isUrgent) {
+                      <span class="tag tag--urgent">{{ urgentLabel }}</span>
+                    }
+                  </div>
+                </div>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+}
