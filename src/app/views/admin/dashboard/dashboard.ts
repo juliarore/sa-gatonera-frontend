@@ -21,15 +21,26 @@ import { ADMIN_TEXT } from '../shared/admin-text';
 import { focusHeading } from '../shared/focus-heading';
 import { AdminDashboardService } from './admin-dashboard.service';
 import {
-  ADOPTION_REQUESTS_LIST_PATH,
   CAT_STATS,
   CATS_LIST_PATH,
   DASHBOARD_TEXT,
   greeting,
-  PENDING_ADOPTION_REQUESTS_QUERY,
+  PENDING_LIST_SIZE,
+  PENDING_REQUESTS_QUERY,
   URGENT_CATS_QUERY,
 } from './dashboard.constants';
-import { AdminDashboard } from './dashboard.models';
+import { AdminDashboard, PendingItem, PendingLink, PendingSummary } from './dashboard.models';
+import { ADMIN_LABELS } from '../../../layouts/admin-layout/admin-menu';
+import { APPLICANT_LABEL, CAT_LABEL } from '../adoption-requests/admin-adoption-request.constants';
+import {
+  CONTACT_SUBJECT_LABELS,
+  SENDER_LABEL,
+  SUBJECT_LABEL,
+} from '../contact-requests/admin-contact-request.constants';
+import {
+  ADMIN_ADOPTION_REQUESTS_PATH,
+  ADMIN_CONTACT_REQUESTS_PATH,
+} from '../../../shared/navigation/routes';
 
 @Component({
   imports: [RouterLink],
@@ -50,8 +61,7 @@ export class Dashboard {
   protected readonly statusLabels = STATUS_LABELS;
   protected readonly catStats = CAT_STATS;
   protected readonly catsPath = CATS_LIST_PATH;
-  protected readonly requestsPath = ADOPTION_REQUESTS_LIST_PATH;
-  protected readonly pendingQuery = PENDING_ADOPTION_REQUESTS_QUERY;
+  protected readonly pendingQuery = PENDING_REQUESTS_QUERY;
   protected readonly urgentQuery = URGENT_CATS_QUERY;
   protected readonly imageUrl = imageUrl;
   protected readonly urgentLabel = URGENT_LABEL;
@@ -62,6 +72,61 @@ export class Dashboard {
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
   protected readonly title = computed(() => greeting(this.user()?.name ?? ''));
+  protected readonly pending = computed<PendingSummary | null>(() => {
+    const dashboard = this.dashboard();
+    const adoption = dashboard?.adoptionRequests;
+    const contact = dashboard?.contactRequests;
+    if (!adoption && !contact) {
+      return null;
+    }
+    const items: PendingItem[] = [
+      ...(adoption?.recentPending ?? []).map((request) => ({
+        ...request,
+        path: ADMIN_ADOPTION_REQUESTS_PATH,
+        icon: 'fa-file-lines',
+        meta: [
+          { label: CAT_LABEL, value: request.catName },
+          { label: APPLICANT_LABEL, value: request.applicantName },
+        ],
+      })),
+      ...(contact?.recentPending ?? []).map((request) => ({
+        ...request,
+        path: ADMIN_CONTACT_REQUESTS_PATH,
+        icon: 'fa-envelope',
+        meta: [
+          { label: SUBJECT_LABEL, value: CONTACT_SUBJECT_LABELS[request.subject] },
+          { label: SENDER_LABEL, value: request.senderName },
+        ],
+      })),
+    ];
+    const links: PendingLink[] = [
+      ...(adoption
+        ? [
+            {
+              label: ADMIN_LABELS.adoptionRequests,
+              path: ADMIN_ADOPTION_REQUESTS_PATH,
+              count: adoption.pendingCount,
+            },
+          ]
+        : []),
+      ...(contact
+        ? [
+            {
+              label: ADMIN_LABELS.contactRequests,
+              path: ADMIN_CONTACT_REQUESTS_PATH,
+              count: contact.pendingCount,
+            },
+          ]
+        : []),
+    ];
+    return {
+      count: links.reduce((total, link) => total + link.count, 0),
+      items: items
+        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+        .slice(0, PENDING_LIST_SIZE),
+      links,
+    };
+  });
   protected readonly hasSections = computed(() => {
     const dashboard = this.dashboard();
     return Boolean(dashboard?.cats || dashboard?.adoptionRequests || dashboard?.contactRequests);

@@ -37,10 +37,7 @@
             >
               <span class="stat__label">{{ stat.label }}</span>
               <span class="stat__value">{{ cats.counts[stat.key] }}</span>
-              <span
-                class="stat__icon stat__icon--{{ stat.tone }} pill--{{ stat.tone }}"
-                aria-hidden="true"
-              >
+              <span class="stat__icon pill--{{ stat.tone }}" aria-hidden="true">
                 <i class="fa-solid" [class]="stat.icon"></i>
               </span>
             </a>
@@ -50,61 +47,63 @@
     </section>
   }
 
-  @if (data.adoptionRequests || data.cats) {
+  @if (pending() || data.cats) {
     <div class="columns">
-      @if (data.adoptionRequests; as requests) {
+      @if (pending(); as summary) {
         <div class="column">
           <section class="card panel" aria-labelledby="pending-title">
             <div class="panel__header">
               <h2 class="card__title" id="pending-title">{{ text.pending.title }}</h2>
               <span class="count">
-                <span aria-hidden="true">{{ requests.pendingCount }}</span>
-                <span class="visually-hidden">{{ text.pending.count(requests.pendingCount) }}</span>
+                <span aria-hidden="true">{{ summary.count }}</span>
+                <span class="visually-hidden">{{ text.pending.count(summary.count) }}</span>
               </span>
             </div>
-            @if (requests.oldestPending.length === 0) {
+            @if (summary.items.length === 0) {
               <p class="panel__empty">
                 <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                 {{ text.pending.empty }}
               </p>
             } @else {
               <ul class="items" role="list">
-                @for (request of requests.oldestPending; track request.id) {
+                @for (item of summary.items; track item.path + item.id) {
                   <li class="item item--linked">
                     <span class="item__icon" aria-hidden="true">
-                      <i class="fa-solid fa-file-lines"></i>
+                      <i class="fa-solid" [class]="item.icon"></i>
                     </span>
                     <div class="item__info">
                       <a
                         class="item__link item__link--stretched"
-                        [routerLink]="[requestsPath, request.id]"
-                        >#{{ request.referenceNumber }}</a
+                        [routerLink]="[item.path, item.id]"
+                        >#{{ item.referenceNumber }}</a
                       >
                       <p class="item__meta">
-                        <span class="visually-hidden">{{ text.pending.catLabel }}:</span>
-                        {{ request.catName }}
-                        <span aria-hidden="true">·</span>
-                        <span class="visually-hidden">{{ text.pending.applicantLabel }}:</span>
-                        {{ request.applicantName }}
+                        @for (meta of item.meta; track meta.label; let first = $first) {
+                          @if (!first) {
+                            <span aria-hidden="true">·</span>
+                          }
+                          <span class="visually-hidden">{{ meta.label }}:</span>
+                          {{ meta.value }}
+                        }
                       </p>
                     </div>
                     <time
                       class="item__meta"
-                      [attr.datetime]="request.createdAt"
-                      [title]="exactDate(request.createdAt)"
-                      >{{ relativeAge(request.createdAt) }}</time
+                      [attr.datetime]="item.createdAt"
+                      [title]="exactDate(item.createdAt)"
+                      >{{ relativeAge(item.createdAt) }}</time
                     >
                   </li>
                 }
               </ul>
             }
-            <a
-              class="panel__action"
-              [routerLink]="requestsPath"
-              [queryParams]="pendingQuery"
-              [attr.aria-label]="text.pending.manageLabel"
-              >{{ text.pending.manage }}</a
-            >
+            <div class="panel__links">
+              @for (link of summary.links; track link.path) {
+                <a class="panel__action" [routerLink]="link.path" [queryParams]="pendingQuery">{{
+                  text.pending.link(link.label, link.count)
+                }}</a>
+              }
+            </div>
           </section>
         </div>
       }
@@ -140,7 +139,7 @@
                       <a class="item__link" [routerLink]="[catsPath, cat.id]">{{ cat.name }}</a>
                     </div>
                     <div class="pills">
-                      <span class="tag tag--urgent">{{ urgentLabel }}</span>
+                      <span class="pill pill--urgent">{{ urgentLabel }}</span>
                       <span class="pill pill--{{ cat.status }}">{{
                         statusLabels[cat.status]
                       }}</span>
@@ -204,7 +203,7 @@
                   <div class="pills">
                     <span class="pill pill--{{ cat.status }}">{{ statusLabels[cat.status] }}</span>
                     @if (cat.isUrgent) {
-                      <span class="tag tag--urgent">{{ urgentLabel }}</span>
+                      <span class="pill pill--urgent">{{ urgentLabel }}</span>
                     }
                   </div>
                 </div>

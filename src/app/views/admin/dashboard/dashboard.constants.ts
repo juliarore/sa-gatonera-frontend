@@ -1,10 +1,9 @@
 import { ADMIN_LABELS } from '../../../layouts/admin-layout/admin-menu';
-import { ADMIN_PATH } from '../../../shared/navigation/routes';
+import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
 import { CatStatus } from '../cats/cat.models';
 import { DashboardCatCounts } from './dashboard.models';
 
-export const CATS_LIST_PATH = `${ADMIN_PATH}/cats`;
-export const ADOPTION_REQUESTS_LIST_PATH = `${ADMIN_PATH}/adoption-requests`;
+export const CATS_LIST_PATH = ADMIN_CATS_PATH;
 
 const URGENT_CATS_LABEL = 'Gats urgents';
 
@@ -81,7 +80,8 @@ export const CAT_STATS: readonly CatStat[] = [
   },
 ];
 
-export const PENDING_ADOPTION_REQUESTS_QUERY = { status: 'pending' } as const;
+export const PENDING_REQUESTS_QUERY = { status: 'pending' } as const;
+export const PENDING_LIST_SIZE = 5;
 
 export const DASHBOARD_TEXT = {
   subtitle: "Resum de l'activitat de l'associació.",
@@ -94,11 +94,8 @@ export const DASHBOARD_TEXT = {
   pending: {
     title: 'Sol·licituds pendents',
     count: (count: number) => plural(count, 'pendent', 'pendents'),
-    manage: 'Gestionar sol·licituds',
-    manageLabel: "Gestionar les sol·licituds d'adopció pendents",
     empty: 'No hi ha sol·licituds pendents.',
-    catLabel: 'Gat',
-    applicantLabel: 'Sol·licitant',
+    link: (label: string, count: number) => `${label} (${count})`,
   },
   attention: {
     title: URGENT_CATS_LABEL,
