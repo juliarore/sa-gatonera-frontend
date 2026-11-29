@@ -1,13 +1,17 @@
+import { CatStatus } from '../cats/cat.models';
 import { ProtectionsWillingness } from '../../../shared/adoption/adoption-request.models';
-import { SortDirection } from '../shared/list-sort';
-import { AdminPage } from '../shared/admin-list';
 
 export type AdoptionRequestStatus = 'pending' | 'in_progress' | 'accepted' | 'rejected' | 'closed';
 export type AdminAdoptionRequestsSort = 'reference' | 'catName' | 'name' | 'createdAt' | 'status';
 
-interface AdoptionRequestCat {
+export interface AdoptionRequestCatOption {
   id: string;
   name: string;
+}
+
+interface AdoptionRequestCat extends AdoptionRequestCatOption {
+  slug: string;
+  status: CatStatus;
 }
 
 export interface AdminAdoptionRequest {
@@ -20,17 +24,6 @@ export interface AdminAdoptionRequest {
   status: AdoptionRequestStatus;
   cat: AdoptionRequestCat;
   createdAt: string;
-}
-
-export type AdminAdoptionRequestsPage = AdminPage<AdminAdoptionRequest>;
-
-export interface AdminAdoptionRequestsQuery {
-  search?: string;
-  status?: AdoptionRequestStatus | '';
-  sort?: AdminAdoptionRequestsSort;
-  dir?: SortDirection;
-  page?: number;
-  limit?: number;
 }
 
 export interface AdminAdoptionRequestDetail extends AdminAdoptionRequest {

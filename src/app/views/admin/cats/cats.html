@@ -126,20 +126,12 @@
           <thead>
             <tr>
               @for (column of sortColumns; track column.sort) {
-                <th scope="col" [attr.aria-sort]="ariaSort(column.sort)">
-                  <button type="button" class="table__sort" (click)="sortBy(column.sort)">
-                    {{ column.header }}
-                    <i
-                      class="fa-solid"
-                      [class]="{
-                        'fa-sort': ariaSort(column.sort) === 'none',
-                        'fa-sort-up': ariaSort(column.sort) === 'ascending',
-                        'fa-sort-down': ariaSort(column.sort) === 'descending',
-                      }"
-                      aria-hidden="true"
-                    ></i>
-                  </button>
-                </th>
+                <th
+                  appSortHeader
+                  [label]="column.header"
+                  [ariaSort]="ariaSort(column.sort)"
+                  (sorted)="sortBy(column.sort)"
+                ></th>
               }
               <th scope="col">{{ listText.actions }}</th>
             </tr>
@@ -151,7 +143,7 @@
                   <div class="cat">
                     <a
                       class="cat__avatar"
-                      [routerLink]="['/admin/cats', cat.id]"
+                      [routerLink]="[catsPath, cat.id]"
                       tabindex="-1"
                       aria-hidden="true"
                     >
@@ -170,9 +162,7 @@
                     </a>
                     <div class="cat__info">
                       <p class="cat__name">
-                        <a class="cat__link" [routerLink]="['/admin/cats', cat.id]">{{
-                          cat.name
-                        }}</a>
+                        <a class="cat__link" [routerLink]="[catsPath, cat.id]">{{ cat.name }}</a>
                         @if (cat.isFeatured) {
                           <i class="fa-solid fa-star cat__star" aria-hidden="true"></i>
                           <span class="visually-hidden">{{ featuredLabel }}</span>
@@ -204,7 +194,7 @@
                   <div class="actions">
                     <a
                       class="btn-icon"
-                      [routerLink]="['/admin/cats', cat.id]"
+                      [routerLink]="[catsPath, cat.id]"
                       [queryParams]="{ edit: true }"
                       [attr.aria-label]="text.editFor(cat.name)"
                     >

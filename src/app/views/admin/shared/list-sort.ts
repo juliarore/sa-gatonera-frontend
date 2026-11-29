@@ -1,3 +1,5 @@
+import { AriaSort } from './sort-header';
+
 export type SortDirection = 'asc' | 'desc';
 
 export interface SortColumn<S extends string> {
@@ -27,10 +29,7 @@ export function nextSort<S extends string>(
   return { sort, dir: 'asc' };
 }
 
-export function ariaSort<S extends string>(
-  current: SortState<S>,
-  sort: S,
-): 'ascending' | 'descending' | 'none' {
+export function ariaSort<S extends string>(current: SortState<S>, sort: S): AriaSort {
   if (current.sort !== sort) {
     return 'none';
   }
@@ -43,4 +42,12 @@ export function sortDescription<S extends string>(
 ): string {
   const column = columns.find((item) => item.sort === current.sort)!;
   return `${column.label} (${column.directions[current.dir]})`;
+}
+
+export type ListColumn<S extends string> = SortColumn<S> | { header: string; sort?: undefined };
+
+export function sortableColumns<S extends string>(
+  columns: readonly ListColumn<S>[],
+): SortColumn<S>[] {
+  return columns.filter((column): column is SortColumn<S> => column.sort !== undefined);
 }

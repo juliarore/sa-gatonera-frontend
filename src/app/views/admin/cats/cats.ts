@@ -56,6 +56,8 @@ import { focusHeading } from '../shared/focus-heading';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { ariaSort, nextSort, SortDirection, sortDescription } from '../shared/list-sort';
+import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
+import { AriaSort, SortHeader } from '../shared/sort-header';
 import {
   ADMIN_LIST_TEXT,
   debouncedSearch,
@@ -102,7 +104,7 @@ function parseUrlState(params: ParamMap): CatsUrlState {
 
 @Component({
   selector: 'app-cats',
-  imports: [RouterLink, DeleteDialog, Pagination, StatusNotice],
+  imports: [SortHeader, RouterLink, DeleteDialog, Pagination, StatusNotice],
   templateUrl: './cats.html',
   styleUrl: './cats.scss',
 })
@@ -162,6 +164,7 @@ export class Cats {
   protected readonly error = signal(false);
 
   protected readonly text = CATS_LIST_TEXT;
+  protected readonly catsPath = ADMIN_CATS_PATH;
   protected readonly listText = ADMIN_LIST_TEXT;
   protected readonly adminText = ADMIN_TEXT;
   protected readonly shown = computed(() => shownRange(this.catsPage()));
@@ -248,7 +251,7 @@ export class Cats {
     );
   }
 
-  protected ariaSort(sort: AdminCatsSort): 'ascending' | 'descending' | 'none' {
+  protected ariaSort(sort: AdminCatsSort): AriaSort {
     return ariaSort(this.state(), sort);
   }
 

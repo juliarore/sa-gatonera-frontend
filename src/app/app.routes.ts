@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
 import { ADMIN_LABELS } from './layouts/admin-layout/admin-menu';
+const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
+
 export const routes: Routes = [
   {
     path: '',
@@ -158,6 +160,33 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./views/admin/adoption-request-detail/adoption-request-detail').then(
                 (m) => m.AdoptionRequestDetail,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'contact-requests',
+        data: {
+          breadcrumb: ADMIN_LABELS.contactRequests,
+          roles: ADMIN_SECTION_ROLES.contactRequests,
+        },
+        canActivate: [roleGuard],
+        children: [
+          {
+            path: '',
+            title: `${ADMIN_LABELS.contactRequests} | Sa Gatonera`,
+            loadComponent: () =>
+              import('./views/admin/contact-requests/contact-requests').then(
+                (m) => m.ContactRequests,
+              ),
+          },
+          {
+            path: ':id',
+            title: `${CONTACT_REQUEST_DETAIL_LABEL} | Sa Gatonera`,
+            data: { breadcrumb: CONTACT_REQUEST_DETAIL_LABEL },
+            loadComponent: () =>
+              import('./views/admin/contact-request-detail/contact-request-detail').then(
+                (m) => m.ContactRequestDetail,
               ),
           },
         ],

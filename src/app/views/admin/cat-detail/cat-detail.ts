@@ -1,3 +1,4 @@
+import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
 import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
@@ -95,6 +96,7 @@ export class CatDetail {
   private readonly retry$ = new BehaviorSubject<void>(undefined);
 
   protected readonly text = CAT_DETAIL_TEXT;
+  protected readonly catsPath = ADMIN_CATS_PATH;
   protected readonly adminText = ADMIN_TEXT;
   protected readonly deleteText = DELETE_CAT_TEXT;
   protected readonly genderLabels = GENDER_LABELS;
@@ -255,11 +257,11 @@ export class CatDetail {
   }
 
   protected onDeleted(): void {
-    this.router.navigate(['/admin/cats'], { state: { deleted: true } });
+    this.router.navigate([ADMIN_CATS_PATH], { state: { deleted: true } });
   }
 
   protected onGone(): void {
-    this.router.navigate(['/admin/cats'], { state: { gone: true } });
+    this.router.navigate([ADMIN_CATS_PATH], { state: { gone: true } });
   }
 
   protected closeSaved(): void {

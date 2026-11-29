@@ -3,6 +3,7 @@ export const ADMIN_TEXT = {
   no: 'No',
   edit: 'Editar',
   retry: 'Reintentar',
+  newTab: (label: string) => `${label} (s'obre en una pestanya nova)`,
   saved: 'Canvis desats',
   closeMessage: 'Tanca el missatge',
   badRequest:

@@ -1,10 +1,16 @@
 import { AdminSection } from '../../core/auth/auth.constants';
-import { ADMIN_PATH } from '../../shared/navigation/routes';
+import {
+  ADMIN_ADOPTION_REQUESTS_PATH,
+  ADMIN_CATS_PATH,
+  ADMIN_CONTACT_REQUESTS_PATH,
+  ADMIN_PATH,
+} from '../../shared/navigation/routes';
 
 export const ADMIN_LABELS = {
   dashboard: "Panell d'administració",
   cats: 'Gats',
   adoptionRequests: "Sol·licituds d'adopció",
+  contactRequests: 'Sol·licituds de contacte',
   news: 'Publicacions',
 } as const;
 
@@ -17,12 +23,18 @@ export interface AdminMenuItem {
 
 export const ADMIN_MENU: readonly AdminMenuItem[] = [
   { label: 'Inici', icon: 'fa-house', path: ADMIN_PATH },
-  { label: ADMIN_LABELS.cats, icon: 'fa-cat', path: `${ADMIN_PATH}/cats`, section: 'cats' },
+  { label: ADMIN_LABELS.cats, icon: 'fa-cat', path: ADMIN_CATS_PATH, section: 'cats' },
   {
     label: ADMIN_LABELS.adoptionRequests,
     icon: 'fa-file-lines',
-    path: `${ADMIN_PATH}/adoption-requests`,
+    path: ADMIN_ADOPTION_REQUESTS_PATH,
     section: 'adoptionRequests',
+  },
+  {
+    label: ADMIN_LABELS.contactRequests,
+    icon: 'fa-envelope',
+    path: ADMIN_CONTACT_REQUESTS_PATH,
+    section: 'contactRequests',
   },
   { label: ADMIN_LABELS.news, icon: 'fa-newspaper', path: `${ADMIN_PATH}/news`, section: 'news' },
 ];

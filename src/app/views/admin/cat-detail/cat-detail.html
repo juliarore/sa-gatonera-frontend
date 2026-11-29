@@ -5,7 +5,7 @@
 } @else if (notFound()) {
   <div class="state" role="alert">
     <p>{{ text.notFound }}</p>
-    <a class="btn btn--secondary" routerLink="/admin/cats">{{ text.backToList }}</a>
+    <a class="btn btn--secondary" [routerLink]="catsPath">{{ text.backToList }}</a>
   </div>
 } @else if (error()) {
   <div class="state" role="alert">
@@ -122,7 +122,7 @@
                 <ul class="paired-cat">
                   @for (mate of cat.adoptionGroupMates; track mate.id) {
                     <li>
-                      <a class="paired-cat__link" [routerLink]="['/admin/cats', mate.id]">
+                      <a class="paired-cat__link" [routerLink]="[catsPath, mate.id]">
                         {{ mate.name }}
                       </a>
                     </li>

@@ -31,13 +31,32 @@
         <select
           id="adoption-requests-status"
           class="control"
-          [class.control--active]="state().status"
-          (change)="onStatusChange($event)"
+          [class.control--active]="state().filters.status"
+          (change)="onFilterChange('status', $event)"
         >
-          <option value="" [selected]="state().status === ''">{{ listText.allStatuses }}</option>
+          <option value="" [selected]="state().filters.status === ''">
+            {{ listText.allStatuses }}
+          </option>
           @for (option of statusOptions; track option.value) {
-            <option [value]="option.value" [selected]="state().status === option.value">
+            <option [value]="option.value" [selected]="state().filters.status === option.value">
               {{ option.label }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="visually-hidden" for="adoption-requests-cat">{{ text.catLabel }}</label>
+        <select
+          id="adoption-requests-cat"
+          class="control"
+          [class.control--active]="state().filters.catId"
+          (change)="onFilterChange('catId', $event)"
+        >
+          <option value="" [selected]="state().filters.catId === ''">{{ text.allCats }}</option>
+          @for (cat of cats(); track cat.id) {
+            <option [value]="cat.id" [selected]="state().filters.catId === cat.id">
+              {{ cat.name }}
             </option>
           }
         </select>
@@ -59,7 +78,7 @@
   <div class="card__header">
     <h2 class="card__title" id="adoption-requests-title">{{ text.tableTitle }}</h2>
     <p class="card__meta" aria-live="polite">
-      @if (requestsPage(); as result) {
+      @if (results(); as result) {
         {{ listText.records(result.total) }} · {{ sortSummary() }}
       }
     </p>
@@ -74,7 +93,7 @@
         {{ adminText.retry }}
       </button>
     </div>
-  } @else if (requestsPage(); as result) {
+  } @else if (results(); as result) {
     @if (result.items.length === 0) {
       <p class="state" role="status">{{ hasFilters() ? text.emptyFiltered : text.empty }}</p>
     } @else {
@@ -94,20 +113,12 @@
             <tr>
               @for (column of columns; track column.header) {
                 @if (column.sort; as sort) {
-                  <th scope="col" [attr.aria-sort]="ariaSort(sort)">
-                    <button type="button" class="table__sort" (click)="sortBy(sort)">
-                      {{ column.header }}
-                      <i
-                        class="fa-solid"
-                        [class]="{
-                          'fa-sort': ariaSort(sort) === 'none',
-                          'fa-sort-up': ariaSort(sort) === 'ascending',
-                          'fa-sort-down': ariaSort(sort) === 'descending',
-                        }"
-                        aria-hidden="true"
-                      ></i>
-                    </button>
-                  </th>
+                  <th
+                    appSortHeader
+                    [label]="column.header"
+                    [ariaSort]="ariaSort(sort)"
+                    (sorted)="sortBy(sort)"
+                  ></th>
                 } @else {
                   <th scope="col">{{ column.header }}</th>
                 }
@@ -119,14 +130,12 @@
             @for (request of result.items; track request.id) {
               <tr>
                 <th scope="row">
-                  <a class="table__link" [routerLink]="['/admin/adoption-requests', request.id]"
+                  <a class="table__link" [routerLink]="[request.id]"
                     >#{{ request.referenceNumber }}</a
                   >
                 </th>
                 <td>
-                  <a class="table__cat" [routerLink]="['/admin/cats', request.cat.id]">{{
-                    request.cat.name
-                  }}</a>
+                  {{ request.cat.name }}
                 </td>
                 <td>{{ request.firstName }} {{ request.lastName }}</td>
                 <td>
@@ -143,7 +152,7 @@
                   <div class="actions">
                     <a
                       class="btn-icon"
-                      [routerLink]="['/admin/adoption-requests', request.id]"
+                      [routerLink]="[request.id]"
                       [queryParams]="{ edit: true }"
                       [attr.aria-label]="text.editFor(request.referenceNumber)"
                     >

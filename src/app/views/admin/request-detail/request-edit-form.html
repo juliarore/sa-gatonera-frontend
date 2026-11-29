@@ -1,0 +1,53 @@
+<form class="summary-form" novalidate [formGroup]="form()" (ngSubmit)="submitted.emit()">
+  <div class="field">
+    <label class="field__label" [for]="idPrefix() + '-status'">{{ text.status }}</label>
+    <select
+      #statusSelect
+      [id]="idPrefix() + '-status'"
+      class="control"
+      formControlName="status"
+      [attr.aria-describedby]="idPrefix() + '-status-help'"
+    >
+      @for (option of statusOptions(); track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+    <p class="field__help" [id]="idPrefix() + '-status-help'">
+      {{ statusDescriptions()[form().controls.status.value] }}
+    </p>
+  </div>
+  <ng-content />
+  <div class="field">
+    <label class="field__label" [for]="idPrefix() + '-notes'">{{ text.notes }}</label>
+    <textarea
+      [id]="idPrefix() + '-notes'"
+      class="control control--textarea"
+      rows="5"
+      formControlName="internalNotes"
+      [attr.aria-invalid]="notesTooLong() ? 'true' : null"
+      [attr.aria-describedby]="notesTooLong() ? idPrefix() + '-notes-error' : null"
+    ></textarea>
+    @if (notesTooLong()) {
+      <p class="form-field__error" [id]="idPrefix() + '-notes-error'">
+        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        {{ text.notesTooLong }}
+      </p>
+    }
+  </div>
+
+  @if (saveError(); as message) {
+    <div class="form-alert" role="alert">
+      <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+      <p>{{ message }}</p>
+    </div>
+  }
+
+  <div class="summary-form__actions">
+    <button type="submit" class="btn btn--primary" [disabled]="saving()">
+      {{ saving() ? savingLabel : text.save }}
+    </button>
+    <button type="button" class="btn btn--secondary" (click)="cancelled.emit()">
+      {{ cancelLabel }}
+    </button>
+  </div>
+</form>

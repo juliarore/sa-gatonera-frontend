@@ -1,0 +1,19 @@
+@use '../../../../styles/abstracts/admin';
+
+@include admin.list;
+@include admin.request-table;
+
+.table {
+  th,
+  td {
+    padding-inline: var(--space-3);
+  }
+}
+
+.table__excerpt {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

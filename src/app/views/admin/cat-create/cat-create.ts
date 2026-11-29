@@ -1,3 +1,4 @@
+import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
 import { isPlatformBrowser } from '@angular/common';
 import { Component, DestroyRef, inject, PLATFORM_ID, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -100,7 +101,8 @@ export class CatCreate {
       .create(body)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (cat) => this.router.navigate(['/admin/cats', cat.id], { state: { created: true } }),
+        next: (cat) =>
+          this.router.navigate([ADMIN_CATS_PATH, cat.id], { state: { created: true } }),
         error: (error: unknown) => {
           this.saving.set(false);
           const { fieldError, status } = parseSaveError(error);
@@ -116,7 +118,7 @@ export class CatCreate {
   }
 
   protected cancel(): void {
-    this.router.navigate(['/admin/cats']);
+    this.router.navigate([ADMIN_CATS_PATH]);
   }
 
   protected reload(): void {

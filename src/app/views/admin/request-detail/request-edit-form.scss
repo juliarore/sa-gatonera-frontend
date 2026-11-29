@@ -1,0 +1,17 @@
+@use '../../../../styles/abstracts/admin';
+
+@include admin.form-controls;
+
+p {
+  margin: 0;
+}
+
+.summary-form {
+  @include admin.card-stack;
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+}

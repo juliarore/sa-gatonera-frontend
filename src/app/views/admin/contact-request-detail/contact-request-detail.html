@@ -1,0 +1,127 @@
+<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="saved.set(null)" />
+
+@if (loading()) {
+  <p class="state" role="status">{{ text.loading }}</p>
+} @else if (notFound()) {
+  <div class="state" role="alert">
+    <p>{{ text.notFound }}</p>
+    <a class="btn btn--secondary" [routerLink]="listPath">{{ text.backToList }}</a>
+  </div>
+} @else if (error()) {
+  <div class="state" role="alert">
+    <p>{{ text.error }}</p>
+    <button type="button" class="btn btn--secondary" (click)="reload()">
+      {{ adminText.retry }}
+    </button>
+  </div>
+} @else if (request(); as request) {
+  <h1 #heading>{{ requestTitle(request.referenceNumber) }}</h1>
+
+  <div class="sections request-layout">
+    <section class="card" aria-labelledby="sender-title">
+      <div class="card__header">
+        <h2 class="card__title" id="sender-title">{{ text.sender.title }}</h2>
+      </div>
+      <dl class="details">
+        <div class="details__row">
+          <dt>{{ text.sender.firstName }}</dt>
+          <dd>{{ request.firstName }}</dd>
+        </div>
+        @if (request.lastName) {
+          <div class="details__row">
+            <dt>{{ text.sender.lastName }}</dt>
+            <dd>{{ request.lastName }}</dd>
+          </div>
+        }
+        <div class="details__row">
+          <dt>{{ text.sender.email }}</dt>
+          <dd>
+            <a class="details__link" [href]="'mailto:' + request.email">{{ request.email }}</a>
+          </dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.sender.privacy }}</dt>
+          <dd>{{ text.sender.privacyAccepted(request.privacyAcceptedAt) }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="summary-title">
+      <div class="card__header">
+        <h2 class="card__title" id="summary-title">{{ text.summary.title }}</h2>
+        @if (!editing()) {
+          <app-request-edit-button (edited)="startEdit()" />
+        }
+      </div>
+
+      <ng-template #facts>
+        <div class="details__row">
+          <dt>{{ text.summary.subject }}</dt>
+          <dd>{{ subjectLabels[request.subject] }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.createdAt }}</dt>
+          <dd>{{ request.createdAt }}</dd>
+        </div>
+      </ng-template>
+
+      @if (editing()) {
+        <app-request-edit-form
+          idPrefix="contact-request"
+          [form]="form"
+          [statusOptions]="statusOptions"
+          [statusDescriptions]="statusDescriptions"
+          [saving]="saving()"
+          [saveError]="saveError()"
+          [notesTooLong]="notesTooLong()"
+          (submitted)="save()"
+          (cancelled)="cancelEdit()"
+        >
+          <dl class="details">
+            <ng-container [ngTemplateOutlet]="facts" />
+          </dl>
+        </app-request-edit-form>
+      } @else {
+        <dl class="details">
+          <div class="details__row">
+            <dt>{{ text.summary.status }}</dt>
+            <dd>
+              <span class="pill pill--{{ request.status }}">{{
+                statusLabels[request.status]
+              }}</span>
+            </dd>
+          </div>
+          <ng-container [ngTemplateOutlet]="facts" />
+          <div class="details__row">
+            <dt>{{ text.summary.notes }}</dt>
+            @if (request.internalNotes) {
+              <dd class="details__text message">{{ request.internalNotes }}</dd>
+            } @else {
+              <dd class="muted">{{ text.summary.noNotes }}</dd>
+            }
+          </div>
+        </dl>
+        <app-request-delete-button
+          [label]="deleteText.actionFor(request.referenceNumber)"
+          (removed)="deleting.set(true)"
+        />
+      }
+    </section>
+
+    <section class="card card--wide" aria-labelledby="message-title">
+      <h2 class="card__title" id="message-title">{{ text.message.title }}</h2>
+      <p class="details__text message">{{ request.message }}</p>
+    </section>
+  </div>
+
+  @if (deleting()) {
+    <app-delete-dialog
+      [question]="deleteText.question(request.referenceNumber)"
+      [errorMessage]="deleteText.error"
+      [action]="deleteRequest"
+      (deleted)="onDeleted()"
+      (gone)="onGone()"
+      (cancelled)="deleting.set(false)"
+    />
+  }
+}
