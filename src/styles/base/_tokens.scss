@@ -6,6 +6,7 @@
   --color-surface-cream: #fcf5ed;
   --color-surface-cream-strong: #f7efe6;
   --color-surface-gray: #efedeb;
+  --color-surface-admin: color-mix(in srgb, var(--color-surface-cream) 35%, var(--color-white));
   --color-accent-turquoise: #109dc0;
   --color-accent-turquoise-strong: color-mix(in srgb, var(--color-accent-turquoise) 80%, black);
   --color-urgent: #c75000;

@@ -1,0 +1,71 @@
+@use '../../../../styles/abstracts/admin';
+@use '../../../../styles/abstracts/breakpoints' as bp;
+
+$card-max-width: 440px;
+$logo-max-width: 220px;
+
+:host {
+  display: block;
+}
+
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-8);
+  background-color: var(--color-surface-admin);
+
+  @include bp.below-tablet {
+    padding: var(--space-4);
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: $card-max-width;
+    min-width: 0;
+
+    @include bp.tablet {
+      padding: var(--space-8);
+    }
+  }
+
+  &__logo {
+    display: block;
+    align-self: center;
+    width: 100%;
+    max-width: $logo-max-width;
+    height: auto;
+  }
+
+  &__title {
+    margin: var(--space-1) 0;
+    text-align: center;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  &__submit {
+    width: 100%;
+  }
+
+  &__back {
+    @include admin.back-link;
+
+    align-self: center;
+    min-height: var(--size-touch);
+    font-weight: 600;
+  }
+
+  .notice,
+  .form-alert p {
+    margin: 0;
+  }
+}

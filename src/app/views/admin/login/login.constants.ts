@@ -1,0 +1,27 @@
+export const LOGIN_TEXT = {
+  title: 'Inicia sessió',
+  backToPublic: 'Torna a la web pública',
+  email: 'Correu electrònic',
+  password: 'Contrasenya',
+  submit: 'Inicia la sessió',
+  sending: 'Iniciant la sessió...',
+  expired: 'La sessió ha caducat. Torna a iniciar-la.',
+  logoAlt: 'Sa Gatonera Blanes',
+} as const;
+
+export const LOGIN_SERVER_ERRORS = {
+  credentials: 'El correu electrònic o la contrasenya no són correctes.',
+  tooMany: "Has fet massa intents. Torna-ho a provar d'aquí a uns minuts.",
+  failed: "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
+} as const;
+
+export type LoginServerError = keyof typeof LOGIN_SERVER_ERRORS;
+
+export const LOGIN_FORM_ERRORS: Record<string, Record<string, string>> = {
+  email: {
+    required: 'Introdueix el correu electrònic.',
+    email: 'Introdueix un correu electrònic vàlid.',
+    maxlength: 'El correu electrònic no pot tenir més de 254 caràcters.',
+  },
+  password: { required: 'Introdueix la contrasenya.' },
+};

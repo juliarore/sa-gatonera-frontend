@@ -50,15 +50,11 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
   {
-    path: 'admin/cats/create',
+    path: 'admin',
     renderMode: RenderMode.Client,
   },
   {
-    path: 'admin/cats/:id',
-    renderMode: RenderMode.Client,
-  },
-  {
-    path: 'admin/adoption-requests/:id',
+    path: 'admin/**',
     renderMode: RenderMode.Client,
   },
   {

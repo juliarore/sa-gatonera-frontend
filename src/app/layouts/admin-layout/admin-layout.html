@@ -13,66 +13,46 @@
     <nav class="sidebar__nav" aria-label="Menú principal">
       <p class="sidebar__label" id="menu-principal">Menú principal</p>
       <ul class="menu" aria-labelledby="menu-principal">
-        <li>
-          <a
-            class="menu__item"
-            routerLink="/admin"
-            routerLinkActive="menu__item--active"
-            ariaCurrentWhenActive="page"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Inici</span>
-          </a>
-        </li>
-        <li>
-          <a
-            class="menu__item"
-            routerLink="/admin/cats"
-            routerLinkActive="menu__item--active"
-            ariaCurrentWhenActive="page"
-          >
-            <i class="fa-solid fa-cat" aria-hidden="true"></i>
-            <span>Gats</span>
-          </a>
-        </li>
-        <li>
-          <a
-            class="menu__item"
-            routerLink="/admin/adoption-requests"
-            routerLinkActive="menu__item--active"
-            ariaCurrentWhenActive="page"
-          >
-            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-            <span>Sol·licituds d'adopció</span>
-          </a>
-        </li>
-        <li>
-          <a
-            class="menu__item"
-            routerLink="/admin/news"
-            routerLinkActive="menu__item--active"
-            ariaCurrentWhenActive="page"
-          >
-            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
-            <span>Publicacions</span>
-          </a>
-        </li>
+        @for (item of menuItems(); track item.path) {
+          <li>
+            <a
+              class="menu__item"
+              [routerLink]="item.path"
+              routerLinkActive="menu__item--active"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: item.path === adminPath }"
+            >
+              <i class="fa-solid" [class]="item.icon" aria-hidden="true"></i>
+              <span>{{ item.label }}</span>
+            </a>
+          </li>
+        }
       </ul>
 
       <p class="sidebar__label" id="compte">Compte</p>
       <ul class="menu" aria-labelledby="compte">
         <li>
-          <span class="menu__item">
-            <i class="fa-solid fa-user" aria-hidden="true"></i>
-            <span>Administrador</span>
-          </span>
+          @if (user(); as user) {
+            <span class="menu__item">
+              <i class="fa-solid fa-user" aria-hidden="true"></i>
+              <span class="menu__user">
+                <span>{{ user.name }}</span>
+                <span class="menu__role">{{ roleLabels[user.role] }}</span>
+              </span>
+            </span>
+          }
         </li>
         <li>
           <span class="menu__item menu__item--muted">
             <i class="fa-solid fa-gear" aria-hidden="true"></i>
-            <span>Gestió del compte</span>
+            <span>{{ accountText.manageAccount }}</span>
           </span>
+        </li>
+        <li>
+          <button type="button" class="menu__item menu__item--button" (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>{{ accountText.logout }}</span>
+          </button>
         </li>
       </ul>
     </nav>
@@ -104,10 +84,10 @@
         [open]="menu.isOpen()"
         (toggled)="menu.toggle()"
       />
-      <app-breadcrumb class="breadcrumb" [items]="breadcrumb()" />
     </header>
 
     <main id="main-content" class="main" tabindex="-1" [attr.inert]="menu.isOpen() ? '' : null">
+      <app-breadcrumb class="breadcrumb" [items]="breadcrumb()" />
       <router-outlet />
     </main>
   </div>

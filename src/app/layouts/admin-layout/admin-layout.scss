@@ -115,6 +115,15 @@ ol {
       color: var(--color-text-muted);
     }
 
+    &--button {
+      width: 100%;
+      border: 0;
+      background: none;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
     &--active {
       @include menu.active-item;
 
@@ -137,7 +146,19 @@ ol {
     }
   }
 
-  a.menu__item:hover {
+  &__user {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__role {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  a.menu__item:hover,
+  button.menu__item:hover {
     background-color: var(--color-surface-cream);
   }
 }
@@ -150,33 +171,17 @@ ol {
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  height: var(--header-height);
-  padding: 0 var(--space-8);
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-
-  &__logo {
-    display: none;
-    height: var(--header-logo-height);
-    width: auto;
-    max-width: 100%;
-  }
-
-  &__toggle {
-    display: none;
-  }
+  display: none;
 }
 
 .main {
   flex: 1;
-  padding: var(--space-8);
-  background-color: color-mix(in srgb, var(--color-surface-cream) 35%, var(--color-white));
+  padding: var(--space-6) var(--space-8) var(--space-8);
+  background-color: var(--color-surface-admin);
+}
+
+.breadcrumb {
+  margin-bottom: var(--space-6);
 }
 
 .backdrop {
@@ -203,6 +208,10 @@ ol {
     }
   }
 
+  .main {
+    scroll-margin-top: var(--header-height);
+  }
+
   .backdrop {
     @include menu.backdrop;
 
@@ -210,17 +219,23 @@ ol {
   }
 
   .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: var(--space-4);
+    height: var(--header-height);
     padding: 0 var(--space-4);
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
 
-    &__logo,
-    &__toggle {
-      display: block;
+    &__logo {
+      height: var(--header-logo-height);
+      width: auto;
+      max-width: 100%;
     }
-  }
-
-  .breadcrumb {
-    display: none;
   }
 }
 

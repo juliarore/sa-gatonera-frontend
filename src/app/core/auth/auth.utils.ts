@@ -1,0 +1,31 @@
+import { ADMIN_LOGIN_PATH } from '../../shared/navigation/routes';
+import { environment } from '../../../environments/environment';
+import { AuthUser, UserRole } from './auth.models';
+
+const AUTH_URL = `${environment.apiUrl}/auth`;
+
+export const AUTH_ENDPOINTS = {
+  login: `${AUTH_URL}/login`,
+  logout: `${AUTH_URL}/logout`,
+  me: `${AUTH_URL}/me`,
+} as const;
+
+export function isApiRequest(url: string): boolean {
+  return url === environment.apiUrl || url.startsWith(`${environment.apiUrl}/`);
+}
+
+export function isAuthRequest(url: string): boolean {
+  return (Object.values(AUTH_ENDPOINTS) as string[]).includes(url.split('?')[0]);
+}
+
+export function safeReturnUrl(url: unknown): string | null {
+  if (typeof url !== 'string' || !/^\/admin(?:[/?#]|$)/.test(url)) {
+    return null;
+  }
+  const path = url.split(/[?#]/)[0];
+  return path === ADMIN_LOGIN_PATH ? null : url;
+}
+
+export function hasRole(user: AuthUser | null, roles?: readonly UserRole[]): boolean {
+  return !!user && (!roles || roles.includes(user.role));
+}

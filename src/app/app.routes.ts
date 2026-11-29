@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
+import { guestGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
 export const routes: Routes = [
   {
     path: '',
@@ -89,7 +91,15 @@ export const routes: Routes = [
     ],
   },
   {
+    path: 'admin/login',
+    title: 'Inicia sessió | Sa Gatonera',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./views/admin/login/login').then((m) => m.Login),
+  },
+  {
     path: 'admin',
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
       {
@@ -101,25 +111,29 @@ export const routes: Routes = [
       {
         path: 'cats',
         title: 'Gestió dels gats | Sa Gatonera',
-        data: { title: 'Gestió dels gats' },
+        data: { title: 'Gestió dels gats', roles: ADMIN_SECTION_ROLES.cats },
+        canActivate: [roleGuard],
         loadComponent: () => import('./views/admin/cats/cats').then((m) => m.Cats),
       },
       {
         path: 'cats/create',
         title: 'Crear gat | Sa Gatonera',
-        data: { title: 'Crear gat' },
+        data: { title: 'Crear gat', roles: ADMIN_SECTION_ROLES.cats },
+        canActivate: [roleGuard],
         loadComponent: () => import('./views/admin/cat-create/cat-create').then((m) => m.CatCreate),
       },
       {
         path: 'cats/:id',
         title: 'Detall del gat | Sa Gatonera',
-        data: { title: 'Detall del gat' },
+        data: { title: 'Detall del gat', roles: ADMIN_SECTION_ROLES.cats },
+        canActivate: [roleGuard],
         loadComponent: () => import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
       },
       {
         path: 'adoption-requests',
         title: "Sol·licituds d'adopció | Sa Gatonera",
-        data: { title: "Sol·licituds d'adopció" },
+        data: { title: "Sol·licituds d'adopció", roles: ADMIN_SECTION_ROLES.adoptionRequests },
+        canActivate: [roleGuard],
         loadComponent: () =>
           import('./views/admin/adoption-requests/adoption-requests').then(
             (m) => m.AdoptionRequests,
@@ -128,7 +142,8 @@ export const routes: Routes = [
       {
         path: 'adoption-requests/:id',
         title: 'Detall de la sol·licitud | Sa Gatonera',
-        data: { title: 'Detall de la sol·licitud' },
+        data: { title: 'Detall de la sol·licitud', roles: ADMIN_SECTION_ROLES.adoptionRequests },
+        canActivate: [roleGuard],
         loadComponent: () =>
           import('./views/admin/adoption-request-detail/adoption-request-detail').then(
             (m) => m.AdoptionRequestDetail,
@@ -137,7 +152,8 @@ export const routes: Routes = [
       {
         path: 'news',
         title: 'Publicacions | Sa Gatonera',
-        data: { title: 'Publicacions' },
+        data: { title: 'Publicacions', roles: ADMIN_SECTION_ROLES.news },
+        canActivate: [roleGuard],
         loadComponent: () => import('./views/admin/news/news').then((m) => m.News),
       },
     ],

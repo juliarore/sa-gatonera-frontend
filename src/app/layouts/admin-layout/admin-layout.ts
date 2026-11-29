@@ -1,5 +1,5 @@
-import { Component, computed, ElementRef, inject, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
   NavigationEnd,
@@ -12,6 +12,11 @@ import { filter, map, startWith } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb';
 import { MenuToggle } from '../../shared/components/menu-toggle/menu-toggle';
 import { CompactMenu } from '../../shared/navigation/compact-menu';
+import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../core/auth/auth.constants';
+import { AuthService } from '../../core/auth/auth.service';
+import { hasRole } from '../../core/auth/auth.utils';
+import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../shared/navigation/routes';
+import { ADMIN_ACCOUNT_TEXT, ADMIN_MENU } from './admin-menu';
 
 const DASHBOARD_LABEL = "Panell d'administració";
 
@@ -27,8 +32,19 @@ export class AdminLayout {
   private readonly route = inject(ActivatedRoute);
   private readonly sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
   private readonly menuToggle = viewChild.required(MenuToggle);
+  private readonly auth = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly menu = inject(CompactMenu);
+  protected readonly user = this.auth.user;
+  protected readonly roleLabels = ROLE_LABELS;
+  protected readonly accountText = ADMIN_ACCOUNT_TEXT;
+  protected readonly adminPath = ADMIN_PATH;
+  protected readonly menuItems = computed(() =>
+    ADMIN_MENU.filter(
+      (item) => !item.section || hasRole(this.user(), ADMIN_SECTION_ROLES[item.section]),
+    ),
+  );
 
   protected readonly pageTitle = toSignal(
     this.router.events.pipe(
@@ -50,7 +66,7 @@ export class AdminLayout {
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       startWith(null),
-      map(() => this.router.url.split(/[?#]/)[0] === '/admin'),
+      map(() => this.router.url.split(/[?#]/)[0] === ADMIN_PATH),
     ),
     { initialValue: false },
   );
@@ -58,7 +74,7 @@ export class AdminLayout {
   protected readonly breadcrumb = computed<BreadcrumbItem[]>(() =>
     this.onDashboard()
       ? [{ label: DASHBOARD_LABEL }]
-      : [{ label: DASHBOARD_LABEL, link: '/admin' }, { label: this.pageTitle() }],
+      : [{ label: DASHBOARD_LABEL, link: ADMIN_PATH }, { label: this.pageTitle() }],
   );
 
   constructor() {
@@ -66,5 +82,12 @@ export class AdminLayout {
       () => this.sidebar().nativeElement,
       () => this.menuToggle(),
     );
+  }
+
+  protected logout(): void {
+    this.auth
+      .logout()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => void this.router.navigate([ADMIN_LOGIN_PATH]));
   }
 }
