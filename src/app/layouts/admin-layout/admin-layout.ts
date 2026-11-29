@@ -1,7 +1,7 @@
 import { Component, computed, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
-  ActivatedRoute,
+  ActivatedRouteSnapshot,
   NavigationEnd,
   Router,
   RouterLink,
@@ -17,8 +17,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { hasRole } from '../../core/auth/auth.utils';
 import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../shared/navigation/routes';
 import { ADMIN_ACCOUNT_TEXT, ADMIN_MENU } from './admin-menu';
-
-const DASHBOARD_LABEL = "Panell d'administració";
+import { AdminPageLabel } from './admin-page-label';
 
 @Component({
   imports: [Breadcrumb, MenuToggle, RouterOutlet, RouterLink, RouterLinkActive],
@@ -29,7 +28,7 @@ const DASHBOARD_LABEL = "Panell d'administració";
 })
 export class AdminLayout {
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
+  private readonly pageLabel = inject(AdminPageLabel).current;
   private readonly sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
   private readonly menuToggle = viewChild.required(MenuToggle);
   private readonly auth = inject(AuthService);
@@ -46,36 +45,33 @@ export class AdminLayout {
     ),
   );
 
-  protected readonly pageTitle = toSignal(
+  private readonly trail = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       startWith(null),
       map(() => {
-        let current = this.route;
-        while (current.firstChild) {
+        const items: BreadcrumbItem[] = [];
+        const segments: string[] = [];
+        let current: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+        while (current) {
+          segments.push(...current.url.map((segment) => segment.path));
+          const label = current.routeConfig?.data?.['breadcrumb'] as string | undefined;
+          if (label) {
+            items.push({ label, link: `/${segments.join('/')}` });
+          }
           current = current.firstChild;
         }
-        return (current.snapshot?.data['title'] as string | undefined) ?? '';
+        return items;
       }),
     ),
-    { initialValue: '' },
+    { initialValue: [] },
   );
 
-  // Al dashboard la miga només mostra «Panell d'administració», sense enllaç, perquè ja som a la pàgina.
-  protected readonly onDashboard = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      startWith(null),
-      map(() => this.router.url.split(/[?#]/)[0] === ADMIN_PATH),
-    ),
-    { initialValue: false },
-  );
-
-  protected readonly breadcrumb = computed<BreadcrumbItem[]>(() =>
-    this.onDashboard()
-      ? [{ label: DASHBOARD_LABEL }]
-      : [{ label: DASHBOARD_LABEL, link: ADMIN_PATH }, { label: this.pageTitle() }],
-  );
+  protected readonly breadcrumb = computed<BreadcrumbItem[]>(() => {
+    const items = this.trail();
+    const last = items.at(-1);
+    return last ? [...items.slice(0, -1), { label: this.pageLabel() ?? last.label }] : items;
+  });
 
   constructor() {
     this.menu.connect(

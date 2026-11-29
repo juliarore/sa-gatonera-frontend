@@ -53,6 +53,7 @@ import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { httpStatus } from '../shared/http-status';
+import { bindAdminPageLabel } from '../../../layouts/admin-layout/admin-page-label';
 
 function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
   return {
@@ -127,6 +128,7 @@ export class CatDetail {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
   constructor() {
+    bindAdminPageLabel(() => (this.loading() ? null : (this.cat()?.name ?? null)));
     const id$ = this.route.paramMap.pipe(map((params) => params.get('id') ?? ''));
     const edit$ = this.route.queryParamMap.pipe(map((params) => params.get('edit') === 'true'));
 

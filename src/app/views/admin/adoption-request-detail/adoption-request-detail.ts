@@ -48,6 +48,7 @@ import {
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { httpStatus } from '../shared/http-status';
+import { bindAdminPageLabel } from '../../../layouts/admin-layout/admin-page-label';
 
 @Component({
   selector: 'app-adoption-request-detail',
@@ -103,6 +104,10 @@ export class AdoptionRequestDetail {
     this.adminAdoptionRequests.delete(this.request()?.id ?? '');
 
   constructor() {
+    bindAdminPageLabel(() => {
+      const request = this.request();
+      return this.loading() || !request ? null : adoptionRequestTitle(request.referenceNumber);
+    });
     const id$ = this.route.paramMap.pipe(map((params) => params.get('id') ?? ''));
 
     combineLatest([id$, this.retry$])

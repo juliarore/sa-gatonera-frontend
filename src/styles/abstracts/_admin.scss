@@ -234,12 +234,6 @@
   .muted {
     color: var(--color-text-muted);
   }
-
-  .back-link {
-    @include back-link;
-
-    align-self: flex-start;
-  }
 }
 
 @mixin back-link {

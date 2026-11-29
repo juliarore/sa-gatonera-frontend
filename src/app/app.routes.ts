@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
+import { ADMIN_LABELS } from './layouts/admin-layout/admin-menu';
 export const routes: Routes = [
   {
     path: '',
@@ -100,59 +101,71 @@ export const routes: Routes = [
     path: 'admin',
     canActivate: [sessionGuard],
     canActivateChild: [sessionGuard],
+    data: { breadcrumb: ADMIN_LABELS.dashboard },
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
       {
         path: '',
         title: 'Panell de control | Sa Gatonera',
-        data: { title: 'Panell de control' },
         loadComponent: () => import('./views/admin/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
         path: 'cats',
-        title: 'Gestió dels gats | Sa Gatonera',
-        data: { title: 'Gestió dels gats', roles: ADMIN_SECTION_ROLES.cats },
+        data: { breadcrumb: ADMIN_LABELS.cats, roles: ADMIN_SECTION_ROLES.cats },
         canActivate: [roleGuard],
-        loadComponent: () => import('./views/admin/cats/cats').then((m) => m.Cats),
-      },
-      {
-        path: 'cats/create',
-        title: 'Crear gat | Sa Gatonera',
-        data: { title: 'Crear gat', roles: ADMIN_SECTION_ROLES.cats },
-        canActivate: [roleGuard],
-        loadComponent: () => import('./views/admin/cat-create/cat-create').then((m) => m.CatCreate),
-      },
-      {
-        path: 'cats/:id',
-        title: 'Detall del gat | Sa Gatonera',
-        data: { title: 'Detall del gat', roles: ADMIN_SECTION_ROLES.cats },
-        canActivate: [roleGuard],
-        loadComponent: () => import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
+        children: [
+          {
+            path: '',
+            title: 'Gestió dels gats | Sa Gatonera',
+            loadComponent: () => import('./views/admin/cats/cats').then((m) => m.Cats),
+          },
+          {
+            path: 'create',
+            title: 'Crear gat | Sa Gatonera',
+            data: { breadcrumb: 'Nou gat' },
+            loadComponent: () =>
+              import('./views/admin/cat-create/cat-create').then((m) => m.CatCreate),
+          },
+          {
+            path: ':id',
+            title: 'Detall del gat | Sa Gatonera',
+            data: { breadcrumb: 'Fitxa del gat' },
+            loadComponent: () =>
+              import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
+          },
+        ],
       },
       {
         path: 'adoption-requests',
-        title: "Sol·licituds d'adopció | Sa Gatonera",
-        data: { title: "Sol·licituds d'adopció", roles: ADMIN_SECTION_ROLES.adoptionRequests },
+        data: {
+          breadcrumb: ADMIN_LABELS.adoptionRequests,
+          roles: ADMIN_SECTION_ROLES.adoptionRequests,
+        },
         canActivate: [roleGuard],
-        loadComponent: () =>
-          import('./views/admin/adoption-requests/adoption-requests').then(
-            (m) => m.AdoptionRequests,
-          ),
-      },
-      {
-        path: 'adoption-requests/:id',
-        title: 'Detall de la sol·licitud | Sa Gatonera',
-        data: { title: 'Detall de la sol·licitud', roles: ADMIN_SECTION_ROLES.adoptionRequests },
-        canActivate: [roleGuard],
-        loadComponent: () =>
-          import('./views/admin/adoption-request-detail/adoption-request-detail').then(
-            (m) => m.AdoptionRequestDetail,
-          ),
+        children: [
+          {
+            path: '',
+            title: "Sol·licituds d'adopció | Sa Gatonera",
+            loadComponent: () =>
+              import('./views/admin/adoption-requests/adoption-requests').then(
+                (m) => m.AdoptionRequests,
+              ),
+          },
+          {
+            path: ':id',
+            title: 'Detall de la sol·licitud | Sa Gatonera',
+            data: { breadcrumb: 'Detall de la sol·licitud' },
+            loadComponent: () =>
+              import('./views/admin/adoption-request-detail/adoption-request-detail').then(
+                (m) => m.AdoptionRequestDetail,
+              ),
+          },
+        ],
       },
       {
         path: 'news',
         title: 'Publicacions | Sa Gatonera',
-        data: { title: 'Publicacions', roles: ADMIN_SECTION_ROLES.news },
+        data: { breadcrumb: ADMIN_LABELS.news, roles: ADMIN_SECTION_ROLES.news },
         canActivate: [roleGuard],
         loadComponent: () => import('./views/admin/news/news').then((m) => m.News),
       },
