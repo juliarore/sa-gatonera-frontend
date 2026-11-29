@@ -1,9 +1,10 @@
 import { CatCharacteristic, CatGender, Compatibility } from '../../../shared/cats/cat.models';
+import { AdminPage } from '../shared/admin-list';
+import { SortDirection } from '../shared/list-sort';
 
 export type CatStatus = 'available' | 'in_foster' | 'reserved' | 'adopted';
 export type AgeGroup = 'kitten' | 'young' | 'adult' | 'senior';
 export type AdminCatsSort = 'name' | 'status' | 'age' | 'entryDate' | 'visibility';
-export type SortDirection = 'asc' | 'desc';
 
 export interface AdminCat {
   id: string;
@@ -22,13 +23,7 @@ export interface AdminCat {
   coverImageAlt: string | null;
 }
 
-export interface AdminCatsPage {
-  items: AdminCat[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-}
+export type AdminCatsPage = AdminPage<AdminCat>;
 
 export interface FeaturedSummary {
   count: number;

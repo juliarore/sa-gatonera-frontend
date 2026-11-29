@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender,
   Component,
@@ -10,28 +11,32 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AdminCatsService } from '../cats/admin-cats.service';
-import { DELETE_CAT_TEXT } from '../cats/cat.constants';
-import { parseSaveError } from '../cats/utils/save-error';
+import { Observable } from 'rxjs';
+
+export const DELETE_DIALOG_TEXT = {
+  confirm: 'Eliminar',
+  deleting: 'Eliminant...',
+  cancel: 'Cancel·lar',
+} as const;
 
 @Component({
-  selector: 'app-delete-cat-dialog',
-  templateUrl: './delete-cat-dialog.html',
-  styleUrl: './delete-cat-dialog.scss',
+  selector: 'app-delete-dialog',
+  templateUrl: './delete-dialog.html',
+  styleUrl: './delete-dialog.scss',
 })
-export class DeleteCatDialog {
-  private readonly adminCats = inject(AdminCatsService);
+export class DeleteDialog {
   private readonly destroyRef = inject(DestroyRef);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
-  readonly catId = input.required<string>();
-  readonly catName = input.required<string>();
+  readonly question = input.required<string>();
+  readonly errorMessage = input.required<string>();
+  readonly action = input.required<() => Observable<void>>();
 
   readonly deleted = output<void>();
   readonly gone = output<void>();
   readonly cancelled = output<void>();
 
-  protected readonly t = DELETE_CAT_TEXT;
+  protected readonly t = DELETE_DIALOG_TEXT;
   protected readonly busy = signal(false);
   protected readonly error = signal(false);
 
@@ -52,14 +57,13 @@ export class DeleteCatDialog {
   protected confirm(): void {
     this.busy.set(true);
     this.error.set(false);
-    this.adminCats
-      .delete(this.catId())
+    this.action()()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.deleted.emit(),
         error: (error: unknown) => {
           this.busy.set(false);
-          if (parseSaveError(error).status === 404) {
+          if (error instanceof HttpErrorResponse && error.status === 404) {
             this.gone.emit();
           } else {
             this.error.set(true);

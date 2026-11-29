@@ -45,12 +45,14 @@ import {
   UpdateCatRequest,
 } from '../cats/cat.models';
 import { toInputDate } from '../../../shared/cats/date';
-import { focusHeading } from '../cats/utils/focus-heading';
+import { focusHeading } from '../shared/focus-heading';
 import { parseSaveError } from '../cats/utils/save-error';
 import { CatForm } from '../cat-form/cat-form';
 import { CatGallery } from '../cat-gallery/cat-gallery';
-import { DeleteCatDialog } from '../delete-cat-dialog/delete-cat-dialog';
+import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
+import { ADMIN_TEXT } from '../shared/admin-text';
+import { httpStatus } from '../shared/http-status';
 
 function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
   return {
@@ -78,7 +80,7 @@ function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
 
 @Component({
   selector: 'app-cat-detail',
-  imports: [RouterLink, CatForm, CatGallery, DeleteCatDialog, StatusNotice],
+  imports: [RouterLink, CatForm, CatGallery, DeleteDialog, StatusNotice],
   templateUrl: './cat-detail.html',
   styleUrl: './cat-detail.scss',
 })
@@ -92,6 +94,7 @@ export class CatDetail {
   private readonly retry$ = new BehaviorSubject<void>(undefined);
 
   protected readonly text = CAT_DETAIL_TEXT;
+  protected readonly adminText = ADMIN_TEXT;
   protected readonly deleteText = DELETE_CAT_TEXT;
   protected readonly genderLabels = GENDER_LABELS;
   protected readonly statusLabels = STATUS_LABELS;
@@ -110,6 +113,7 @@ export class CatDetail {
   protected readonly saved = signal<StatusNoticeMessage | null>(null);
   private createdPending = this.router.currentNavigation()?.extras.state?.['created'] === true;
   protected readonly deleting = signal(false);
+  protected readonly deleteCat = () => this.adminCats.delete(this.cat()?.id ?? '');
   protected readonly saveError = signal<string | null>(null);
   protected readonly fieldError = signal<CatFieldError | null>(null);
   protected readonly editData = signal<{
@@ -149,7 +153,7 @@ export class CatDetail {
             }),
             catchError((error: unknown) => {
               this.cat.set(null);
-              if (parseSaveError(error).status === 404) {
+              if (httpStatus(error) === 404) {
                 this.notFound.set(true);
               } else {
                 this.error.set(true);
@@ -213,7 +217,7 @@ export class CatDetail {
           this.cat.set(updated);
           this.images.set(updated.images);
           this.saving.set(false);
-          this.showSaved(this.text.saved);
+          this.showSaved(ADMIN_TEXT.saved);
           this.leaveEdit();
         },
         error: (error: unknown) => {
@@ -225,9 +229,9 @@ export class CatDetail {
             this.cat.set(null);
             this.notFound.set(true);
           } else if (status === 400) {
-            this.saveError.set(this.text.badRequest);
+            this.saveError.set(ADMIN_TEXT.badRequest);
           } else {
-            this.saveError.set(this.text.saveError);
+            this.saveError.set(ADMIN_TEXT.saveError);
           }
         },
       });

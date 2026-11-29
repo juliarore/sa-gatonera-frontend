@@ -17,7 +17,6 @@ import {
   BehaviorSubject,
   catchError,
   combineLatest,
-  debounceTime,
   EMPTY,
   filter,
   map,
@@ -27,13 +26,13 @@ import {
 } from 'rxjs';
 import { AdminCatsService } from './admin-cats.service';
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
-import { DeleteCatDialog } from '../delete-cat-dialog/delete-cat-dialog';
+import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import {
   DEFAULT_SORT,
   DEFAULT_SORT_DIRECTION,
+  CATS_LIST_TEXT,
   DELETE_CAT_TEXT,
   FEATURED_TEXT,
-  PAGE_SIZE,
   SORT_COLUMNS,
   STATUS_LABELS,
   STATUS_OPTIONS,
@@ -52,11 +51,22 @@ import {
   AgeGroup,
   CatStatus,
   FeaturedSummary,
-  SortDirection,
 } from './cat.models';
-import { focusHeading } from './utils/focus-heading';
+import { focusHeading } from '../shared/focus-heading';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { Pagination } from '../../../shared/components/pagination/pagination';
+import { ariaSort, nextSort, SortDirection, sortDescription } from '../shared/list-sort';
+import {
+  ADMIN_LIST_TEXT,
+  debouncedSearch,
+  deleteNotice,
+  isNavigablePage,
+  PAGE_SIZE,
+  pageAfterDelete,
+  pageParam,
+  shownRange,
+} from '../shared/admin-list';
+import { ADMIN_TEXT } from '../shared/admin-text';
 
 interface CatsUrlState {
   search: string;
@@ -69,8 +79,6 @@ interface CatsUrlState {
   page: number;
 }
 
-const SEARCH_DELAY_MS = 300;
-
 const STATUS_VALUES: string[] = STATUS_OPTIONS.map((option) => option.value);
 const AGE_GROUP_VALUES: string[] = AGE_GROUP_OPTIONS.map((option) => option.value);
 const SORT_VALUES: string[] = SORT_COLUMNS.map((column) => column.sort);
@@ -80,8 +88,6 @@ function parseUrlState(params: ParamMap): CatsUrlState {
   const status = params.get('status') ?? '';
   const ageGroup = params.get('ageGroup') ?? '';
   const sort = params.get('sort') ?? '';
-  const rawPage = params.get('page') ?? '';
-  const page = /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
   return {
     search,
     status: STATUS_VALUES.includes(status) ? (status as CatStatus) : '',
@@ -90,13 +96,13 @@ function parseUrlState(params: ParamMap): CatsUrlState {
     featured: params.get('featured') === 'true',
     sort: SORT_VALUES.includes(sort) ? (sort as AdminCatsSort) : DEFAULT_SORT,
     dir: params.get('dir') === 'asc' ? 'asc' : DEFAULT_SORT_DIRECTION,
-    page: Number.isSafeInteger(page) && page >= 1 ? page : 1,
+    page: pageParam(params.get('page')),
   };
 }
 
 @Component({
   selector: 'app-cats',
-  imports: [RouterLink, DeleteCatDialog, Pagination, StatusNotice],
+  imports: [RouterLink, DeleteDialog, Pagination, StatusNotice],
   templateUrl: './cats.html',
   styleUrl: './cats.scss',
 })
@@ -134,6 +140,7 @@ export class Cats {
 
   protected readonly deleteText = DELETE_CAT_TEXT;
   protected readonly deleteTarget = signal<AdminCat | null>(null);
+  protected readonly deleteCat = () => this.adminCats.delete(this.deleteTarget()?.id ?? '');
   protected readonly notice = signal<StatusNoticeMessage | null>(null);
 
   private readonly state$ = this.route.queryParamMap.pipe(map(parseUrlState));
@@ -146,41 +153,29 @@ export class Cats {
     const { search, status, ageGroup, urgent, featured } = this.state();
     return Boolean(search || status || ageGroup || urgent || featured);
   });
-  protected readonly sortSummary = computed(() => {
-    const { sort, dir } = this.state();
-    const column = SORT_COLUMNS.find((item) => item.sort === sort)!;
-    return `Ordenats per ${column.label} (${column.directions[dir]})`;
-  });
+  protected readonly sortSummary = computed(
+    () => `${CATS_LIST_TEXT.sortedBy} ${sortDescription(SORT_COLUMNS, this.state())}`,
+  );
 
   protected readonly catsPage = signal<AdminCatsPage | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
 
-  protected readonly firstShown = computed(() => {
-    const catsPage = this.catsPage();
-    return catsPage ? (catsPage.page - 1) * catsPage.limit + 1 : 0;
-  });
-  protected readonly lastShown = computed(() => {
-    const catsPage = this.catsPage();
-    return catsPage ? Math.min(catsPage.page * catsPage.limit, catsPage.total) : 0;
-  });
+  protected readonly text = CATS_LIST_TEXT;
+  protected readonly listText = ADMIN_LIST_TEXT;
+  protected readonly adminText = ADMIN_TEXT;
+  protected readonly shown = computed(() => shownRange(this.catsPage()));
 
   constructor() {
     this.searchInput$
-      .pipe(
-        debounceTime(SEARCH_DELAY_MS),
-        filter((search) => search === this.searchDraft()),
-        takeUntilDestroyed(),
-      )
-      .subscribe((search) => this.updateUrl({ search: search.trim() }));
+      .pipe(debouncedSearch(this.searchDraft), takeUntilDestroyed())
+      .subscribe((search) => this.updateUrl({ search }));
 
     if (isPlatformBrowser(this.platformId)) {
       this.loadFeaturedSummary();
-      const navState = this.router.currentNavigation()?.extras.state;
-      if (navState?.['deleted']) {
-        this.showNotice(DELETE_CAT_TEXT.deleted);
-      } else if (navState?.['gone']) {
-        this.showNotice(DELETE_CAT_TEXT.gone);
+      const notice = deleteNotice(this.router.currentNavigation()?.extras.state, DELETE_CAT_TEXT);
+      if (notice) {
+        this.showNotice(notice);
       }
     }
 
@@ -248,31 +243,19 @@ export class Cats {
   }
 
   protected sortBy(sort: AdminCatsSort): void {
-    const state = this.state();
-    const isActive = sort === state.sort;
-    if (isActive && state.dir === 'asc') {
-      this.updateUrl({ sort, dir: 'desc' });
-    } else if (isActive && sort !== DEFAULT_SORT) {
-      this.updateUrl({ sort: DEFAULT_SORT, dir: DEFAULT_SORT_DIRECTION });
-    } else {
-      this.updateUrl({ sort, dir: 'asc' });
-    }
+    this.updateUrl(
+      nextSort(this.state(), sort, { sort: DEFAULT_SORT, dir: DEFAULT_SORT_DIRECTION }),
+    );
   }
 
   protected ariaSort(sort: AdminCatsSort): 'ascending' | 'descending' | 'none' {
-    const state = this.state();
-    if (state.sort !== sort) {
-      return 'none';
-    }
-    return state.dir === 'asc' ? 'ascending' : 'descending';
+    return ariaSort(this.state(), sort);
   }
 
   protected goToPage(page: number): void {
-    const catsPage = this.catsPage();
-    if (!catsPage || page < 1 || page > catsPage.totalPages || page === catsPage.page) {
-      return;
+    if (isNavigablePage(page, this.catsPage())) {
+      this.updateUrl({ page });
     }
-    this.updateUrl({ page });
   }
 
   protected load(): void {
@@ -296,9 +279,9 @@ export class Cats {
     this.deleteTarget.set(null);
     this.showNotice(message);
     this.loadFeaturedSummary();
-    const current = this.catsPage();
-    if (current && current.items.length === 1 && current.page > 1) {
-      this.updateUrl({ page: current.page - 1 });
+    const previousPage = pageAfterDelete(this.catsPage());
+    if (previousPage) {
+      this.updateUrl({ page: previousPage });
     } else {
       this.load();
     }

@@ -1,23 +1,13 @@
 import { JOINT_ADOPTION_LABEL } from '../../../shared/cats/cat.constants';
-import {
-  ActivityLevel,
-  AdminCatsSort,
-  CatFieldError,
-  CatStatus,
-  SortDirection,
-} from './cat.models';
-
-export const PAGE_SIZE = 10;
+import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
+import { ADMIN_TEXT } from '../shared/admin-text';
+import { SortColumn, SortDirection } from '../shared/list-sort';
+import { ActivityLevel, AdminCatsSort, CatFieldError, CatStatus } from './cat.models';
 
 export const DEFAULT_SORT: AdminCatsSort = 'entryDate';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';
 
-export const SORT_COLUMNS: readonly {
-  sort: AdminCatsSort;
-  header: string;
-  label: string;
-  directions: Record<SortDirection, string>;
-}[] = [
+export const SORT_COLUMNS: readonly SortColumn<AdminCatsSort>[] = [
   { sort: 'name', header: 'Gat', label: 'nom', directions: { asc: 'A-Z', desc: 'Z-A' } },
   {
     sort: 'status',
@@ -67,11 +57,14 @@ export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
   high: 'Actiu',
 };
 
+export const CATS_LIST_TEXT = {
+  sortedBy: 'Ordenats per',
+  noun: 'gats',
+} as const;
+
 export const CAT_DETAIL_TEXT = {
   backToList: 'Tornar al llistat',
   featured: 'Destacat',
-  yes: 'Sí',
-  no: 'No',
   general: {
     title: 'Informació general',
     gender: 'Sexe',
@@ -102,18 +95,10 @@ export const CAT_DETAIL_TEXT = {
   group: {
     title: JOINT_ADOPTION_LABEL,
   },
-  edit: 'Editar',
-  editHeading: 'Editar',
-  saved: 'Canvis desats',
   created: 'Gat creat',
-  closeMessage: 'Tanca el missatge',
-  badRequest:
-    "No s'han pogut desar els canvis perquè alguna dada no és vàlida. Revisa el formulari.",
-  saveError: "No s'han pogut desar els canvis. Torna-ho a provar.",
   loading: 'Carregant el gat...',
   notFound: "No s'ha trobat aquest gat.",
   error: "No s'ha pogut carregar el gat. Torna-ho a provar.",
-  retry: 'Reintentar',
 } as const;
 
 export const FEATURED_TEXT = {
@@ -180,7 +165,7 @@ export const CAT_CREATE_TEXT = {
   saving: 'Creant...',
   loading: 'Carregant el formulari...',
   loadError: "No s'ha pogut carregar el formulari. Torna-ho a provar.",
-  retry: CAT_DETAIL_TEXT.retry,
+  retry: ADMIN_TEXT.retry,
   badRequest: "No s'ha pogut crear el gat perquè alguna dada no és vàlida. Revisa el formulari.",
   saveError: "No s'ha pogut crear el gat. Torna-ho a provar.",
 } as const;
@@ -228,11 +213,9 @@ export const IMAGE_TEXT = {
 } as const;
 
 export const DELETE_CAT_TEXT = {
+  ...DELETE_DIALOG_TEXT,
   actionFor: (name: string) => `Eliminar ${name}`,
   question: (name: string) => `Vols eliminar a ${name}? Aquesta acció no es pot desfer.`,
-  confirm: 'Eliminar',
-  deleting: 'Eliminant...',
-  cancel: 'Cancel·lar',
   error: "No s'ha pogut eliminar el gat. Torna-ho a provar.",
   deleted: 'Gat eliminat',
   gone: 'Aquest gat ja no existeix.',

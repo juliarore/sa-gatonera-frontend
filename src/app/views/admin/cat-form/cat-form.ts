@@ -37,6 +37,7 @@ import {
   UpdateCatRequest,
 } from '../cats/cat.models';
 import { personName, requiredText } from '../../../shared/forms/validators';
+import { ADMIN_TEXT } from '../shared/admin-text';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const NAME_MAX_LENGTH = 100;
@@ -85,8 +86,8 @@ export class CatForm {
   protected readonly activityOptions = toOptions(ACTIVITY_LEVEL_LABELS);
   protected readonly compatibilityOptions = toOptions(COMPATIBILITY_LABELS);
   protected readonly yesNoOptions = [
-    { value: true, label: CAT_DETAIL_TEXT.yes },
-    { value: false, label: CAT_DETAIL_TEXT.no },
+    { value: true, label: ADMIN_TEXT.yes },
+    { value: false, label: ADMIN_TEXT.no },
   ];
 
   private attempted = false;

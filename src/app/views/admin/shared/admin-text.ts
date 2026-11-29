@@ -1,0 +1,11 @@
+export const ADMIN_TEXT = {
+  yes: 'Sí',
+  no: 'No',
+  edit: 'Editar',
+  retry: 'Reintentar',
+  saved: 'Canvis desats',
+  closeMessage: 'Tanca el missatge',
+  badRequest:
+    "No s'han pogut desar els canvis perquè alguna dada no és vàlida. Revisa el formulari.",
+  saveError: "No s'han pogut desar els canvis. Torna-ho a provar.",
+} as const;

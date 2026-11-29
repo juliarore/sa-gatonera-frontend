@@ -30,9 +30,9 @@ import {
   PublicCatsFilters,
   PublicCharacteristic,
 } from '../../../../../shared/cats/public-cats.service';
+import { SEARCH_DELAY_MS } from '../../../../../shared/forms/search';
 import { countSelected, DEFAULT_SORT, EMPTY_FILTERS } from './filter-params';
 
-const SEARCH_DELAY_MS = 300;
 const URGENT_FILTER_LABEL = 'Adopció urgent';
 const ALL_GENDERS_LABEL = 'Tots';
 

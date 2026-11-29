@@ -12,7 +12,7 @@
 <app-status-notice [notice]="notice()" (closed)="closeNotice()" (expired)="notice.set(null)" />
 
 <section class="card" aria-labelledby="filters-title">
-  <h2 class="card__title" id="filters-title">Cerca i filtres</h2>
+  <h2 class="card__title" id="filters-title">{{ listText.filtersTitle }}</h2>
   <div class="filters">
     <div class="filters__controls">
       <div class="field field--search">
@@ -38,7 +38,7 @@
           [class.control--active]="state().status"
           (change)="onStatusChange($event)"
         >
-          <option value="" [selected]="state().status === ''">Tots els estats</option>
+          <option value="" [selected]="state().status === ''">{{ listText.allStatuses }}</option>
           @for (option of statusOptions; track option.value) {
             <option [value]="option.value" [selected]="state().status === option.value">
               {{ option.label }}
@@ -81,7 +81,7 @@
       [style.visibility]="hasFilters() ? null : 'hidden'"
       (click)="clearFilters()"
     >
-      Netejar filtres
+      {{ listText.clearFilters }}
     </button>
   </div>
 </section>
@@ -98,7 +98,7 @@
     <h2 class="card__title" id="catalog-title">Catàleg de gats</h2>
     <p class="card__meta" aria-live="polite">
       @if (catsPage(); as result) {
-        {{ result.total }} registres · {{ sortSummary() }}
+        {{ listText.records(result.total) }} · {{ sortSummary() }}
       }
     </p>
   </div>
@@ -109,7 +109,7 @@
     <div class="state" role="alert">
       <p>No s'han pogut carregar els gats. Torna-ho a provar.</p>
       <button type="button" class="btn btn--secondary btn--auto-width" (click)="load()">
-        Reintentar
+        {{ adminText.retry }}
       </button>
     </div>
   } @else if (catsPage(); as result) {
@@ -139,7 +139,7 @@
                   </button>
                 </th>
               }
-              <th scope="col">Accions</th>
+              <th scope="col">{{ listText.actions }}</th>
             </tr>
           </thead>
           <tbody>
@@ -226,7 +226,7 @@
 
       <footer class="card__footer">
         <p class="card__meta">
-          Mostrant {{ firstShown() }}–{{ lastShown() }} de {{ result.total }} gats
+          {{ listText.showing(shown().first, shown().last, result.total, text.noun) }}
         </p>
         <app-pagination
           [page]="result.page"
@@ -240,9 +240,10 @@
 </section>
 
 @if (deleteTarget(); as target) {
-  <app-delete-cat-dialog
-    [catId]="target.id"
-    [catName]="target.name"
+  <app-delete-dialog
+    [question]="deleteText.question(target.name)"
+    [errorMessage]="deleteText.error"
+    [action]="deleteCat"
     (deleted)="onDeleted()"
     (gone)="onGone()"
     (cancelled)="deleteTarget.set(null)"

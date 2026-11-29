@@ -16,7 +16,7 @@
   <div class="state" role="alert">
     <p>{{ text.error }}</p>
     <button type="button" class="btn btn--secondary" (click)="reload()">
-      {{ text.retry }}
+      {{ adminText.retry }}
     </button>
   </div>
 } @else if (cat(); as cat) {
@@ -24,7 +24,7 @@
     @if (formValue(); as initial) {
       @if (editData(); as data) {
         <app-cat-form
-          [heading]="text.editHeading + ' ' + cat.name"
+          [heading]="adminText.edit + ' ' + cat.name"
           [initialValue]="initial"
           [adoptionFee]="cat.adoptionFee"
           [catId]="cat.id"
@@ -59,7 +59,7 @@
       <div class="cat-header__actions">
         <a class="btn btn--secondary" [routerLink]="[]" [queryParams]="{ edit: true }">
           <i class="fa-solid fa-pencil" aria-hidden="true"></i>
-          {{ text.edit }}
+          {{ adminText.edit }}
         </a>
         <button
           type="button"
@@ -74,9 +74,10 @@
     </header>
 
     @if (deleting()) {
-      <app-delete-cat-dialog
-        [catId]="cat.id"
-        [catName]="cat.name"
+      <app-delete-dialog
+        [question]="deleteText.question(cat.name)"
+        [errorMessage]="deleteText.error"
+        [action]="deleteCat"
         (deleted)="onDeleted()"
         (gone)="onGone()"
         (cancelled)="deleting.set(false)"
@@ -93,9 +94,7 @@
           </div>
           <div class="details__row">
             <dt>{{ text.general.birthDate }}</dt>
-            <dd>
-              {{ cat.birthDate }} ({{ cat.ageLabel }})
-            </dd>
+            <dd>{{ cat.birthDate }} ({{ cat.ageLabel }})</dd>
           </div>
           <div class="details__row">
             <dt>{{ text.general.entryDate }}</dt>
@@ -103,11 +102,11 @@
           </div>
           <div class="details__row">
             <dt>{{ text.general.vaccinated }}</dt>
-            <dd>{{ cat.vaccinated ? text.yes : text.no }}</dd>
+            <dd>{{ cat.vaccinated ? adminText.yes : adminText.no }}</dd>
           </div>
           <div class="details__row">
             <dt>{{ text.general.sterilized }}</dt>
-            <dd>{{ cat.sterilized ? text.yes : text.no }}</dd>
+            <dd>{{ cat.sterilized ? adminText.yes : adminText.no }}</dd>
           </div>
           <div class="details__row">
             <dt>{{ text.general.activityLevel }}</dt>
@@ -125,10 +124,10 @@
             <div class="details__row">
               <dt>{{ text.group.title }}</dt>
               <dd>
-                <ul class="mates">
+                <ul class="paired-cat">
                   @for (mate of cat.adoptionGroupMates; track mate.id) {
                     <li>
-                      <a class="mates__link" [routerLink]="['/admin/cats', mate.id]">
+                      <a class="paired-cat__link" [routerLink]="['/admin/cats', mate.id]">
                         {{ mate.name }}
                       </a>
                     </li>

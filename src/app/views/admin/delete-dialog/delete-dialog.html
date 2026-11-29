@@ -1,15 +1,15 @@
 <dialog
   #dialog
   class="dialog"
-  aria-labelledby="delete-cat-text"
+  aria-labelledby="delete-dialog-text"
   (cancel)="onNativeCancel($event)"
   (close)="cancelled.emit()"
 >
-  <p class="dialog__text" id="delete-cat-text">{{ t.question(catName()) }}</p>
+  <p class="dialog__text" id="delete-dialog-text">{{ question() }}</p>
   @if (error()) {
     <p class="message dialog__error" role="alert">
       <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-      {{ t.error }}
+      {{ errorMessage() }}
     </p>
   }
   <div class="dialog__actions">

@@ -1,5 +1,5 @@
 import { Component, effect, input, output } from '@angular/core';
-import { CAT_DETAIL_TEXT } from '../cats/cat.constants';
+import { ADMIN_TEXT } from '../shared/admin-text';
 
 const NOTICE_VISIBLE_MS = 8000;
 
@@ -17,7 +17,7 @@ export class StatusNotice {
   readonly closed = output<void>();
   readonly expired = output<void>();
 
-  protected readonly closeLabel = CAT_DETAIL_TEXT.closeMessage;
+  protected readonly closeLabel = ADMIN_TEXT.closeMessage;
 
   constructor() {
     effect((onCleanup) => {
