@@ -1,0 +1,61 @@
+<section class="contact-page__header">
+  <app-responsive-image
+    class="contact-page__image"
+    src="images/contact/hero/contacte-capcalera-gat"
+    alt=""
+    sizes="100vw"
+    [widths]="[960, 1440, 1920, 2880]"
+    [width]="2880"
+    [height]="3840"
+    priority
+  />
+  <div class="contact-page__intro">
+    <h1>{{ text.title }}</h1>
+  </div>
+</section>
+
+<div class="contact-page__content">
+  <p class="contact-page__lead">{{ text.intro }}</p>
+
+  <app-contact-form class="contact-page__form" />
+
+  <div class="contact-page__contact">
+    <p>{{ text.channelsIntro }}</p>
+    <ul class="contact-page__channels" role="list">
+      <li>
+        <a class="contact-page__channel" [href]="'mailto:' + email">
+          <span class="contact-page__icon"
+            ><i class="fa-solid fa-envelope" aria-hidden="true"></i
+          ></span>
+          <span class="contact-page__channel-text">{{ email }}</span>
+        </a>
+      </li>
+      @for (social of socialLinks; track social.url) {
+        <li>
+          <a
+            class="contact-page__channel contact-page__channel--social"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="text.socialName(social.label, social.handle)"
+          >
+            <span class="contact-page__icon"
+              ><i class="fa-brands" [class]="social.icon" aria-hidden="true"></i
+            ></span>
+            <span class="contact-page__channel-text">{{ social.handle }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <app-responsive-image
+    class="contact-page__photo media"
+    src="images/contact/adopt/contacte-adopta-gatets"
+    [alt]="text.photoAlt"
+    [sizes]="asideImageSizes"
+    [widths]="[640, 960]"
+    [width]="960"
+    [height]="1201"
+  />
+</div>

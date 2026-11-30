@@ -9,13 +9,8 @@ import {
   NEWS_PATH,
   PRIVACY_POLICY_PATH,
 } from '../../shared/navigation/routes';
+import { SOCIAL_LINKS } from '../../shared/navigation/social-links';
 import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu';
-
-interface SocialLink {
-  label: string;
-  url: string;
-  icon: string;
-}
 
 const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
   ...MENU_ITEMS.filter((item): item is MenuGroupItem => item.kind === 'group'),
@@ -34,11 +29,6 @@ const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
 const LEGAL_LINKS: readonly MenuLink[] = [
   { label: 'Avís legal', path: LEGAL_NOTICE_PATH },
   { label: 'Política de privacitat', path: PRIVACY_POLICY_PATH },
-];
-
-const SOCIAL_LINKS: readonly SocialLink[] = [
-  { label: 'Instagram', url: 'https://www.instagram.com/sagatonerablanes/', icon: 'fa-instagram' },
-  { label: 'X', url: 'https://x.com/SaGatonera', icon: 'fa-x-twitter' },
 ];
 
 @Component({

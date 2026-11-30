@@ -306,38 +306,10 @@
       }
     </div>
 
-    <div class="form-field">
-      <label class="form-choice form-choice--flush">
-        <input
-          type="checkbox"
-          formControlName="privacyAccepted"
-          aria-required="true"
-          [id]="fieldId('privacyAccepted')"
-          [attr.aria-invalid]="errors()['privacyAccepted'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('privacyAccepted')"
-        />
-        <span
-          >{{ text.privacyBefore
-          }}<a [routerLink]="privacyPath" target="_blank"
-            >{{ text.privacyLink }}<span class="visually-hidden">{{ text.newTab }}</span></a
-          ><span aria-hidden="true">*</span></span
-        >
-      </label>
-      @if (errors()['privacyAccepted']; as error) {
-        <p class="form-field__error" [id]="errorId('privacyAccepted')">
-          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
-        </p>
-      }
-    </div>
-
-    <input
-      class="form-trap"
-      type="text"
-      name="website"
-      formControlName="website"
-      tabindex="-1"
-      autocomplete="off"
-      aria-hidden="true"
+    <app-privacy-consent
+      [controlId]="fieldId('privacyAccepted')"
+      [errorId]="errorId('privacyAccepted')"
+      [error]="errors()['privacyAccepted']"
     />
 
     @if (submitError() === 'unavailable') {

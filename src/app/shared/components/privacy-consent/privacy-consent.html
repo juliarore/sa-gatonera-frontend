@@ -1,0 +1,33 @@
+<div class="form-field">
+  <label class="form-choice form-choice--flush">
+    <input
+      type="checkbox"
+      formControlName="privacyAccepted"
+      aria-required="true"
+      [id]="controlId()"
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-describedby]="error() ? errorId() : null"
+    />
+    <span
+      >{{ text.before
+      }}<a [routerLink]="privacyPath" target="_blank"
+        >{{ text.link }}<span class="visually-hidden">{{ text.newTab }}</span></a
+      ><span aria-hidden="true">*</span></span
+    >
+  </label>
+  @if (error(); as error) {
+    <p class="form-field__error" [id]="errorId()">
+      <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
+    </p>
+  }
+</div>
+
+<input
+  class="form-trap"
+  type="text"
+  name="website"
+  formControlName="website"
+  tabindex="-1"
+  autocomplete="off"
+  aria-hidden="true"
+/>

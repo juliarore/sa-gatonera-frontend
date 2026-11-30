@@ -1,4 +1,5 @@
 @use '../../../styles/abstracts/breakpoints' as bp;
+@use '../../../styles/abstracts/social-icon';
 
 :host {
   display: block;
@@ -86,26 +87,10 @@
   }
 
   &__social {
-    display: grid;
-    place-items: center;
-    width: var(--size-touch);
-    height: var(--size-touch);
-    padding: var(--space-1);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-primary);
-    background-clip: content-box;
-    color: var(--color-white);
-    font-size: 1.125rem;
-    line-height: 1;
-    text-decoration: none;
-    transition: background-color 200ms ease;
+    @include social-icon.social-icon;
 
     &:is(:hover, :focus-visible) {
-      background-color: var(--color-accent-turquoise-strong);
-    }
-
-    i {
-      --fa-width: auto;
+      @include social-icon.social-icon-active;
     }
   }
 

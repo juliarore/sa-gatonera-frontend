@@ -1,5 +1,11 @@
 import { SAFETY_QUESTIONS } from '../../../../../shared/adoption/adoption-questions';
 import { ProtectionsWillingness } from '../../../../../shared/adoption/adoption-request.models';
+import {
+  FieldErrorMessages,
+  MESSAGE_MAX_LENGTH_ERROR,
+  PERSON_FIELD_ERRORS,
+  PUBLIC_FORM_TEXT,
+} from '../../../../../shared/forms/public-form';
 
 export const TOWN_MAX_LENGTH = 100;
 export const DETAILS_MAX_LENGTH = 1000;
@@ -19,13 +25,10 @@ export const WILLINGNESS_OPTIONS: readonly { value: ProtectionsWillingness; labe
 ];
 
 export const ADOPTION_FORM_TEXT = {
+  ...PUBLIC_FORM_TEXT,
   title: "Qüestionari d'adopció",
   intro: 'Omple aquest formulari i ens posarem en contacte amb tu.',
-  requiredNote: 'Els camps marcats amb * són obligatoris.',
   personalTitle: 'Les teves dades',
-  firstName: 'Nom',
-  lastName: 'Cognoms',
-  email: 'Correu electrònic',
   phone: 'Telèfon',
   postalCode: 'Codi postal',
   town: 'Població',
@@ -36,37 +39,17 @@ export const ADOPTION_FORM_TEXT = {
     'Per a la nostra associació, la protecció dels habitatges i, en conseqüència, la seguretat dels gats és un aspecte de màxima prioritat. Els felins són animals àgils i curiosos per naturalesa; les caigudes o fugides fortuïtes a través de finestres o balcons representen un dels principals riscos per a la seva salut. Per aquest motiu, cal assegurar les vies de sortida.',
   windowProtections: SAFETY_QUESTIONS.windowProtections,
   willingToInstall: SAFETY_QUESTIONS.willingToInstall,
-  message: 'Missatge',
-  privacyBefore: 'He llegit i accepto la ',
-  privacyLink: 'política de privacitat',
-  newTab: " (s'obre en una pestanya nova)",
   submit: 'Enviar sol·licitud',
-  sending: 'Enviant...',
   successTitle: 'Sol·licitud enviada correctament.',
   successText: 'Ens posarem en contacte amb tu el més aviat possible. Moltes gràcies.',
   unavailable: "Aquest gat ja no està disponible per a l'adopció.",
   unavailableLink: 'Veure els gats en adopció',
   failed:
     "No s'ha pogut enviar la sol·licitud. Les dades que has escrit es conserven: torna-ho a provar d'aquí a una estona.",
-  retry: 'Tornar a enviar',
 } as const;
 
-export const ADOPTION_FORM_ERRORS: Record<string, Record<string, string>> = {
-  firstName: {
-    required: 'Introdueix el teu nom.',
-    personName: 'El nom només pot contenir lletres, espais, guions, apòstrofs i punts.',
-    maxlength: 'El nom no pot tenir més de 100 caràcters.',
-  },
-  lastName: {
-    required: 'Introdueix els teus cognoms.',
-    personName: 'Els cognoms només poden contenir lletres, espais, guions, apòstrofs i punts.',
-    maxlength: 'Els cognoms no poden tenir més de 100 caràcters.',
-  },
-  email: {
-    required: 'Introdueix el teu correu electrònic.',
-    email: 'Introdueix un correu electrònic vàlid (p. e. nom@exemple.com).',
-    maxlength: 'El correu electrònic no pot tenir més de 254 caràcters.',
-  },
+export const ADOPTION_FORM_ERRORS: FieldErrorMessages = {
+  ...PERSON_FIELD_ERRORS,
   phone: {
     required: 'Introdueix el teu telèfon.',
     phone:
@@ -99,7 +82,7 @@ export const ADOPTION_FORM_ERRORS: Record<string, Record<string, string>> = {
   willingToInstallProtections: {
     required: 'Indica si estaries disposat/da a instal·lar les proteccions.',
   },
-  message: { maxlength: 'El missatge no pot tenir més de 2.000 caràcters.' },
+  message: { maxlength: MESSAGE_MAX_LENGTH_ERROR },
   privacyAccepted: {
     required: "Has d'acceptar la política de privacitat per enviar la sol·licitud.",
   },

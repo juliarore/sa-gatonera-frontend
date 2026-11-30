@@ -34,7 +34,13 @@ import {
   postalCode,
   requiredText,
 } from '../../../../../shared/forms/validators';
-import { CATALOG_PATH, PRIVACY_POLICY_PATH } from '../../../../../shared/navigation/routes';
+import { CATALOG_PATH } from '../../../../../shared/navigation/routes';
+import {
+  clearSuccessOnChange,
+  completeSubmission,
+  visibleFieldErrors,
+} from '../../../../../shared/forms/public-form';
+import { PrivacyConsent } from '../../../../../shared/components/privacy-consent/privacy-consent';
 import {
   ADOPTION_FORM_ERRORS,
   ADOPTION_FORM_TEXT,
@@ -56,7 +62,7 @@ const ID_PREFIX = 'adoption-';
 
 @Component({
   selector: 'app-adoption-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, PrivacyConsent],
   templateUrl: './adoption-form.html',
   styleUrl: './adoption-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,7 +82,6 @@ export class AdoptionForm {
   protected readonly yesNoOptions = YES_NO_OPTIONS;
   protected readonly willingnessOptions = WILLINGNESS_OPTIONS;
   protected readonly catalogPath = CATALOG_PATH;
-  protected readonly privacyPath = PRIVACY_POLICY_PATH;
 
   protected readonly form = this.fb.group({
     firstName: ['', [requiredText, personName, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
@@ -119,14 +124,7 @@ export class AdoptionForm {
 
   protected readonly errors = computed(() => {
     this.formChange();
-    const attempted = this.attempted();
-    const errors: Partial<Record<string, string>> = {};
-    for (const [name, control] of Object.entries(this.form.controls)) {
-      if (control.invalid && (control.touched || attempted)) {
-        errors[name] = this.message(name, control);
-      }
-    }
-    return errors;
+    return visibleFieldErrors(this.form.controls, ADOPTION_FORM_ERRORS, this.attempted());
   });
 
   protected readonly showDetails = computed(() => {
@@ -151,7 +149,7 @@ export class AdoptionForm {
       false,
       true,
     );
-    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.succeeded.set(false));
+    clearSuccessOnChange(this.form, this.succeeded);
   }
 
   protected fieldId(name: string): string {
@@ -188,15 +186,13 @@ export class AdoptionForm {
       .create(this.requestBody())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
-          this.sending.set(false);
-          this.attempted.set(false);
-          this.form.reset();
-          this.succeeded.set(true);
-          afterNextRender(() => this.successAlert()?.nativeElement.focus(), {
-            injector: this.injector,
-          });
-        },
+        next: () =>
+          completeSubmission(
+            { sending: this.sending, attempted: this.attempted, succeeded: this.succeeded },
+            this.form,
+            this.injector,
+            () => this.successAlert()?.nativeElement,
+          ),
         error: (error: unknown) => {
           this.sending.set(false);
           const notFound = error instanceof HttpErrorResponse && error.status === 404;
@@ -221,12 +217,6 @@ export class AdoptionForm {
         target.disable();
       }
     });
-  }
-
-  private message(name: string, control: AbstractControl): string {
-    const messages = ADOPTION_FORM_ERRORS[name] ?? {};
-    const key = Object.keys(control.errors ?? {}).find((error) => messages[error]);
-    return key ? messages[key] : (messages['required'] ?? '');
   }
 
   private requestBody(): CreateAdoptionRequest {

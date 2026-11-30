@@ -1,0 +1,109 @@
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/page-hero';
+@use '../../../../styles/abstracts/section';
+@use '../../../../styles/abstracts/social-icon';
+
+:host {
+  display: block;
+}
+
+.contact-page {
+  @include page-hero.page-hero(center 20%, center 22%);
+
+  &__image {
+    @include bp.ultrawide {
+      object-position: center 16%;
+    }
+  }
+
+  &__content {
+    @include section.section;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+
+    @include bp.below-desktop {
+      padding-top: var(--space-4);
+    }
+
+    @include bp.nav {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'form lead'
+        'form contact'
+        'form photo';
+      gap: var(--space-6) var(--space-10);
+    }
+  }
+
+  &__lead {
+    grid-area: lead;
+  }
+
+  &__form {
+    grid-area: form;
+  }
+
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    grid-area: contact;
+  }
+
+  &__channels {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__channel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:is(:hover, :focus-visible) .contact-page__icon {
+      @include social-icon.social-icon-active;
+    }
+  }
+
+  &__channel-text {
+    text-decoration: underline;
+  }
+
+  &__channel--social &__channel-text {
+    text-decoration: none;
+  }
+
+  &__channel--social:is(:hover, :focus-visible) &__channel-text {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    @include social-icon.social-icon;
+
+    flex-shrink: 0;
+  }
+
+  &__photo {
+    grid-area: photo;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-position: 35% 65%;
+
+    @include bp.nav {
+      height: 100%;
+      aspect-ratio: 2 / 1;
+    }
+  }
+}

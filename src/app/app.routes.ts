@@ -74,8 +74,7 @@ export const routes: Routes = [
         path: 'contacte',
         title: 'Contacte | Sa Gatonera',
         data: { title: 'Contacte' },
-        loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () => import('./views/public/contact/contact').then((m) => m.ContactPage),
       },
       {
         path: 'avis-legal',

@@ -1,0 +1,157 @@
+<section
+  id="formulari-contacte"
+  class="contact-form"
+  tabindex="-1"
+  aria-labelledby="contact-form-title"
+>
+  <header class="contact-form__header">
+    <h2 id="contact-form-title">{{ text.title }}</h2>
+    <p class="form-note">{{ text.requiredNote }}</p>
+  </header>
+
+  <form class="contact-form__form" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="form-field__label" [for]="fieldId('firstName')"
+          >{{ text.firstName }} <span aria-hidden="true">*</span></label
+        >
+        <input
+          class="form-field__control"
+          type="text"
+          formControlName="firstName"
+          autocomplete="given-name"
+          aria-required="true"
+          [id]="fieldId('firstName')"
+          [attr.aria-invalid]="errors()['firstName'] ? 'true' : null"
+          [attr.aria-describedby]="describedBy('firstName')"
+        />
+        @if (errors()['firstName']; as error) {
+          <p class="form-field__error" [id]="errorId('firstName')">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
+          </p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" [for]="fieldId('lastName')">{{ text.lastName }}</label>
+        <input
+          class="form-field__control"
+          type="text"
+          formControlName="lastName"
+          autocomplete="family-name"
+          [id]="fieldId('lastName')"
+          [attr.aria-invalid]="errors()['lastName'] ? 'true' : null"
+          [attr.aria-describedby]="describedBy('lastName')"
+        />
+        @if (errors()['lastName']; as error) {
+          <p class="form-field__error" [id]="errorId('lastName')">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
+          </p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" [for]="fieldId('email')"
+          >{{ text.email }} <span aria-hidden="true">*</span></label
+        >
+        <input
+          class="form-field__control"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          spellcheck="false"
+          aria-required="true"
+          [id]="fieldId('email')"
+          [attr.aria-invalid]="errors()['email'] ? 'true' : null"
+          [attr.aria-describedby]="describedBy('email')"
+        />
+        @if (errors()['email']; as error) {
+          <p class="form-field__error" [id]="errorId('email')">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
+          </p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" [for]="fieldId('subject')"
+          >{{ text.subject }} <span aria-hidden="true">*</span></label
+        >
+        <select
+          class="form-field__control form-field__control--select"
+          formControlName="subject"
+          aria-required="true"
+          [id]="fieldId('subject')"
+          [attr.aria-invalid]="errors()['subject'] ? 'true' : null"
+          [attr.aria-describedby]="describedBy('subject')"
+        >
+          <option value="" disabled>{{ text.subjectPlaceholder }}</option>
+          @for (subject of subjects; track subject.value) {
+            <option [value]="subject.value">{{ subject.label }}</option>
+          }
+        </select>
+        @if (errors()['subject']; as error) {
+          <p class="form-field__error" [id]="errorId('subject')">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
+          </p>
+        }
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-field__label" [for]="fieldId('message')"
+        >{{ text.message }} <span aria-hidden="true">*</span></label
+      >
+      <textarea
+        class="form-field__control form-field__control--textarea"
+        rows="6"
+        formControlName="message"
+        aria-required="true"
+        [id]="fieldId('message')"
+        [attr.aria-invalid]="errors()['message'] ? 'true' : null"
+        [attr.aria-describedby]="describedBy('message')"
+      ></textarea>
+      @if (errors()['message']; as error) {
+        <p class="form-field__error" [id]="errorId('message')">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
+        </p>
+      }
+    </div>
+
+    <app-privacy-consent
+      [controlId]="fieldId('privacyAccepted')"
+      [errorId]="errorId('privacyAccepted')"
+      [error]="errors()['privacyAccepted']"
+    />
+
+    @if (submitError(); as error) {
+      <div #errorAlert class="form-alert" role="alert" tabindex="-1">
+        <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        <div class="form-alert__content">
+          <p>{{ text[error] }}</p>
+          @if (error === 'failed') {
+            <button type="button" class="link-button" (click)="submit()">
+              {{ text.retry }}
+            </button>
+          }
+        </div>
+      </div>
+    } @else if (succeeded()) {
+      <div #successAlert class="form-alert form-alert--success" role="status" tabindex="-1">
+        <i class="form-alert__icon fa-solid fa-circle-check" aria-hidden="true"></i>
+        <p>
+          <strong>{{ text.successTitle }}</strong>
+          {{ text.successText }}
+        </p>
+      </div>
+    }
+
+    <button
+      type="submit"
+      class="btn btn--primary contact-form__submit"
+      [attr.aria-busy]="sending() ? 'true' : null"
+      [attr.aria-disabled]="sending() ? 'true' : null"
+    >
+      {{ sending() ? text.sending : text.submit }}
+    </button>
+  </form>
+</section>

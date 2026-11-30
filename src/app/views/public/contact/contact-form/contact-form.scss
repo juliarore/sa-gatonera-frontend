@@ -1,0 +1,14 @@
+@use '../../../../../styles/abstracts/controls';
+@use '../../../../../styles/abstracts/form-panel' as panel;
+
+:host {
+  display: block;
+}
+
+.contact-form {
+  @include panel.form-panel($contained: false);
+}
+
+.form-field__control--select {
+  @include controls.select-control;
+}
