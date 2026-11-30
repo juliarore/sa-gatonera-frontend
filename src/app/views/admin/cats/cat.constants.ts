@@ -75,7 +75,7 @@ export const CATS_LIST_TEXT = {
   empty: "No s'ha trobat cap gat amb aquests filtres.",
   editFor: (name: string) => `Editar ${name}`,
   sortedBy: 'Ordenats per',
-  noun: 'gats',
+  noun: { one: 'gat', other: 'gats' },
 } as const;
 
 export const CAT_DETAIL_TEXT = {

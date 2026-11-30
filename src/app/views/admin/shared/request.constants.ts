@@ -31,6 +31,8 @@ export const REFERENCE_COLUMN = {
   directions: CHRONOLOGICAL_REQUESTS,
 } as const;
 
+export const CONTACT_COLUMN = { header: 'Contacte' } as const;
+
 export const CREATED_AT_COLUMN = {
   sort: 'createdAt',
   header: 'Data i hora',
@@ -46,7 +48,7 @@ export const REQUEST_LIST_TEXT = {
   statusLabel: STATUS_LABEL,
   tableTitle: 'Llistat de sol·licituds',
   sortedBy: 'Ordenades per',
-  noun: 'sol·licituds',
+  noun: { one: 'sol·licitud', other: 'sol·licituds' },
   loading: 'Carregant sol·licituds...',
   error: "No s'han pogut carregar les sol·licituds. Torna-ho a provar.",
   empty: 'No hi ha sol·licituds.',

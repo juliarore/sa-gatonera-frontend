@@ -3,6 +3,7 @@ import { ADMIN_TEXT } from '../shared/admin-text';
 import { ListColumn, sortableColumns, SortDirection } from '../shared/list-sort';
 import {
   ALPHABETICAL,
+  CONTACT_COLUMN,
   CREATED_AT_COLUMN,
   IN_PROGRESS_STATUS_LABEL,
   PENDING_STATUS_LABEL,
@@ -43,7 +44,7 @@ export const ADOPTION_REQUEST_COLUMNS: readonly ListColumn<AdminAdoptionRequests
   REFERENCE_COLUMN,
   { sort: 'catName', header: CAT_LABEL, label: 'gat', directions: ALPHABETICAL },
   { sort: 'name', header: APPLICANT_LABEL, label: 'sol·licitant', directions: ALPHABETICAL },
-  { header: 'Contacte' },
+  CONTACT_COLUMN,
   CREATED_AT_COLUMN,
   {
     sort: 'status',

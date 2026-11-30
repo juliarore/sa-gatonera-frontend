@@ -1,6 +1,7 @@
+import { ContactSubject } from '../../../shared/contact/contact-request.models';
+
 export type ContactRequestStatus = 'pending' | 'in_progress' | 'closed';
-export type ContactSubject =
-  'adoption' | 'foster' | 'volunteering' | 'membership' | 'collaboration' | 'other';
+export type { ContactSubject };
 export type AdminContactRequestsSort = 'reference' | 'name' | 'subject' | 'createdAt' | 'status';
 export type ContactRequestsFilter = 'status' | 'subject';
 
@@ -11,7 +12,6 @@ export interface AdminContactRequest {
   email: string;
   subject: ContactSubject;
   status: ContactRequestStatus;
-  messageExcerpt: string;
   createdAt: string;
 }
 

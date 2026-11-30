@@ -1,7 +1,9 @@
+import { CONTACT_SUBJECT_LABELS } from '../../../shared/contact/contact-request.models';
 import { ADMIN_LABELS } from '../../../layouts/admin-layout/admin-menu';
 import { ListColumn, sortableColumns, SortDirection } from '../shared/list-sort';
 import {
   ALPHABETICAL,
+  CONTACT_COLUMN,
   CREATED_AT_COLUMN,
   IN_PROGRESS_STATUS_LABEL,
   labelOptions,
@@ -11,11 +13,7 @@ import {
   REQUEST_LIST_TEXT,
   STATUS_LABEL,
 } from '../shared/request.constants';
-import {
-  AdminContactRequestsSort,
-  ContactRequestStatus,
-  ContactSubject,
-} from './admin-contact-request.models';
+import { AdminContactRequestsSort, ContactRequestStatus } from './admin-contact-request.models';
 
 export const DEFAULT_SORT: AdminContactRequestsSort = 'createdAt';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';
@@ -35,14 +33,7 @@ export const CONTACT_REQUEST_STATUS_DESCRIPTIONS: Record<ContactRequestStatus, s
   closed: "La sol·licitud ja s'ha resolt.",
 };
 
-export const CONTACT_SUBJECT_LABELS: Record<ContactSubject, string> = {
-  adoption: 'Adopció',
-  foster: 'Acollida',
-  volunteering: 'Voluntariat',
-  membership: 'Fer-me soci o sòcia',
-  collaboration: 'Col·laboració o donació',
-  other: 'Altres',
-};
+export { CONTACT_SUBJECT_LABELS };
 
 export const CONTACT_REQUEST_STATUS_OPTIONS = labelOptions(CONTACT_REQUEST_STATUS_LABELS);
 export const CONTACT_SUBJECT_OPTIONS = labelOptions(CONTACT_SUBJECT_LABELS);
@@ -50,8 +41,8 @@ export const CONTACT_SUBJECT_OPTIONS = labelOptions(CONTACT_SUBJECT_LABELS);
 export const CONTACT_REQUEST_COLUMNS: readonly ListColumn<AdminContactRequestsSort>[] = [
   REFERENCE_COLUMN,
   { sort: 'name', header: SENDER_LABEL, label: 'remitent', directions: ALPHABETICAL },
+  CONTACT_COLUMN,
   { sort: 'subject', header: SUBJECT_LABEL, label: 'motiu', directions: ALPHABETICAL },
-  { header: 'Missatge' },
   CREATED_AT_COLUMN,
   {
     sort: 'status',

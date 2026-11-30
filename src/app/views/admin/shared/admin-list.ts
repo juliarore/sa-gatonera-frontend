@@ -12,14 +12,23 @@ export interface AdminPage<T> {
   totalPages: number;
 }
 
+export interface CountNoun {
+  one: string;
+  other: string;
+}
+
+const counted = (total: number, noun: CountNoun) => (total === 1 ? noun.one : noun.other);
+
+const RECORD_NOUN: CountNoun = { one: 'registre', other: 'registres' };
+
 export const ADMIN_LIST_TEXT = {
   filtersTitle: 'Cerca i filtres',
   clearFilters: 'Netejar filtres',
   allStatuses: 'Tots els estats',
   actions: 'Accions',
-  records: (total: number) => `${total} registres`,
-  showing: (first: number, last: number, total: number, noun: string) =>
-    `Mostrant ${first}–${last} de ${total} ${noun}`,
+  records: (total: number) => `${total} ${counted(total, RECORD_NOUN)}`,
+  showing: (first: number, last: number, total: number, noun: CountNoun) =>
+    `Mostrant ${first}–${last} de ${total} ${counted(total, noun)}`,
 } as const;
 
 export function pageParam(value: string | null): number {
