@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MenuLink } from '../../shared/navigation/menu-link';
+import { MenuLink } from '../../../shared/navigation/menu-link';
 import {
   ABOUT_PATH,
   CONTACT_PATH,
@@ -8,8 +8,8 @@ import {
   LEGAL_NOTICE_PATH,
   NEWS_PATH,
   PRIVACY_POLICY_PATH,
-} from '../../shared/navigation/routes';
-import { SOCIAL_LINKS } from '../../shared/navigation/social-links';
+} from '../../../shared/navigation/routes';
+import { SOCIAL_LINKS } from '../../../shared/navigation/social-links';
 import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu';
 
 const FOOTER_COLUMNS: readonly MenuGroupItem[] = [

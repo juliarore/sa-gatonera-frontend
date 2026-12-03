@@ -54,7 +54,8 @@ import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { httpStatus } from '../shared/http-status';
-import { bindAdminPageLabel } from '../../../layouts/admin-layout/admin-page-label';
+import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
+import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
   return {
@@ -82,7 +83,7 @@ function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
 
 @Component({
   selector: 'app-cat-detail',
-  imports: [RouterLink, CatForm, CatGallery, DeleteDialog, StatusNotice],
+  imports: [BemModifierPipe, RouterLink, CatForm, CatGallery, DeleteDialog, StatusNotice],
   templateUrl: './cat-detail.html',
   styleUrl: './cat-detail.scss',
 })

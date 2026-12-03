@@ -30,10 +30,12 @@ import { RequestDeleteButton } from '../request-detail/request-delete-button';
 import { RequestEditButton } from '../request-detail/request-edit-button';
 import { RequestEditForm } from '../request-detail/request-edit-form';
 import { StatusNotice } from '../status-notice/status-notice';
+import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({
   selector: 'app-adoption-request-detail',
   imports: [
+    BemModifierPipe,
     NgTemplateOutlet,
     RouterLink,
     DeleteDialog,

@@ -1,7 +1,7 @@
-@use '../../../styles/abstracts/accordion';
-@use '../../../styles/abstracts/dropdown';
-@use '../../../styles/abstracts/breakpoints' as bp;
-@use '../../../styles/abstracts/menu-panel' as menu;
+@use '../../../../styles/abstracts/accordion';
+@use '../../../../styles/abstracts/dropdown';
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/menu-panel' as menu;
 
 :host {
   position: sticky;

@@ -69,6 +69,7 @@ import {
   shownRange,
 } from '../shared/admin-list';
 import { ADMIN_TEXT } from '../shared/admin-text';
+import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 interface CatsUrlState {
   search: string;
@@ -104,7 +105,7 @@ function parseUrlState(params: ParamMap): CatsUrlState {
 
 @Component({
   selector: 'app-cats',
-  imports: [SortHeader, RouterLink, DeleteDialog, Pagination, StatusNotice],
+  imports: [BemModifierPipe, SortHeader, RouterLink, DeleteDialog, Pagination, StatusNotice],
   templateUrl: './cats.html',
   styleUrl: './cats.scss',
 })

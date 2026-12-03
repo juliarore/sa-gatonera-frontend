@@ -37,7 +37,7 @@
             >
               <span class="stat__label">{{ stat.label }}</span>
               <span class="stat__value">{{ cats.counts[stat.key] }}</span>
-              <span class="stat__icon pill--{{ stat.tone }}" aria-hidden="true">
+              <span class="stat__icon pill--{{ stat.tone | bemModifier }}" aria-hidden="true">
                 <i class="fa-solid" [class]="stat.icon"></i>
               </span>
             </a>
@@ -140,7 +140,7 @@
                     </div>
                     <div class="pills">
                       <span class="pill pill--urgent">{{ urgentLabel }}</span>
-                      <span class="pill pill--{{ cat.status }}">{{
+                      <span class="pill pill--{{ cat.status | bemModifier }}">{{
                         statusLabels[cat.status]
                       }}</span>
                     </div>
@@ -201,7 +201,9 @@
                 <div class="featured__body">
                   <h3 class="card__title">{{ cat.name }}</h3>
                   <div class="pills">
-                    <span class="pill pill--{{ cat.status }}">{{ statusLabels[cat.status] }}</span>
+                    <span class="pill pill--{{ cat.status | bemModifier }}">{{
+                      statusLabels[cat.status]
+                    }}</span>
                     @if (cat.isUrgent) {
                       <span class="pill pill--urgent">{{ urgentLabel }}</span>
                     }

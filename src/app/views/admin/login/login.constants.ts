@@ -1,4 +1,4 @@
-import { ADMIN_LOGO_ALT } from '../../../layouts/admin-layout/admin-menu';
+import { ADMIN_LOGO_ALT } from '../../../shared/navigation/admin-menu';
 export const LOGIN_TEXT = {
   title: 'Inicia sessió',
   backToPublic: 'Torna a la web pública',

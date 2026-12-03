@@ -4,7 +4,7 @@ import {
   ADMIN_CATS_PATH,
   ADMIN_CONTACT_REQUESTS_PATH,
   ADMIN_PATH,
-} from '../../shared/navigation/routes';
+} from './routes';
 
 export const ADMIN_LABELS = {
   dashboard: "Panell d'administració",

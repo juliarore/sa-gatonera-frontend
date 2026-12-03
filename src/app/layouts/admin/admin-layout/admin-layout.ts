@@ -9,15 +9,20 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { Breadcrumb, BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb';
-import { MenuToggle } from '../../shared/components/menu-toggle/menu-toggle';
-import { CompactMenu } from '../../shared/navigation/compact-menu';
-import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../core/auth/auth.constants';
-import { AuthService } from '../../core/auth/auth.service';
-import { hasRole } from '../../core/auth/auth.utils';
-import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../shared/navigation/routes';
-import { ADMIN_ACCOUNT_TEXT, ADMIN_LAYOUT_TEXT, ADMIN_LOGO_ALT, ADMIN_MENU } from './admin-menu';
-import { AdminPageLabel } from './admin-page-label';
+import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
+import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
+import { CompactMenu } from '../../../shared/navigation/compact-menu';
+import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../../core/auth/auth.constants';
+import { AuthService } from '../../../core/auth/auth.service';
+import { hasRole } from '../../../core/auth/auth.utils';
+import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../../shared/navigation/routes';
+import {
+  ADMIN_ACCOUNT_TEXT,
+  ADMIN_LAYOUT_TEXT,
+  ADMIN_LOGO_ALT,
+  ADMIN_MENU,
+} from '../../../shared/navigation/admin-menu';
+import { AdminPageLabel } from '../../../shared/navigation/admin-page-label';
 
 @Component({
   imports: [Breadcrumb, MenuToggle, RouterOutlet, RouterLink, RouterLinkActive],

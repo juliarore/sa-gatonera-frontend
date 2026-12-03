@@ -22,10 +22,11 @@ import {
   AdminContactRequestsSort,
   ContactRequestsFilter,
 } from './admin-contact-request.models';
+import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({
   selector: 'app-contact-requests',
-  imports: [RouterLink, DeleteDialog, Pagination, SortHeader, StatusNotice],
+  imports: [BemModifierPipe, RouterLink, DeleteDialog, Pagination, SortHeader, StatusNotice],
   templateUrl: './contact-requests.html',
   styleUrl: './contact-requests.scss',
   providers: [

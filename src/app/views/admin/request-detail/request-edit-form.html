@@ -28,7 +28,7 @@
       [attr.aria-describedby]="notesTooLong() ? idPrefix() + '-notes-error' : null"
     ></textarea>
     @if (notesTooLong()) {
-      <p class="form-field__error" [id]="idPrefix() + '-notes-error'">
+      <p class="field__error" [id]="idPrefix() + '-notes-error'">
         <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
         {{ text.notesTooLong }}
       </p>

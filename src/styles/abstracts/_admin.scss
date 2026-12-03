@@ -454,7 +454,8 @@
     @include card-stack;
   }
 
-  .card--wide {
+  .card--wide,
+  .sections__wide {
     grid-column: 1 / -1;
   }
 

@@ -18,10 +18,11 @@ import {
   DEFAULT_SORT_DIRECTION,
 } from './admin-adoption-request.constants';
 import { AdminAdoptionRequest, AdminAdoptionRequestsSort } from './admin-adoption-request.models';
+import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({
   selector: 'app-adoption-requests',
-  imports: [RouterLink, DeleteDialog, Pagination, SortHeader, StatusNotice],
+  imports: [BemModifierPipe, RouterLink, DeleteDialog, Pagination, SortHeader, StatusNotice],
   templateUrl: './adoption-requests.html',
   styleUrl: './adoption-requests.scss',
   providers: [

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { Disclosure } from '../../directives/disclosure';
+import { Disclosure } from '../disclosure';
 import { FilterOption, FilterOptions } from '../filter-options/filter-options';
 
 @Component({

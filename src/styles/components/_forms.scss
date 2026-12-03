@@ -98,11 +98,7 @@
   }
 
   &__error {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    color: var(--color-error-icon);
-    font-size: var(--font-size-sm);
+    @include controls.field-error;
   }
 
   &[aria-invalid='true'] input {

@@ -8,9 +8,9 @@ import {
   RouterLinkActive,
 } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { MenuToggle } from '../../shared/components/menu-toggle/menu-toggle';
-import { CompactMenu } from '../../shared/navigation/compact-menu';
-import { HOME_PATH } from '../../shared/navigation/routes';
+import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
+import { CompactMenu } from '../../../shared/navigation/compact-menu';
+import { HOME_PATH } from '../../../shared/navigation/routes';
 import { MENU_ITEMS, MenuGroupItem } from './public-menu';
 
 const HOVER_POINTER_QUERY = '(hover: hover)';

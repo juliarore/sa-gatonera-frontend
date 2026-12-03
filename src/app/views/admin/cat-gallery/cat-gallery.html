@@ -127,8 +127,14 @@
                   [attr.aria-label]="t.moveBefore(index + 1)"
                   (click)="move(image, index, -1)"
                 >
-                  <i class="fa-solid fa-arrow-left photo__icon--wide" aria-hidden="true"></i>
-                  <i class="fa-solid fa-arrow-up photo__icon--narrow" aria-hidden="true"></i>
+                  <i
+                    class="fa-solid fa-arrow-left photo__icon photo__icon--wide"
+                    aria-hidden="true"
+                  ></i>
+                  <i
+                    class="fa-solid fa-arrow-up photo__icon photo__icon--narrow"
+                    aria-hidden="true"
+                  ></i>
                 </button>
                 <button
                   type="button"
@@ -138,8 +144,14 @@
                   [attr.aria-label]="t.moveAfter(index + 1)"
                   (click)="move(image, index, 1)"
                 >
-                  <i class="fa-solid fa-arrow-right photo__icon--wide" aria-hidden="true"></i>
-                  <i class="fa-solid fa-arrow-down photo__icon--narrow" aria-hidden="true"></i>
+                  <i
+                    class="fa-solid fa-arrow-right photo__icon photo__icon--wide"
+                    aria-hidden="true"
+                  ></i>
+                  <i
+                    class="fa-solid fa-arrow-down photo__icon photo__icon--narrow"
+                    aria-hidden="true"
+                  ></i>
                 </button>
                 <button
                   type="button"
@@ -192,7 +204,11 @@
                     >
                       {{ t.save }}
                     </button>
-                    <button type="button" class="btn btn--secondary btn--small" (click)="cancelEdit()">
+                    <button
+                      type="button"
+                      class="btn btn--secondary btn--small"
+                      (click)="cancelEdit()"
+                    >
                       {{ t.cancel }}
                     </button>
                   </div>

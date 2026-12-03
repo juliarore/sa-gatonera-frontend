@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CompactMenu } from '../../shared/navigation/compact-menu';
+import { CompactMenu } from '../../../shared/navigation/compact-menu';
 import { PublicFooter } from '../public-footer/public-footer';
 import { PublicHeader } from '../public-header/public-header';
 

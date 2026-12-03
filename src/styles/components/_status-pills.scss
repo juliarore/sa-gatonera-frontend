@@ -4,7 +4,7 @@
     background-color: var(--color-status-success);
   }
 
-  &--in_foster,
+  &--in-foster,
   &--pending {
     background-color: var(--color-status-warning);
   }
@@ -15,7 +15,7 @@
   }
 
   &--reserved,
-  &--in_progress {
+  &--in-progress {
     background-color: var(--color-status-info);
   }
 

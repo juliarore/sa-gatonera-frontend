@@ -48,11 +48,7 @@
         <div class="form-row">
           <label class="form-row__label" for="cat-form-status">{{ formText.status }}</label>
           <div class="form-row__control">
-            <select
-              id="cat-form-status"
-              class="control"
-              formControlName="status"
-            >
+            <select id="cat-form-status" class="control" formControlName="status">
               @for (option of statusOptions; track option.value) {
                 <option [value]="option.value">{{ option.label }}</option>
               }
@@ -291,7 +287,11 @@
             {{ text.character.title }} <span aria-hidden="true">*</span>
           </legend>
           <div class="checks">
-            @for (characteristic of characteristics(); track characteristic.id; let first = $first) {
+            @for (
+              characteristic of characteristics();
+              track characteristic.id;
+              let first = $first
+            ) {
               <label class="check">
                 <input
                   type="checkbox"
@@ -315,7 +315,7 @@
 
     @if (images(); as photos) {
       <app-cat-gallery
-        class="card--wide"
+        class="sections__wide"
         [editable]="true"
         [images]="photos"
         [catId]="catId()"

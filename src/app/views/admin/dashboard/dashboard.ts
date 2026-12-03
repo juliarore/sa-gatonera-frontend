@@ -30,7 +30,7 @@ import {
   URGENT_CATS_QUERY,
 } from './dashboard.constants';
 import { AdminDashboard, PendingItem, PendingLink, PendingSummary } from './dashboard.models';
-import { ADMIN_LABELS } from '../../../layouts/admin-layout/admin-menu';
+import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
 import { APPLICANT_LABEL, CAT_LABEL } from '../adoption-requests/admin-adoption-request.constants';
 import {
   CONTACT_SUBJECT_LABELS,
@@ -41,9 +41,10 @@ import {
   ADMIN_ADOPTION_REQUESTS_PATH,
   ADMIN_CONTACT_REQUESTS_PATH,
 } from '../../../shared/navigation/routes';
+import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({
-  imports: [RouterLink],
+  imports: [BemModifierPipe, RouterLink],
   selector: 'app-dashboard',
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',

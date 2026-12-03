@@ -42,7 +42,9 @@
       <div class="cat-header__main">
         <h1 #heading>{{ cat.name }}</h1>
         <div class="pills">
-          <span class="pill pill--{{ cat.status }}">{{ statusLabels[cat.status] }}</span>
+          <span class="pill pill--{{ cat.status | bemModifier }}">{{
+            statusLabels[cat.status]
+          }}</span>
           @if (cat.isUrgent) {
             <span class="pill pill--urgent">{{ urgentLabel }}</span>
           }
@@ -168,7 +170,7 @@
       </div>
 
       <app-cat-gallery
-        class="card--wide"
+        class="sections__wide"
         [catId]="cat.id"
         [images]="images()"
         (imagesChange)="images.set($event)"

@@ -1,4 +1,4 @@
-import { MenuLink } from '../../shared/navigation/menu-link';
+import { MenuLink } from '../../../shared/navigation/menu-link';
 import {
   ABOUT_PATH,
   ADOPTION_CONDITIONS_PATH,
@@ -9,7 +9,7 @@ import {
   FIND_COMPANION_PATH,
   HOME_PATH,
   NEWS_PATH,
-} from '../../shared/navigation/routes';
+} from '../../../shared/navigation/routes';
 
 export interface MenuSingleItem extends MenuLink {
   kind: 'link';

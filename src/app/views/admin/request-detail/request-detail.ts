@@ -26,7 +26,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { bindAdminPageLabel } from '../../../layouts/admin-layout/admin-page-label';
+import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
 import { maxTrimmedLength } from '../../../shared/forms/validators';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { focusHeading } from '../shared/focus-heading';

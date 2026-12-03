@@ -86,7 +86,7 @@
           <div class="details__row">
             <dt>{{ text.summary.status }}</dt>
             <dd>
-              <span class="pill pill--{{ request.status }}">{{
+              <span class="pill pill--{{ request.status | bemModifier }}">{{
                 statusLabels[request.status]
               }}</span>
             </dd>

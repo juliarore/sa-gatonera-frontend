@@ -1,4 +1,4 @@
-import { ADMIN_LABELS } from '../../../layouts/admin-layout/admin-menu';
+import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
 import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
 import { CatStatus } from '../cats/cat.models';
 import { DashboardCatCounts } from './dashboard.models';

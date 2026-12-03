@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Disclosure } from '../../directives/disclosure';
+import { Disclosure } from '../disclosure';
 import { FilterOption } from '../filter-options/filter-options';
 
 @Component({

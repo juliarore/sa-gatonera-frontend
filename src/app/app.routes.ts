@@ -1,14 +1,14 @@
 import { Routes } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
-import { ADMIN_LABELS } from './layouts/admin-layout/admin-menu';
+import { ADMIN_LABELS } from './shared/navigation/admin-menu';
 const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
 
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./layouts/public-layout/public-layout').then((m) => m.PublicLayout),
+      import('./layouts/public/public-layout/public-layout').then((m) => m.PublicLayout),
     children: [
       {
         path: '',
@@ -103,7 +103,8 @@ export const routes: Routes = [
     canActivate: [sessionGuard],
     canActivateChild: [sessionGuard],
     data: { breadcrumb: ADMIN_LABELS.dashboard },
-    loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
+    loadComponent: () =>
+      import('./layouts/admin/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
       {
         path: '',

@@ -1,6 +1,6 @@
-@use '../../../styles/abstracts/admin';
-@use '../../../styles/abstracts/breakpoints' as bp;
-@use '../../../styles/abstracts/menu-panel' as menu;
+@use '../../../../styles/abstracts/admin';
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/menu-panel' as menu;
 
 :host {
   --sidebar-width: #{menu.$panel-width};

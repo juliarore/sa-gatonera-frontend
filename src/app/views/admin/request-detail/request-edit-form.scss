@@ -1,9 +1,14 @@
 @use '../../../../styles/abstracts/admin';
+@use '../../../../styles/abstracts/controls';
 
 @include admin.form-controls;
 
 p {
   margin: 0;
+}
+
+.field__error {
+  @include controls.field-error;
 }
 
 .summary-form {

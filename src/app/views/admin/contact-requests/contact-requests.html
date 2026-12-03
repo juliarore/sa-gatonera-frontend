@@ -145,7 +145,7 @@
                 <td>{{ subjectLabels[request.subject] }}</td>
                 <td class="table__date">{{ request.createdAt }}</td>
                 <td>
-                  <span class="pill pill--{{ request.status }}">{{
+                  <span class="pill pill--{{ request.status | bemModifier }}">{{
                     statusLabels[request.status]
                   }}</span>
                 </td>
