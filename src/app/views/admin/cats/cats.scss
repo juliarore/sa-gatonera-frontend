@@ -44,6 +44,20 @@
 
 @include bp.below-tablet {
   .cat__info {
-    min-width: 200px;
+    flex-shrink: 0;
+    width: 128px;
+    min-width: 0;
+  }
+
+  .cat__link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@include bp.below-desktop {
+  .table__age {
+    white-space: nowrap;
   }
 }

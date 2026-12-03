@@ -54,3 +54,36 @@
     color: var(--color-gender-female);
   }
 }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pill {
+  &--available,
+  &--accepted {
+    background-color: var(--color-status-success);
+  }
+
+  &--in-foster,
+  &--pending {
+    background-color: var(--color-status-warning);
+  }
+
+  &--urgent,
+  &--rejected {
+    background-color: var(--color-status-danger);
+  }
+
+  &--reserved,
+  &--in-progress {
+    background-color: var(--color-status-info);
+  }
+
+  &--adopted,
+  &--closed {
+    background-color: var(--color-surface-gray);
+  }
+}

@@ -1,4 +1,5 @@
 @use '../../../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../../../styles/abstracts/cover-image';
 
 :host {
   display: flex;
@@ -17,10 +18,7 @@
   }
 
   &__photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    @include cover-image.cover-image;
   }
 
   &__nav {
@@ -99,10 +97,7 @@
     }
 
     img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      @include cover-image.cover-image;
     }
   }
 }
