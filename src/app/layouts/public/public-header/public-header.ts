@@ -8,6 +8,7 @@ import {
   RouterLinkActive,
 } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
 import { CompactMenu } from '../../../shared/navigation/compact-menu';
 import { HOME_PATH } from '../../../shared/navigation/routes';
@@ -33,6 +34,7 @@ export class PublicHeader {
 
   protected readonly homePath = HOME_PATH;
   protected readonly menuItems = MENU_ITEMS;
+  protected readonly topNavigation = TOP_NAVIGATION;
   protected readonly dropdownLinkMatch: IsActiveMatchOptions = {
     paths: 'exact',
     queryParams: 'ignored',

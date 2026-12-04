@@ -1,6 +1,6 @@
 <header class="header" (keydown.escape)="closeOpenMenuOnEscape()">
   <div class="header__bar">
-    <a class="header__brand" [routerLink]="homePath">
+    <a class="header__brand" [routerLink]="homePath" [info]="topNavigation">
       <img
         class="header__logo"
         src="images/logos/logo-sa-gatonera-horizontal.png"
@@ -58,6 +58,7 @@
                       class="dropdown__link"
                       [routerLink]="link.path"
                       [fragment]="link.fragment"
+                      [info]="topNavigation"
                       routerLinkActive="dropdown__link--active"
                       [routerLinkActiveOptions]="dropdownLinkMatch"
                       (click)="closeAllMenus()"
@@ -73,6 +74,7 @@
               <a
                 class="nav__control"
                 [routerLink]="item.path"
+                [info]="topNavigation"
                 routerLinkActive="nav__control--active"
                 ariaCurrentWhenActive="page"
                 [routerLinkActiveOptions]="{ exact: item.path === homePath }"

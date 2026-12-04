@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { MenuLink } from '../../../shared/navigation/menu-link';
 import {
   ABOUT_PATH,
@@ -39,6 +40,7 @@ const LEGAL_LINKS: readonly MenuLink[] = [
 })
 export class PublicFooter {
   protected readonly homePath = HOME_PATH;
+  protected readonly topNavigation = TOP_NAVIGATION;
   protected readonly columns = FOOTER_COLUMNS;
   protected readonly legalLinks = LEGAL_LINKS;
   protected readonly socialLinks = SOCIAL_LINKS;

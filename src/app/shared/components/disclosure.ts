@@ -4,6 +4,8 @@ import { contentChild, Directive, ElementRef, inject, input, signal } from '@ang
   selector: '[appDisclosure]',
   exportAs: 'disclosure',
   host: {
+    // Fa que un clic en text no enfocable deixi el focus dins; si no, el rep el <main> i es tanca.
+    tabindex: '-1',
     '(keydown.escape)': 'closeAndFocusTrigger($event)',
     '(focusout)': 'closeOnFocusLeave($event)',
     '(document:click)': 'closeOnOutsideClick($event)',
