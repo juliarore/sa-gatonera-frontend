@@ -12,14 +12,14 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Inici | Sa Gatonera',
+        title: 'Inici | Sa Gatonera Blanes',
         data: { title: 'Inici' },
         loadComponent: () => import('./views/public/home/home').then((m) => m.Home),
       },
       { path: 'adopta', redirectTo: 'adopta/gats-adopcio', pathMatch: 'full' },
       {
         path: 'adopta/gats-adopcio',
-        title: 'Gats en adopció | Sa Gatonera',
+        title: 'Gats en adopció | Sa Gatonera Blanes',
         data: { title: 'Gats en adopció' },
         loadComponent: () => import('./views/public/adopt/catalog/catalog').then((m) => m.Catalog),
       },
@@ -30,62 +30,62 @@ export const routes: Routes = [
       },
       {
         path: 'adopta/troba-el-teu-company',
-        title: 'Troba el teu company de vida | Sa Gatonera',
+        title: 'Troba el teu company de vida | Sa Gatonera Blanes',
         data: { title: 'Troba el teu company de vida' },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'adopta/proces-adopcio',
-        title: "Procés d'adopció | Sa Gatonera",
+        title: "Procés d'adopció | Sa Gatonera Blanes",
         data: { title: "Procés d'adopció" },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'adopta/condicions-adopcio',
-        title: "Condicions d'adopció | Sa Gatonera",
+        title: "Condicions d'adopció | Sa Gatonera Blanes",
         data: { title: "Condicions d'adopció" },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'collabora',
-        title: 'Col·labora | Sa Gatonera',
+        title: 'Col·labora | Sa Gatonera Blanes',
         data: { title: 'Col·labora' },
         loadComponent: () =>
           import('./views/public/collaborate/collaborate').then((m) => m.CollaboratePage),
       },
       {
         path: 'actualitat',
-        title: 'Actualitat | Sa Gatonera',
+        title: 'Actualitat | Sa Gatonera Blanes',
         data: { title: 'Actualitat' },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'sobre-nosaltres',
-        title: 'Sobre nosaltres | Sa Gatonera',
+        title: 'Sobre nosaltres | Sa Gatonera Blanes',
         data: { title: 'Sobre nosaltres' },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'contacte',
-        title: 'Contacte | Sa Gatonera',
+        title: 'Contacte | Sa Gatonera Blanes',
         data: { title: 'Contacte' },
         loadComponent: () => import('./views/public/contact/contact').then((m) => m.ContactPage),
       },
       {
         path: 'avis-legal',
-        title: 'Avís legal | Sa Gatonera',
+        title: 'Avís legal | Sa Gatonera Blanes',
         data: { title: 'Avís legal' },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
       },
       {
         path: 'politica-privacitat',
-        title: 'Política de privacitat | Sa Gatonera',
+        title: 'Política de privacitat | Sa Gatonera Blanes',
         data: { title: 'Política de privacitat' },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
@@ -94,7 +94,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin/login',
-    title: 'Inicia sessió | Sa Gatonera',
+    title: 'Inicia sessió | Sa Gatonera Blanes',
     canActivate: [guestGuard],
     loadComponent: () => import('./views/admin/login/login').then((m) => m.Login),
   },
@@ -108,7 +108,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Panell de control | Sa Gatonera',
+        title: 'Panell de control | Sa Gatonera Blanes',
         loadComponent: () => import('./views/admin/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
@@ -118,19 +118,19 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            title: 'Gestió dels gats | Sa Gatonera',
+            title: 'Gestió dels gats | Sa Gatonera Blanes',
             loadComponent: () => import('./views/admin/cats/cats').then((m) => m.Cats),
           },
           {
             path: 'create',
-            title: 'Crear gat | Sa Gatonera',
+            title: 'Crear gat | Sa Gatonera Blanes',
             data: { breadcrumb: 'Nou gat' },
             loadComponent: () =>
               import('./views/admin/cat-create/cat-create').then((m) => m.CatCreate),
           },
           {
             path: ':id',
-            title: 'Detall del gat | Sa Gatonera',
+            title: 'Detall del gat | Sa Gatonera Blanes',
             data: { breadcrumb: 'Fitxa del gat' },
             loadComponent: () =>
               import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
@@ -147,7 +147,7 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            title: "Sol·licituds d'adopció | Sa Gatonera",
+            title: "Sol·licituds d'adopció | Sa Gatonera Blanes",
             loadComponent: () =>
               import('./views/admin/adoption-requests/adoption-requests').then(
                 (m) => m.AdoptionRequests,
@@ -155,7 +155,7 @@ export const routes: Routes = [
           },
           {
             path: ':id',
-            title: 'Detall de la sol·licitud | Sa Gatonera',
+            title: 'Detall de la sol·licitud | Sa Gatonera Blanes',
             data: { breadcrumb: 'Detall de la sol·licitud' },
             loadComponent: () =>
               import('./views/admin/adoption-request-detail/adoption-request-detail').then(
@@ -174,7 +174,7 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            title: `${ADMIN_LABELS.contactRequests} | Sa Gatonera`,
+            title: `${ADMIN_LABELS.contactRequests} | Sa Gatonera Blanes`,
             loadComponent: () =>
               import('./views/admin/contact-requests/contact-requests').then(
                 (m) => m.ContactRequests,
@@ -182,7 +182,7 @@ export const routes: Routes = [
           },
           {
             path: ':id',
-            title: `${CONTACT_REQUEST_DETAIL_LABEL} | Sa Gatonera`,
+            title: `${CONTACT_REQUEST_DETAIL_LABEL} | Sa Gatonera Blanes`,
             data: { breadcrumb: CONTACT_REQUEST_DETAIL_LABEL },
             loadComponent: () =>
               import('./views/admin/contact-request-detail/contact-request-detail').then(
@@ -193,7 +193,7 @@ export const routes: Routes = [
       },
       {
         path: 'news',
-        title: 'Publicacions | Sa Gatonera',
+        title: 'Publicacions | Sa Gatonera Blanes',
         data: { breadcrumb: ADMIN_LABELS.news, roles: ADMIN_SECTION_ROLES.news },
         canActivate: [roleGuard],
         loadComponent: () => import('./views/admin/news/news').then((m) => m.News),

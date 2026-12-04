@@ -49,7 +49,7 @@ const COST_FORMAT = new Intl.NumberFormat('es-ES', {
 });
 
 function pageTitle(prefix: string): string {
-  return `${prefix} | ${CATALOG_LABEL} | Sa Gatonera`;
+  return `${prefix} | ${CATALOG_LABEL} | Sa Gatonera Blanes`;
 }
 
 function summarize(text: string): string {

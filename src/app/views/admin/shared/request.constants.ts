@@ -41,7 +41,7 @@ export const CREATED_AT_COLUMN = {
 } as const;
 
 export const requestTitle = (reference: string) => `Sol·licitud ${reference}`;
-const requestPageTitle = (reference: string) => `${requestTitle(reference)} | Sa Gatonera`;
+const requestPageTitle = (reference: string) => `${requestTitle(reference)} | Sa Gatonera Blanes`;
 
 export const REQUEST_LIST_TEXT = {
   searchLabel: 'Cerca per referència, nom o correu',
