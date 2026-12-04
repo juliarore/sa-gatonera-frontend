@@ -13,7 +13,7 @@ Aquest repositori conté només el frontend. L'API és en un repositori independ
 
 ## Requisits
 
-- Node.js 24
+- Node.js 24 (versió 24.15 o superior)
 - npm
 - El backend en funcionament
 
@@ -25,7 +25,7 @@ Aquest repositori conté només el frontend. L'API és en un repositori independ
    npm install
    ```
 
-2. Comprovar que l'adreça de l'API als fitxers de `src/environments/` apunta al backend:
+2. Comprovar que l'adreça de l'API a `src/environments/environment.development.ts` apunta al backend:
 
    ```text
    http://localhost:3000/api
@@ -34,16 +34,17 @@ Aquest repositori conté només el frontend. L'API és en un repositori independ
 3. Iniciar el servidor de desenvolupament:
 
    ```bash
-   ng serve
+   npm start
    ```
 
-L'aplicació estarà disponible a `http://localhost:4200`.
+L'aplicació estarà disponible a `http://localhost:4200`. El _backoffice_ és a `http://localhost:4200/admin/login`. Cal un usuari creat al backend (vegeu el `README` del backend).
 
 Per permetre la comunicació entre el frontend i el backend, la variable `FRONTEND_URL` del fitxer `.env` del backend ha de contenir `http://localhost:4200`.
 
 ## Comandes disponibles
 
-| Comanda    | Descripció                            |
-| ---------- | ------------------------------------- |
-| `ng serve` | Inicia el servidor de desenvolupament |
-| `ng build` | Compila l'aplicació                   |
+| Comanda         | Descripció                                                      |
+| --------------- | --------------------------------------------------------------- |
+| `npm start`     | Inicia el servidor de desenvolupament (equivalent a `ng serve`) |
+| `npm run build` | Compila l'aplicació (equivalent a `ng build`)                   |
+| `npm test`      | Executa els tests (equivalent a `ng test`)                      |
