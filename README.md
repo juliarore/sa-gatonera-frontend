@@ -41,6 +41,8 @@ L'aplicació estarà disponible a `http://localhost:4200`. El _backoffice_ és a
 
 Per permetre la comunicació entre el frontend i el backend, la variable `FRONTEND_URL` del fitxer `.env` del backend ha de contenir `http://localhost:4200`.
 
+En local pot aparèixer l'avís `Missing Netlify-specific environment variable`. És normal, perquè aquestes variables només existeixen a Netlify.
+
 ## Comandes disponibles
 
 | Comanda         | Descripció                                                      |
