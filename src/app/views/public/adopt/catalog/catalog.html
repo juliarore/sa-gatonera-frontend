@@ -33,24 +33,27 @@
     <div class="catalog__toolbar">
       <h2
         class="catalog__results"
+        [class.visually-hidden]="state() === 'error'"
         id="catalog-results"
         #resultsTitle
         tabindex="-1"
         aria-live="polite"
       >
-        @if (total() !== null) {
+        @if (state() === 'error') {
+          No s'han pogut carregar els gats
+        } @else if (total() !== null) {
           {{
             total() === 0 ? 'Cap resultat' : total() === 1 ? '1 resultat' : total() + ' resultats'
           }}
-        } @else if (state() === 'error') {
-          No s'han pogut carregar els gats
         } @else {
           Carregant gats…
         }
       </h2>
 
-      <span class="catalog__clear" [style.visibility]="hasFilters() ? null : 'hidden'">
-        <span class="catalog__separator" aria-hidden="true">·</span>
+      <span class="catalog__clear" [style.visibility]="showToolbarClear() ? null : 'hidden'">
+        @if (state() !== 'error') {
+          <span class="catalog__separator" aria-hidden="true">·</span>
+        }
         <button type="button" class="link-button" (click)="clearFilters()">Netejar filtres</button>
       </span>
 

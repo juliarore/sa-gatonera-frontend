@@ -42,6 +42,7 @@
 
     @include bp.below-desktop {
       margin-left: auto;
+      white-space: nowrap;
     }
   }
 
@@ -94,6 +95,10 @@
   }
 
   &__message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
     text-align: center;
   }
 }

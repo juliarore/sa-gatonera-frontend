@@ -103,6 +103,12 @@
   }
 }
 
+@include bp.below-tablet {
+  .hero__content {
+    gap: var(--space-8);
+  }
+}
+
 @include bp.tablet-to-desktop {
   .hero {
     --hero-height: 560px;

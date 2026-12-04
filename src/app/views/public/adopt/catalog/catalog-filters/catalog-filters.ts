@@ -14,6 +14,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, filter, Subject } from 'rxjs';
 import { Accordion } from '../../../../../shared/components/accordion/accordion';
+import { CloseIcon } from '../../../../../shared/components/close-icon/close-icon';
 import { FilterDropdown } from '../../../../../shared/components/filter-dropdown/filter-dropdown';
 import {
   FilterOption,
@@ -46,7 +47,7 @@ function toOptions<T extends string>(labels: Record<T, string>) {
 }
 
 @Component({
-  imports: [Accordion, FilterDropdown, FilterOptions],
+  imports: [Accordion, CloseIcon, FilterDropdown, FilterOptions],
   selector: 'app-catalog-filters',
   templateUrl: './catalog-filters.html',
   styleUrl: './catalog-filters.scss',

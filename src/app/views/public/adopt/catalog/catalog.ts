@@ -144,6 +144,9 @@ export class Catalog {
     withKnownTraits(this.query().filters, this.characteristics()),
   );
   protected readonly hasFilters = computed(() => countSelected(this.filters()) > 0);
+  protected readonly showToolbarClear = computed(
+    () => this.hasFilters() && (this.state() === 'error' || this.total() !== 0),
+  );
 
   constructor() {
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {

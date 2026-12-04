@@ -6,8 +6,10 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { CloseIcon } from '../close-icon/close-icon';
 
 @Component({
+  imports: [CloseIcon],
   selector: 'app-menu-toggle',
   templateUrl: './menu-toggle.html',
   styleUrl: './menu-toggle.scss',

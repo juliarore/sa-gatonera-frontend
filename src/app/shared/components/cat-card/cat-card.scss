@@ -92,3 +92,28 @@
     }
   }
 }
+
+@media (hover: hover) {
+  .cat-card {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  :host(:hover) .cat-card {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 3px rgba(92, 56, 30, 0.04),
+      0 8px 22px rgba(92, 56, 30, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-card {
+      transition: none;
+    }
+
+    :host(:hover) .cat-card {
+      transform: none;
+    }
+  }
+}
