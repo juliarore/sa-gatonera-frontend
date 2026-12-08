@@ -1,0 +1,101 @@
+<section class="questionnaire__header">
+  <app-responsive-image
+    class="questionnaire__image"
+    src="images/adopt/find-companion/troba-company-capcalera-gat"
+    alt=""
+    sizes="max(100vw, 840px)"
+    [widths]="[960, 1440, 1920, 2880]"
+    [width]="2880"
+    [height]="1920"
+    priority
+  />
+  <div class="questionnaire__intro">
+    <app-breadcrumb [items]="breadcrumb" />
+    <h1>Troba el teu company de vida</h1>
+    <p>Respon el següent qüestionari i descobreix quins gats podrien encaixar millor amb tu.</p>
+  </div>
+</section>
+
+<div class="questionnaire__content">
+  <form class="questionnaire__panel" (submit)="next($event)">
+    <div class="questionnaire__progress" aria-hidden="true">
+      @for (item of [].constructor(total); track $index) {
+        <span [class.questionnaire__segment--done]="$index <= step()"></span>
+      }
+    </div>
+
+    @for (current of [step()]; track current) {
+      <fieldset
+        class="form-fieldset questionnaire__fieldset"
+        [class.questionnaire__fieldset--forward]="direction() === 'forward'"
+        [class.questionnaire__fieldset--back]="direction() === 'back'"
+        [disabled]="sending()"
+      >
+        <legend class="questionnaire__legend">
+          <span class="questionnaire__count">PREGUNTA {{ step() + 1 }}/{{ total }}</span>
+          <h2 #heading class="questionnaire__title">{{ question().title }}</h2>
+        </legend>
+
+        <div class="questionnaire__options">
+          @if (question().key === 'characteristics' && !characteristics()) {
+            @if (characteristicsFailed()) {
+              <div class="message" role="alert">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <p>No s'han pogut carregar les característiques.</p>
+                <button type="button" class="link-button" (click)="loadCharacteristics()">
+                  Reintentar
+                </button>
+              </div>
+            } @else {
+              <p role="status">Carregant característiques…</p>
+            }
+          }
+          @for (option of options(); track option.value) {
+            <label class="form-choice questionnaire__option">
+              <input
+                [type]="question().multiple ? 'checkbox' : 'radio'"
+                [name]="question().key"
+                [value]="option.value"
+                [checked]="selected().includes(option.value)"
+                (change)="select(option.value, $any($event.target).checked)"
+              />
+              {{ option.label }}
+            </label>
+          }
+        </div>
+      </fieldset>
+    }
+
+    @if (failed()) {
+      <div class="form-alert" role="alert">
+        <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        <div class="form-alert__content">
+          <p>No s'han pogut obtenir els resultats. Torna-ho a provar.</p>
+          <button type="button" class="link-button" (click)="next()">Reintentar</button>
+        </div>
+      </div>
+    }
+
+    <div class="questionnaire__actions">
+      @if (step() > 0) {
+        <button
+          type="button"
+          class="link-button questionnaire__previous"
+          [disabled]="sending()"
+          (click)="previous()"
+        >
+          <i class="fa-solid fa-arrow-left fa-width-auto" aria-hidden="true"></i>
+          <span class="back-link__text">Pregunta anterior</span>
+        </button>
+      }
+      <button
+        type="submit"
+        class="btn btn--primary questionnaire__next"
+        [disabled]="!selected().length"
+        [attr.aria-disabled]="sending() ? 'true' : null"
+      >
+        {{ sending() ? 'Enviant...' : isLast() ? 'Veure resultats' : 'Pregunta següent' }}
+      </button>
+    </div>
+  </form>
+</div>

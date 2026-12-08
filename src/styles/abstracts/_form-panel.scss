@@ -2,7 +2,7 @@
 
 $max-width: 800px;
 
-@mixin form-panel($contained: true) {
+@mixin panel-box($contained: true) {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
@@ -23,6 +23,10 @@ $max-width: 800px;
   @include bp.desktop {
     padding: var(--space-10);
   }
+}
+
+@mixin form-panel($contained: true) {
+  @include panel-box($contained);
 
   &__header {
     display: flex;

@@ -1,6 +1,7 @@
 export const HOME_PATH = '/';
 export const CATALOG_PATH = '/adopta/gats-adopcio';
 export const FIND_COMPANION_PATH = '/adopta/troba-el-teu-company';
+export const FIND_COMPANION_RESULTS_PATH = `${FIND_COMPANION_PATH}/resultats`;
 export const ADOPTION_PROCESS_PATH = '/adopta/proces-adopcio';
 export const ADOPTION_CONDITIONS_PATH = '/adopta/condicions-adopcio';
 export const COLLABORATE_PATH = '/collabora';

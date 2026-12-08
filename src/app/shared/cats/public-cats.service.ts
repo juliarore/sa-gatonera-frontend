@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  ActivityLevel,
   AgeGroup,
   CatCharacteristic,
   CatGender,
@@ -86,6 +87,31 @@ export interface PublicCharacteristic {
   label: string;
 }
 
+export interface CatRecommendationsRequest {
+  age?: AgeGroup;
+  gender?: CatGender;
+  needsCats?: true;
+  needsDogs?: true;
+  needsChildren?: true;
+  characteristics?: string[];
+  activityLevel?: ActivityLevel;
+}
+
+export interface CatRecommendation {
+  cat: PublicCat;
+  pairedCat: PublicPairedCat | null;
+  score: number;
+  reasons: {
+    code: string;
+    characteristics?: string[];
+    with?: CompatibleWith[];
+  }[];
+}
+
+export interface CatRecommendations {
+  items: CatRecommendation[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class PublicCatsService {
   private readonly http = inject(HttpClient);
@@ -104,6 +130,10 @@ export class PublicCatsService {
 
   getCharacteristics(): Observable<PublicCharacteristic[]> {
     return this.http.get<PublicCharacteristic[]>(`${this.url}/characteristics`);
+  }
+
+  getRecommendations(body: CatRecommendationsRequest): Observable<CatRecommendations> {
+    return this.http.post<CatRecommendations>(`${this.url}/recommendations`, body);
   }
 
   getFeaturedCats(): Observable<PublicCat[]> {

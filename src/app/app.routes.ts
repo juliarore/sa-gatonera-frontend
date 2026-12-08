@@ -33,7 +33,15 @@ export const routes: Routes = [
         title: 'Troba el teu company de vida | Sa Gatonera Blanes',
         data: { title: 'Troba el teu company de vida' },
         loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+          import('./views/public/adopt/compatibility/questionnaire/questionnaire').then(
+            (m) => m.Questionnaire,
+          ),
+      },
+      {
+        path: 'adopta/troba-el-teu-company/resultats',
+        title: 'Resultats | Sa Gatonera Blanes',
+        loadComponent: () =>
+          import('./views/public/adopt/compatibility/results/results').then((m) => m.Results),
       },
       {
         path: 'adopta/proces-adopcio',
