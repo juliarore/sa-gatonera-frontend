@@ -221,6 +221,10 @@ ol {
     background-color: var(--color-white);
     border-bottom: 1px solid var(--color-border);
 
+    &__brand {
+      display: flex;
+    }
+
     &__logo {
       height: var(--header-logo-height);
       width: auto;
