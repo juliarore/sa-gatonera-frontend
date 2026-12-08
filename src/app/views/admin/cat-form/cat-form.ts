@@ -19,16 +19,14 @@ import {
   Validators,
 } from '@angular/forms';
 import { CatGallery } from '../cat-gallery/cat-gallery';
+import { CAT_DETAIL_TEXT, CAT_FORM_TEXT, STATUS_OPTIONS } from '../cats/cat.constants';
 import {
   ACTIVITY_LEVEL_LABELS,
-  CAT_DETAIL_TEXT,
-  CAT_FORM_TEXT,
-  STATUS_OPTIONS,
-} from '../cats/cat.constants';
-import { COMPATIBILITY_LABELS, GENDER_LABELS } from '../../../shared/cats/cat.constants';
-import { CatGender, Compatibility } from '../../../shared/cats/cat.models';
+  COMPATIBILITY_LABELS,
+  GENDER_LABELS,
+} from '../../../shared/cats/cat.constants';
+import { ActivityLevel, CatGender, Compatibility } from '../../../shared/cats/cat.models';
 import {
-  ActivityLevel,
   AdoptionGroupMate,
   CatFieldError,
   CatImage,

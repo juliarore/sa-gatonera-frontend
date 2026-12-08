@@ -2,7 +2,7 @@ import { JOINT_ADOPTION_LABEL } from '../../../shared/cats/cat.constants';
 import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { SortColumn, SortDirection } from '../shared/list-sort';
-import { ActivityLevel, AdminCatsSort, CatFieldError, CatStatus } from './cat.models';
+import { AdminCatsSort, CatFieldError, CatStatus } from './cat.models';
 
 export const DEFAULT_SORT: AdminCatsSort = 'entryDate';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';
@@ -50,12 +50,6 @@ export const VISIBILITY_LABELS = {
 export const STATUS_OPTIONS = (Object.entries(STATUS_LABELS) as [CatStatus, string][]).map(
   ([value, label]) => ({ value, label }),
 );
-
-export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
-  low: 'Tranquil',
-  medium: 'Normal',
-  high: 'Actiu',
-};
 
 export const CATS_LIST_TEXT = {
   title: 'Gats',

@@ -1,3 +1,4 @@
+import { ActivityLevel } from '../../../shared/cats/cat.models';
 import { CatCharacteristic, CatGender, Compatibility } from '../../../shared/cats/cat.models';
 import { AdminPage } from '../shared/admin-list';
 import { SortDirection } from '../shared/list-sort';
@@ -41,8 +42,6 @@ export interface AdminCatsQuery {
   page?: number;
   limit?: number;
 }
-
-export type ActivityLevel = 'low' | 'medium' | 'high';
 
 export interface CatImage {
   id: string;

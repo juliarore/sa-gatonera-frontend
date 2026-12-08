@@ -18,7 +18,7 @@ import { URGENT_LABEL } from '../../../shared/cats/cat.constants';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { CATS_LIST_TEXT, STATUS_LABELS } from '../cats/cat.constants';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { focusHeading } from '../shared/focus-heading';
+import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { AdminDashboardService } from './admin-dashboard.service';
 import {
   CAT_STATS,

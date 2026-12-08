@@ -29,7 +29,7 @@ import {
 import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
 import { maxTrimmedLength } from '../../../shared/forms/validators';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { focusHeading } from '../shared/focus-heading';
+import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { httpStatus } from '../shared/http-status';
 import {
   DELETE_REQUEST_TEXT,

@@ -26,7 +26,6 @@ import {
 } from 'rxjs';
 import { AdminCatsService } from '../cats/admin-cats.service';
 import {
-  ACTIVITY_LEVEL_LABELS,
   CAT_DETAIL_TEXT,
   DELETE_CAT_TEXT,
   STATUS_LABELS,
@@ -36,6 +35,7 @@ import {
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
   URGENT_LABEL,
+  ACTIVITY_LEVEL_LABELS,
 } from '../../../shared/cats/cat.constants';
 import {
   AdminCatDetail,
@@ -46,7 +46,7 @@ import {
   UpdateCatRequest,
 } from '../cats/cat.models';
 import { toInputDate } from '../../../shared/cats/date';
-import { focusHeading } from '../shared/focus-heading';
+import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { parseSaveError } from '../cats/utils/save-error';
 import { CatForm } from '../cat-form/cat-form';
 import { CatGallery } from '../cat-gallery/cat-gallery';

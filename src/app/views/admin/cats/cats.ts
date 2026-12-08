@@ -52,7 +52,7 @@ import {
   CatStatus,
   FeaturedSummary,
 } from './cat.models';
-import { focusHeading } from '../shared/focus-heading';
+import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { ariaSort, nextSort, SortDirection, sortDescription } from '../shared/list-sort';

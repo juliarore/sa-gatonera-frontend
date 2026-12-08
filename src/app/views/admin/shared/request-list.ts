@@ -38,7 +38,7 @@ import {
   shownRange,
 } from './admin-list';
 import { ADMIN_TEXT } from './admin-text';
-import { focusHeading } from './focus-heading';
+import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { ariaSort, nextSort, SortColumn, SortDirection, sortDescription } from './list-sort';
 import { DELETE_REQUEST_TEXT } from './request.constants';
 import { AriaSort } from './sort-header';

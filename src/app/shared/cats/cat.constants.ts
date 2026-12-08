@@ -1,4 +1,4 @@
-import { AgeGroup, CatGender, Compatibility, CompatibleWith } from './cat.models';
+import { ActivityLevel, AgeGroup, CatGender, Compatibility, CompatibleWith } from './cat.models';
 
 export const GENDER_LABELS: Record<CatGender, string> = {
   male: 'Mascle',
@@ -20,6 +20,12 @@ export const COMPATIBLE_WITH_LABELS: Record<CompatibleWith, string> = {
   cats: 'Gats',
   dogs: 'Gossos',
   children: 'Infants',
+};
+
+export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
+  low: 'Tranquil',
+  medium: 'Normal',
+  high: 'Actiu',
 };
 
 export const URGENT_LABEL = 'Urgent';

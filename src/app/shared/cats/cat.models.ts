@@ -7,6 +7,8 @@ export type CatsSort =
 
 export type Compatibility = 'yes' | 'no' | 'unknown';
 
+export type ActivityLevel = 'low' | 'medium' | 'high';
+
 export type CompatibleWith = 'cats' | 'dogs' | 'children';
 
 export interface CatCharacteristic {
