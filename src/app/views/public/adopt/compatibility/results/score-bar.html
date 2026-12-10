@@ -1,0 +1,8 @@
+<strong aria-hidden="true">{{ score() }}%</strong>
+<span class="track" aria-hidden="true">
+  @for (current of [run()]; track current) {
+    <span class="fill" [style.width.%]="score()"></span>
+  }
+</span>
+<span class="caption" aria-hidden="true">de coincidència</span>
+<span class="visually-hidden">{{ score() }} % de coincidència amb les teves respostes</span>

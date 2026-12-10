@@ -86,3 +86,19 @@
     }
   }
 }
+
+.paired-cat--compact {
+  &,
+  &:hover {
+    gap: var(--space-3);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .paired-cat__image {
+    width: 72px;
+    height: 72px;
+    background: none;
+  }
+}

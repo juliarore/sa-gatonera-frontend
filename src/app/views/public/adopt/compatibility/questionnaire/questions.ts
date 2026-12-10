@@ -1,5 +1,5 @@
 import {
-  ACTIVITY_LEVEL_LABELS,
+  ACTIVITY_LEVEL_NAMES,
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
 } from '../../../../../shared/cats/cat.constants';
@@ -54,6 +54,6 @@ export const QUESTIONS: readonly Question[] = [
   {
     key: 'activity',
     title: "Quin nivell d'activitat prefereixes?",
-    options: toOptions(ACTIVITY_LEVEL_LABELS),
+    options: toOptions(ACTIVITY_LEVEL_NAMES),
   },
 ];

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
 import { ADMIN_LABELS } from './shared/navigation/admin-menu';
+import { resultsGuard } from './views/public/adopt/compatibility/results.guard';
 const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
 
 export const routes: Routes = [
@@ -40,6 +41,7 @@ export const routes: Routes = [
       {
         path: 'adopta/troba-el-teu-company/resultats',
         title: 'Resultats | Sa Gatonera Blanes',
+        canActivate: [resultsGuard],
         loadComponent: () =>
           import('./views/public/adopt/compatibility/results/results').then((m) => m.Results),
       },

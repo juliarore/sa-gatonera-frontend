@@ -1,0 +1,113 @@
+<div class="results">
+  <h1 class="results__title" #heading>{{ title() }}</h1>
+
+  @if (failed()) {
+    <div class="state" role="alert">
+      <p>No s'han pogut carregar els gats.</p>
+      <button type="button" class="btn btn--secondary" (click)="load()">Torna-ho a provar</button>
+    </div>
+  } @else if (!cards()) {
+    <p class="state" role="status">Carregant…</p>
+  } @else if (cards()!.length === 0) {
+    <p class="results__text">
+      Cap gat coincideix amb les teves preferències, però molts altres esperen una família.
+      Descobreix tots els gats que estan en adopció.
+    </p>
+    <a class="btn btn--primary" [routerLink]="catalogPath">Veure tots els gats en adopció</a>
+    <ng-container *ngTemplateOutlet="repeatLink" />
+  } @else {
+    @if (noMatch()) {
+      <p class="results__text">
+        Cap gat encaixa amb totes les teves preferències, però molts altres esperen una família.
+        Dona'ls un cop d'ull!
+      </p>
+    }
+    <div
+      class="results__carousel"
+      [class.results__carousel--static]="cards()!.length < 3"
+      [class.results__carousel--joint]="hasPairedCat()"
+    >
+      @if (carousel()) {
+        <button
+          type="button"
+          class="results__arrow results__arrow--left"
+          aria-label="Gat anterior"
+          (click)="rotate('left')"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+      }
+
+      <ul class="results__cards" role="list">
+        @for (card of cards(); track card.cat.slug; let index = $index) {
+          <li
+            class="results__item"
+            [attr.data-position]="carousel() ? position(index) : null"
+            [attr.aria-current]="isFeatured(index) ? 'true' : null"
+          >
+            <app-cat-card
+              [inert]="carousel() && position(index) !== 'center'"
+              [name]="card.cat.name"
+              [gender]="card.cat.gender"
+              [age]="card.cat.ageLabel"
+              [characteristics]="card.cat.characteristics"
+              [compatibleWithCats]="card.cat.compatibleWithCats"
+              [compatibleWithDogs]="card.cat.compatibleWithDogs"
+              [compatibleWithChildren]="card.cat.compatibleWithChildren"
+              [tags]="card.tags"
+              [tagRows]="stacked() ? null : tagRows"
+              [isUrgent]="card.cat.isUrgent"
+              [isJointAdoption]="card.showJointBadge"
+              [image]="card.image"
+              [link]="card.link"
+              eager
+              [linkState]="fromResultsState"
+              linkOnly
+            >
+              @if (card.score !== null) {
+                <app-score-bar [score]="card.score" [featured]="isFeatured(index)" cardAside />
+              }
+              @if (card.pairedCat; as pairedCat) {
+                <app-paired-cat [cat]="pairedCat" compact />
+              }
+            </app-cat-card>
+
+            @if (carousel() && position(index) !== 'center') {
+              <button
+                type="button"
+                class="results__select"
+                [attr.aria-label]="
+                  'Destaca ' +
+                  card.cat.name +
+                  (card.score === null ? '' : ', ' + card.score + '% de coincidència')
+                "
+                (click)="select(index)"
+              ></button>
+            }
+          </li>
+        }
+      </ul>
+
+      @if (carousel()) {
+        <button
+          type="button"
+          class="results__arrow results__arrow--right"
+          aria-label="Gat següent"
+          (click)="rotate('right')"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      }
+    </div>
+
+    <a class="btn btn--primary" [routerLink]="catalogPath">Veure tots els gats en adopció</a>
+    <ng-container *ngTemplateOutlet="repeatLink" />
+  }
+</div>
+
+<ng-template #repeatLink>
+  <a class="results__repeat link-button" [routerLink]="questionnairePath" (click)="restart()">
+    <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+    Repetir el qüestionari
+  </a>
+</ng-template>

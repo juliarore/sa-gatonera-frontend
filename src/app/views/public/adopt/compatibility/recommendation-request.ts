@@ -1,5 +1,10 @@
 import { CatRecommendationsRequest } from '../../../../shared/cats/public-cats.service';
-import { ActivityLevel, AgeGroup, CatGender } from '../../../../shared/cats/cat.models';
+import {
+  ActivityLevel,
+  AgeGroup,
+  CatGender,
+  CompatibleWith,
+} from '../../../../shared/cats/cat.models';
 
 export const ANY = 'any';
 
@@ -39,4 +44,14 @@ export function toRecommendationRequest(answers: Answers): CatRecommendationsReq
 export function hasScoringPreferences(request: CatRecommendationsRequest): boolean {
   const { age, gender, characteristics, activityLevel } = request;
   return !!(age || gender || characteristics || activityLevel);
+}
+
+export function requestedCompatibility(answers: Answers): CompatibleWith[] {
+  const { needsCats, needsDogs, needsChildren } = toRecommendationRequest(answers);
+  const requested: [CompatibleWith, boolean | undefined][] = [
+    ['cats', needsCats],
+    ['dogs', needsDogs],
+    ['children', needsChildren],
+  ];
+  return requested.filter(([, needed]) => needed).map(([target]) => target);
 }

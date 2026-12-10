@@ -4,6 +4,7 @@ import {
   EMPTY_ANSWERS,
   hasScoringPreferences,
   toRecommendationRequest,
+  requestedCompatibility,
 } from './recommendation-request';
 
 const INDIFFERENT: Answers = {
@@ -60,5 +61,11 @@ describe('toRecommendationRequest', () => {
     const request = toRecommendationRequest({ ...INDIFFERENT, ...answer });
 
     expect(hasScoringPreferences(request)).toBe(true);
+  });
+
+  it('reads the requested compatibilities from the answers', () => {
+    const answers = { ...EMPTY_ANSWERS, cats: ['yes'], dogs: ['any'], children: ['yes'] };
+
+    expect(requestedCompatibility(answers)).toEqual(['cats', 'children']);
   });
 });

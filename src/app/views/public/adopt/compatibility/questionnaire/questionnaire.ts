@@ -12,23 +12,13 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
-import {
-  CatRecommendation,
-  PublicCatsService,
-} from '../../../../../shared/cats/public-cats.service';
+import { PublicCatsService } from '../../../../../shared/cats/public-cats.service';
 import { Breadcrumb, BreadcrumbItem } from '../../../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
 import { focusHeading } from '../../../../../shared/navigation/focus-heading';
 import { FIND_COMPANION_RESULTS_PATH, HOME_PATH } from '../../../../../shared/navigation/routes';
 import { CompatibilityResultsService } from '../compatibility-results.service';
-import {
-  ANY,
-  Answers,
-  EMPTY_ANSWERS,
-  hasScoringPreferences,
-  toRecommendationRequest,
-} from '../recommendation-request';
+import { ANY, Answers, EMPTY_ANSWERS } from '../recommendation-request';
 import { Option, QUESTIONS } from './questions';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
@@ -122,23 +112,17 @@ export class Questionnaire {
   }
 
   private send(): void {
-    const answers = this.answers();
-    const request = toRecommendationRequest(answers);
-    const items$: Observable<{ items: CatRecommendation[] | null }> = hasScoringPreferences(request)
-      ? this.catsService.getRecommendations(request)
-      : of({ items: null });
-
     this.sending.set(true);
     this.failed.set(false);
-    items$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: ({ items }) => {
-        this.results.result.set({ answers, items });
-        void this.router.navigateByUrl(FIND_COMPANION_RESULTS_PATH);
-      },
-      error: () => {
-        this.sending.set(false);
-        this.failed.set(true);
-      },
-    });
+    this.results
+      .submit(this.answers())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => void this.router.navigateByUrl(FIND_COMPANION_RESULTS_PATH),
+        error: () => {
+          this.sending.set(false);
+          this.failed.set(true);
+        },
+      });
   }
 }
