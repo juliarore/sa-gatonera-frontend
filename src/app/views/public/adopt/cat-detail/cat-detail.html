@@ -1,7 +1,14 @@
 @if (cat(); as cat) {
   <div class="cat-detail">
     <div class="cat-detail__top">
-      <app-breadcrumb [items]="breadcrumb()" />
+      @if (fromResults()) {
+        <a class="cat-detail__back" [routerLink]="resultsPath">
+          <i class="fa-solid fa-arrow-left fa-width-auto" aria-hidden="true"></i>
+          <span class="back-link__text">Tornar als resultats</span>
+        </a>
+      } @else {
+        <app-breadcrumb [items]="breadcrumb()" />
+      }
 
       <section
         class="cat-detail__hero"
@@ -55,7 +62,7 @@
           </a>
 
           @if (cat.pairedCat; as pairedCat) {
-            <app-paired-cat [cat]="pairedCat" />
+            <app-paired-cat [cat]="pairedCat" [linkState]="fromResults() ? resultsState : null" />
           }
 
           <div class="cat-detail__cost">

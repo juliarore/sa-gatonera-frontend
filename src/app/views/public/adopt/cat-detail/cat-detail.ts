@@ -1,4 +1,4 @@
-import { DOCUMENT, isPlatformServer } from '@angular/common';
+import { DOCUMENT, isPlatformServer, Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender,
@@ -15,11 +15,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import {
   BehaviorSubject,
   catchError,
   combineLatest,
+  filter,
   map,
   Observable,
   of,
@@ -31,7 +32,12 @@ import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadc
 import { GENDER_LABELS } from '../../../../shared/cats/cat.constants';
 import { catTags } from '../../../../shared/cats/cat-tags';
 import { PublicCatDetail, PublicCatsService } from '../../../../shared/cats/public-cats.service';
-import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
+import { cameFromResults, FROM_RESULTS_STATE } from '../../../../shared/navigation/results-origin';
+import {
+  CATALOG_PATH,
+  FIND_COMPANION_RESULTS_PATH,
+  HOME_PATH,
+} from '../../../../shared/navigation/routes';
 import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
@@ -68,6 +74,8 @@ function summarize(text: string): string {
 })
 export class CatDetail {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly publicCats = inject(PublicCatsService);
   private readonly transferState = inject(TransferState);
   private readonly title = inject(Title);
@@ -76,9 +84,15 @@ export class CatDetail {
   private readonly injector = inject(Injector);
   private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
   private readonly reload = new BehaviorSubject<void>(undefined);
+  private readonly destroyRef = inject(DestroyRef);
   private restored = false;
 
   protected readonly catalogPath = CATALOG_PATH;
+  protected readonly resultsPath = FIND_COMPANION_RESULTS_PATH;
+  protected readonly resultsState = FROM_RESULTS_STATE;
+  protected readonly fromResults = signal(
+    cameFromResults(this.router.currentNavigation()?.extras.state),
+  );
   protected readonly genderLabels = GENDER_LABELS;
   protected readonly costInfo = ADOPTION_COST_INFO;
   protected readonly result = signal<CatResult | null>(null);
@@ -110,6 +124,17 @@ export class CatDetail {
   protected readonly cost = computed(() => COST_FORMAT.format(this.cat()?.adoptionCost ?? 0));
 
   constructor() {
+    // L'estat de navegació només existeix al navegador: es llegeix després de la hidratació.
+    afterNextRender(() => {
+      this.fromResults.set(this.cameFromResults());
+      this.router.events
+        .pipe(
+          filter((event) => event instanceof NavigationEnd),
+          takeUntilDestroyed(this.destroyRef),
+        )
+        .subscribe(() => this.fromResults.set(this.cameFromResults()));
+    });
+
     combineLatest([
       this.route.paramMap.pipe(map((params) => params.get('slug') ?? '')),
       this.reload,
@@ -120,7 +145,12 @@ export class CatDetail {
       )
       .subscribe((result) => this.show(result));
 
-    inject(DestroyRef).onDestroy(() => this.meta.removeTag("name='description'"));
+    this.destroyRef.onDestroy(() => this.meta.removeTag("name='description'"));
+  }
+
+  private cameFromResults(): boolean {
+    const state = this.router.currentNavigation()?.extras.state ?? this.location.getState();
+    return cameFromResults(state);
   }
 
   protected retry(): void {
