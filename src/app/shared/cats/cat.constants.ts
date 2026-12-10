@@ -22,11 +22,21 @@ export const COMPATIBLE_WITH_LABELS: Record<CompatibleWith, string> = {
   children: 'Infants',
 };
 
-export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
-  low: 'Tranquil',
-  medium: 'Normal',
-  high: 'Actiu',
+export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, Record<CatGender, string>> = {
+  low: { male: 'Tranquil', female: 'Tranquil·la' },
+  medium: { male: 'Normal', female: 'Normal' },
+  high: { male: 'Actiu', female: 'Activa' },
 };
+
+export const ACTIVITY_LEVEL_NAMES: Record<ActivityLevel, string> = {
+  low: ACTIVITY_LEVEL_LABELS.low.male,
+  medium: ACTIVITY_LEVEL_LABELS.medium.male,
+  high: ACTIVITY_LEVEL_LABELS.high.male,
+};
+
+export function activityTag(level: ActivityLevel, gender: CatGender): string | null {
+  return level === 'medium' ? null : ACTIVITY_LEVEL_LABELS[level][gender];
+}
 
 export const URGENT_LABEL = 'Urgent';
 

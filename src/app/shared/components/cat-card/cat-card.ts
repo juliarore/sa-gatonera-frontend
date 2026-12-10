@@ -1,15 +1,22 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
+  ElementRef,
+  inject,
   input,
+  signal,
+  viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { GENDER_LABELS, JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../cats/cat.constants';
 import { catTags } from '../../cats/cat-tags';
 import { CatCharacteristic, CatGender, Compatibility } from '../../cats/cat.models';
+import { fitTags } from './fit-tags';
 
 export interface CatCardImage {
   src: string;
@@ -36,9 +43,13 @@ export class CatCard {
   readonly compatibleWithDogs = input<Compatibility | null>(null);
   readonly compatibleWithChildren = input<Compatibility | null>(null);
   readonly image = input<CatCardImage | null>(null);
+  readonly tags = input<readonly string[] | null>(null);
+  readonly tagRows = input<number | null>(null);
   readonly isUrgent = input(false, { transform: booleanAttribute });
   readonly isJointAdoption = input(false, { transform: booleanAttribute });
   readonly eager = input(false, { transform: booleanAttribute });
+  readonly linkState = input<object | null>(null);
+  readonly linkOnly = input(false, { transform: booleanAttribute });
 
   protected readonly genderLabels = GENDER_LABELS;
   protected readonly urgentLabel = URGENT_LABEL;
@@ -46,12 +57,38 @@ export class CatCard {
   protected readonly imageWidth = IMAGE_WIDTH;
   protected readonly imageHeight = IMAGE_HEIGHT;
 
-  protected readonly tags = computed(() =>
-    catTags({
-      compatibleWithCats: this.compatibleWithCats(),
-      compatibleWithDogs: this.compatibleWithDogs(),
-      compatibleWithChildren: this.compatibleWithChildren(),
-      characteristics: this.characteristics(),
-    }),
+  protected readonly allTags = computed(
+    () =>
+      this.tags() ??
+      catTags({
+        compatibleWithCats: this.compatibleWithCats(),
+        compatibleWithDogs: this.compatibleWithDogs(),
+        compatibleWithChildren: this.compatibleWithChildren(),
+        characteristics: this.characteristics(),
+      }),
   );
+  private readonly tagList = viewChild<ElementRef<HTMLElement>>('tagList');
+  private readonly fitCount = signal<number | null>(null);
+  protected readonly shownCount = computed(() => this.fitCount() ?? this.allTags().length);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
+    afterNextRender(() => {
+      const list = this.tagList()?.nativeElement;
+      if (!list || this.tagRows() === null) {
+        return;
+      }
+      const observer = new ResizeObserver(() => this.fitTagList(list));
+      observer.observe(list);
+      void document.fonts.ready.then(() => this.fitTagList(list));
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  private fitTagList(list: HTMLElement): void {
+    const widths = Array.from(list.children, (item) => (item as HTMLElement).offsetWidth + 1);
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    this.fitCount.set(fitTags(widths, list.clientWidth, gap, this.tagRows()!));
+  }
 }

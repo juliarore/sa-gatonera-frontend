@@ -30,40 +30,53 @@
 
   <div class="cat-card__body">
     <div class="cat-card__info">
-      <h3 class="cat-card__name">{{ name() }}</h3>
-      <p class="cat-card__meta">
-        <i
-          class="gender-icon fa-solid"
-          [class.fa-venus]="gender() === 'female'"
-          [class.fa-mars]="gender() === 'male'"
-          [class.gender-icon--female]="gender() === 'female'"
-          aria-hidden="true"
-        ></i>
-        {{ genderLabels[gender()] }} | {{ age() }}
-      </p>
+      <div class="cat-card__header">
+        <div class="cat-card__heading">
+          <h3 class="cat-card__name">{{ name() }}</h3>
+          <p class="cat-card__meta">
+            <i
+              class="gender-icon fa-solid"
+              [class.fa-venus]="gender() === 'female'"
+              [class.fa-mars]="gender() === 'male'"
+              [class.gender-icon--female]="gender() === 'female'"
+              aria-hidden="true"
+            ></i>
+            {{ genderLabels[gender()] }} | {{ age() }}
+          </p>
+        </div>
+        <ng-content select="[cardAside]" />
+      </div>
 
-      @if (tags().length) {
-        <ul class="cat-card__tags" aria-hidden="true">
-          <ng-container *ngTemplateOutlet="tagItems" />
+      @if (allTags().length) {
+        <ul #tagList class="cat-card__tags" [style.--tag-rows]="tagRows()" aria-hidden="true">
+          <ng-container *ngTemplateOutlet="tagItems; context: { $implicit: shownCount() }" />
         </ul>
         <ul class="visually-hidden">
-          <ng-container *ngTemplateOutlet="tagItems" />
+          <ng-container *ngTemplateOutlet="tagItems; context: { $implicit: allTags().length }" />
         </ul>
       }
     </div>
 
-    <a
-      class="cat-card__link btn btn--secondary"
-      [routerLink]="link()"
-      [attr.aria-label]="'Veure detalls de ' + name()"
-    >
-      Veure detalls
-    </a>
+    <div class="cat-card__footer">
+      <ng-content />
+
+      <a
+        class="cat-card__link btn btn--secondary"
+        [class.cat-card__link--contained]="linkOnly()"
+        [routerLink]="link()"
+        [state]="linkState() ?? undefined"
+        [attr.aria-label]="'Veure detalls de ' + name()"
+      >
+        Veure detalls
+      </a>
+    </div>
   </div>
 </article>
 
-<ng-template #tagItems>
-  @for (tag of tags(); track tag) {
-    <li class="tag tag--info">{{ tag }}</li>
+<ng-template #tagItems let-count>
+  @for (tag of allTags(); track tag) {
+    <li class="tag tag--info" [class.cat-card__tag--hidden]="$index >= count">
+      {{ tag }}
+    </li>
   }
 </ng-template>

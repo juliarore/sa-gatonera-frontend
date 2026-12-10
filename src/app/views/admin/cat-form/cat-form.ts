@@ -21,7 +21,7 @@ import {
 import { CatGallery } from '../cat-gallery/cat-gallery';
 import { CAT_DETAIL_TEXT, CAT_FORM_TEXT, STATUS_OPTIONS } from '../cats/cat.constants';
 import {
-  ACTIVITY_LEVEL_LABELS,
+  ACTIVITY_LEVEL_NAMES,
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
 } from '../../../shared/cats/cat.constants';
@@ -81,7 +81,7 @@ export class CatForm {
   protected readonly formText = CAT_FORM_TEXT;
   protected readonly statusOptions = STATUS_OPTIONS;
   protected readonly genderOptions = toOptions(GENDER_LABELS);
-  protected readonly activityOptions = toOptions(ACTIVITY_LEVEL_LABELS);
+  protected readonly activityOptions = toOptions(ACTIVITY_LEVEL_NAMES);
   protected readonly compatibilityOptions = toOptions(COMPATIBILITY_LABELS);
   protected readonly yesNoOptions = [
     { value: true, label: ADMIN_TEXT.yes },

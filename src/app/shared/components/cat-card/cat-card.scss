@@ -22,13 +22,13 @@
 
   &__media {
     position: relative;
-    aspect-ratio: 411 / 250;
+    aspect-ratio: var(--card-media-ratio, 411 / 250);
     overflow: hidden;
     border-radius: var(--radius-media) var(--radius-media) 0 0;
     background-color: var(--color-surface-gray);
 
     @include bp.tablet-to-wide {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: var(--card-media-ratio, 4 / 3);
     }
   }
 
@@ -41,14 +41,41 @@
     flex: 1;
     flex-direction: column;
     justify-content: space-between;
-    gap: var(--space-8);
+    gap: var(--card-body-gap, var(--space-8));
     padding: var(--space-6);
   }
 
   &__info {
     display: flex;
+    min-height: var(--card-info-min-height, auto);
     flex-direction: column;
     align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  &__header {
+    display: flex;
+    min-height: var(--card-header-min-height, auto);
+    flex-direction: var(--card-header-direction, row);
+    align-items: var(--card-header-align, center);
+    justify-content: space-between;
+    align-self: stretch;
+    gap: var(--space-4);
+  }
+
+  &__heading {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__footer {
+    display: flex;
+    min-height: var(--card-footer-min-height, auto);
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
     gap: var(--space-4);
   }
 
@@ -61,6 +88,7 @@
   }
 
   &__tags {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
@@ -72,8 +100,18 @@
     list-style: none;
   }
 
+  &__tag--hidden {
+    position: absolute;
+    visibility: hidden;
+  }
+
   &__link {
-    width: 100%;
+    display: var(--card-link-display, inline-flex);
+    flex: 1 0 auto;
+
+    &--contained {
+      position: relative;
+    }
 
     &::after {
       content: '';
@@ -101,7 +139,7 @@
   }
 
   :host(:hover) .cat-card {
-    transform: translateY(-1px);
+    transform: var(--card-hover-transform, translateY(-1px));
     box-shadow:
       0 1px 3px rgba(92, 56, 30, 0.04),
       0 8px 22px rgba(92, 56, 30, 0.08);

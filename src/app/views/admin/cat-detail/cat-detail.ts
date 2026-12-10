@@ -35,7 +35,7 @@ import {
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
   URGENT_LABEL,
-  ACTIVITY_LEVEL_LABELS,
+  ACTIVITY_LEVEL_NAMES,
 } from '../../../shared/cats/cat.constants';
 import {
   AdminCatDetail,
@@ -102,7 +102,7 @@ export class CatDetail {
   protected readonly deleteText = DELETE_CAT_TEXT;
   protected readonly genderLabels = GENDER_LABELS;
   protected readonly statusLabels = STATUS_LABELS;
-  protected readonly activityLabels = ACTIVITY_LEVEL_LABELS;
+  protected readonly activityLabels = ACTIVITY_LEVEL_NAMES;
   protected readonly compatibilityLabels = COMPATIBILITY_LABELS;
   protected readonly visibilityLabels = VISIBILITY_LABELS;
   protected readonly urgentLabel = URGENT_LABEL;
