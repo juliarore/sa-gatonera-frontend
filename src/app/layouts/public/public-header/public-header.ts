@@ -11,7 +11,7 @@ import { filter, map, startWith } from 'rxjs';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
 import { CompactMenu } from '../../../shared/navigation/compact-menu';
-import { HOME_PATH } from '../../../shared/navigation/routes';
+import { CATALOG_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { MENU_ITEMS, MenuGroupItem } from './public-menu';
 
 const HOVER_POINTER_QUERY = '(hover: hover)';
@@ -35,11 +35,15 @@ export class PublicHeader {
   protected readonly homePath = HOME_PATH;
   protected readonly menuItems = MENU_ITEMS;
   protected readonly topNavigation = TOP_NAVIGATION;
-  protected readonly dropdownLinkMatch: IsActiveMatchOptions = {
+  private readonly dropdownLinkMatch: IsActiveMatchOptions = {
     paths: 'exact',
     queryParams: 'ignored',
     matrixParams: 'ignored',
     fragment: 'exact',
+  };
+  private readonly catalogLinkMatch: IsActiveMatchOptions = {
+    ...this.dropdownLinkMatch,
+    paths: 'subset',
   };
   protected readonly menu = inject(CompactMenu);
   protected readonly openGroupKey = signal<string | null>(null);
@@ -87,7 +91,12 @@ export class PublicHeader {
   }
 
   protected isRouteInGroup(group: MenuGroupItem): boolean {
-    return group.links.some((link) => link.path === this.currentPath());
+    const path = this.currentPath();
+    return group.links.some((link) => path === link.path || path.startsWith(`${link.path}/`));
+  }
+
+  protected getLinkMatch(path: string): IsActiveMatchOptions {
+    return path === CATALOG_PATH ? this.catalogLinkMatch : this.dropdownLinkMatch;
   }
 
   private findActiveGroupKey(): string | null {

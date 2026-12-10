@@ -70,6 +70,10 @@ ul {
   }
 }
 
+.dropdown__link--active {
+  @include menu.active-item;
+}
+
 .backdrop {
   @include menu.backdrop;
 }
@@ -163,10 +167,6 @@ ul {
     &__link {
       display: block;
       white-space: nowrap;
-
-      &--active {
-        font-weight: 600;
-      }
     }
   }
 }
@@ -238,7 +238,7 @@ ul {
   }
 
   a.nav__control:is(.nav__control--active, :active),
-  .dropdown__link:is(.dropdown__link--active, :active) {
+  .dropdown__link:active {
     @include menu.active-item;
   }
 }

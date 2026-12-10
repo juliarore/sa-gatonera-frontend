@@ -60,7 +60,7 @@
                       [fragment]="link.fragment"
                       [info]="topNavigation"
                       routerLinkActive="dropdown__link--active"
-                      [routerLinkActiveOptions]="dropdownLinkMatch"
+                      [routerLinkActiveOptions]="getLinkMatch(link.path)"
                       (click)="closeAllMenus()"
                       ariaCurrentWhenActive="page"
                       >{{ link.label }}</a
