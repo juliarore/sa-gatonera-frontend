@@ -8,6 +8,7 @@ import {
 
 export const ADMIN_LABELS = {
   dashboard: "Panell d'administració",
+  profile: 'Gestió del perfil',
   cats: 'Gats',
   adoptionRequests: "Sol·licituds d'adopció",
   contactRequests: 'Sol·licituds de contacte',
@@ -48,6 +49,6 @@ export const ADMIN_LAYOUT_TEXT = {
 } as const;
 
 export const ADMIN_ACCOUNT_TEXT = {
-  manageAccount: 'Gestió del compte',
+  manageProfile: ADMIN_LABELS.profile,
   logout: 'Tanca la sessió',
 } as const;

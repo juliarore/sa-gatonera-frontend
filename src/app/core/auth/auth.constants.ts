@@ -7,6 +7,13 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   content_manager: 'Gestor de continguts',
 };
 
+export const ROLE_PILL_MODIFIERS: Record<UserRole, string> = {
+  admin: 'available',
+  cat_manager: 'reserved',
+  request_manager: 'pending',
+  content_manager: 'closed',
+};
+
 export const ADMIN_SECTION_ROLES = {
   cats: ['admin', 'cat_manager'],
   adoptionRequests: ['admin', 'request_manager'],

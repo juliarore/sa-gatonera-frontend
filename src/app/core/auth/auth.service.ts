@@ -39,6 +39,10 @@ export class AuthService {
     );
   }
 
+  setName(name: string): void {
+    this.currentUser.update((user) => (user ? { ...user, name } : user));
+  }
+
   expireSession(): void {
     this.currentUser.set(null);
     if (this.redirecting) {

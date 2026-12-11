@@ -34,20 +34,26 @@
       <ul class="menu" aria-labelledby="compte">
         <li>
           @if (user(); as user) {
-            <span class="menu__item">
-              <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <div class="menu__identity">
+              <span class="menu__avatar" aria-hidden="true">{{ initials(user.name) }}</span>
               <span class="menu__user">
-                <span>{{ user.name }}</span>
+                <span class="menu__name">{{ user.name }}</span>
                 <span class="menu__role">{{ roleLabels[user.role] }}</span>
               </span>
-            </span>
+            </div>
           }
         </li>
         <li>
-          <span class="menu__item menu__item--muted">
-            <i class="fa-solid fa-gear" aria-hidden="true"></i>
-            <span>{{ accountText.manageAccount }}</span>
-          </span>
+          <a
+            class="menu__item"
+            [routerLink]="profilePath"
+            [info]="topNavigation"
+            routerLinkActive="menu__item--active"
+            ariaCurrentWhenActive="page"
+          >
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>{{ accountText.manageProfile }}</span>
+          </a>
         </li>
         <li>
           <button type="button" class="menu__item menu__item--button" (click)="logout()">
