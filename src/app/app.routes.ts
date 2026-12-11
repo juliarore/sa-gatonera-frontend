@@ -122,6 +122,24 @@ export const routes: Routes = [
         loadComponent: () => import('./views/admin/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
+        path: 'profile',
+        data: { breadcrumb: ADMIN_LABELS.profile },
+        children: [
+          {
+            path: '',
+            title: `${ADMIN_LABELS.profile} | Sa Gatonera Blanes`,
+            loadComponent: () => import('./views/admin/profile/profile').then((m) => m.Profile),
+          },
+          {
+            path: 'edit',
+            title: 'Edita el perfil | Sa Gatonera Blanes',
+            data: { breadcrumb: 'Edita' },
+            loadComponent: () =>
+              import('./views/admin/profile/profile-edit').then((m) => m.ProfileEdit),
+          },
+        ],
+      },
+      {
         path: 'cats',
         data: { breadcrumb: ADMIN_LABELS.cats, roles: ADMIN_SECTION_ROLES.cats },
         canActivate: [roleGuard],

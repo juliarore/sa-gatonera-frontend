@@ -1,0 +1,103 @@
+<header class="cat-header">
+  <div class="cat-header__main">
+    <h1 #heading>{{ text.editTitle }}</h1>
+  </div>
+</header>
+
+@if (loading()) {
+  <p class="state" role="status">{{ text.loading }}</p>
+} @else if (loadError()) {
+  <div class="state" role="alert">
+    <p>{{ text.error }}</p>
+    <button type="button" class="btn btn--secondary" (click)="retry()">
+      {{ adminText.retry }}
+    </button>
+  </div>
+} @else if (loaded()) {
+  <form class="form" novalidate [formGroup]="form" (ngSubmit)="save()">
+    @if (alertState(); as state) {
+      <div #alert class="form-alert" role="alert" tabindex="-1">
+        <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        <div class="form-alert__content">
+          <p>{{ serverErrors[state.error] }}</p>
+          @if (state.passwordChanged) {
+            <p>{{ text.form.passwordChanged }}</p>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="sections">
+      <section class="card card--wide" aria-labelledby="data-title">
+        <h2 class="card__title" id="data-title">{{ text.form.dataTitle }}</h2>
+        @let nameErrs = nameErrors();
+        <div class="form-rows">
+          <div class="form-row">
+            <label class="form-row__label" [for]="fieldId('name')">{{ text.form.name }}</label>
+            <div class="form-row__control">
+              <input
+                class="control"
+                type="text"
+                formControlName="name"
+                autocomplete="name"
+                aria-required="true"
+                [id]="fieldId('name')"
+                [attr.aria-invalid]="nameErrs['name'] ? 'true' : null"
+                [attr.aria-describedby]="describedBy(nameErrs, 'name')"
+              />
+            </div>
+            @if (nameErrs['name']; as error) {
+              <p class="form-row__message" [id]="errorId('name')">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                {{ error }}
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--wide" formGroupName="password" aria-labelledby="password-title">
+        <h2 class="card__title" id="password-title">{{ text.password.title }}</h2>
+        @let fieldErrs = passwordErrors();
+        <div class="form-rows">
+          @for (field of passwordFields; track field.name) {
+            <div class="form-row">
+              <label class="form-row__label" [for]="fieldId(field.name)">{{ field.label }}</label>
+              <div class="form-row__control">
+                <input
+                  class="control"
+                  type="password"
+                  [formControlName]="field.name"
+                  [autocomplete]="field.autocomplete"
+                  [id]="fieldId(field.name)"
+                  [attr.aria-invalid]="fieldErrs[field.name] ? 'true' : null"
+                  [attr.aria-describedby]="describedBy(fieldErrs, field.name)"
+                />
+              </div>
+              @if (fieldErrs[field.name]; as error) {
+                <p class="form-row__message" [id]="errorId(field.name)">
+                  <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                  {{ error }}
+                </p>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button
+        type="submit"
+        class="btn btn--primary"
+        [attr.aria-busy]="saving() ? 'true' : null"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+      >
+        {{ saving() ? text.form.sending : text.form.submit }}
+      </button>
+      <button type="button" class="btn btn--secondary" (click)="cancel()">
+        {{ text.form.cancel }}
+      </button>
+    </div>
+  </form>
+}

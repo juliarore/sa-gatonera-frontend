@@ -1,0 +1,24 @@
+@use '../../../../styles/abstracts/admin';
+
+$control-max-width: 400px;
+
+@include admin.detail-page;
+@include admin.detail-header;
+@include admin.sections;
+@include admin.form-controls;
+@include admin.form-rows;
+@include admin.form-rows-nav;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.form-row__control {
+  max-width: $control-max-width;
+}
+
+.form-alert p {
+  margin: 0;
+}

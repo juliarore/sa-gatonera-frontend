@@ -1,0 +1,46 @@
+<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="hideSaved()" />
+
+@if (loading()) {
+  <p class="state" role="status">{{ text.loading }}</p>
+} @else if (error()) {
+  <div class="state" role="alert">
+    <p>{{ text.error }}</p>
+    <button type="button" class="btn btn--secondary" (click)="retry()">
+      {{ adminText.retry }}
+    </button>
+  </div>
+} @else if (profile(); as data) {
+  <header class="cat-header">
+    <div class="cat-header__main">
+      <h1 #heading>{{ text.title }}</h1>
+    </div>
+    <div class="cat-header__actions">
+      <a class="btn btn--secondary" [routerLink]="editPath">
+        <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+        {{ text.edit }}
+      </a>
+    </div>
+  </header>
+
+  <div class="sections">
+    <section class="card card--wide" aria-labelledby="account-title">
+      <h2 class="card__title" id="account-title">{{ text.account.title }}</h2>
+      <dl class="details">
+        <div class="details__row">
+          <dt>{{ text.account.name }}</dt>
+          <dd>{{ data.name }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.account.email }}</dt>
+          <dd>{{ data.email }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ text.account.role }}</dt>
+          <dd>
+            <span class="pill pill--{{ rolePills[data.role] }}">{{ roleLabels[data.role] }}</span>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+}
