@@ -26,7 +26,6 @@ export interface DashboardCatCounts {
 }
 
 export interface DashboardCats {
-  counts: DashboardCatCounts;
   featuredCats: DashboardFeaturedCat[];
   urgentCats: DashboardUrgentCat[];
 }
@@ -58,6 +57,7 @@ export interface DashboardContactRequests {
 }
 
 export interface AdminDashboard {
+  catCounts?: DashboardCatCounts;
   cats?: DashboardCats;
   adoptionRequests?: DashboardAdoptionRequests;
   contactRequests?: DashboardContactRequests;

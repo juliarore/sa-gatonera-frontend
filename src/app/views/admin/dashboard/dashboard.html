@@ -23,29 +23,50 @@
 } @else if (!hasSections()) {
   <p class="card state" role="status">{{ text.noSections }}</p>
 } @else if (dashboard(); as data) {
-  @if (data.cats; as cats) {
+  @if (data.catCounts; as counts) {
     <section aria-labelledby="cats-title">
       <h2 class="visually-hidden" id="cats-title">{{ text.cats.title }}</h2>
       <ul class="stats" role="list">
         @for (stat of catStats; track stat.key) {
           <li>
-            <a
-              class="card raise stat"
-              [routerLink]="catsPath"
-              [queryParams]="stat.queryParams"
-              [attr.aria-label]="stat.accessibleName(cats.counts[stat.key])"
-            >
-              <span class="stat__label">{{ stat.label }}</span>
-              <span class="stat__value">{{ cats.counts[stat.key] }}</span>
-              <span class="stat__icon pill--{{ stat.tone | bemModifier }}" aria-hidden="true">
-                <i class="fa-solid" [class]="stat.icon"></i>
-              </span>
-            </a>
+            @if (canOpenCats()) {
+              <a
+                class="card raise stat"
+                [routerLink]="catsPath"
+                [queryParams]="stat.queryParams"
+                [attr.aria-label]="stat.accessibleName(counts[stat.key])"
+              >
+                <ng-container
+                  *ngTemplateOutlet="
+                    statContent;
+                    context: { $implicit: stat, count: counts[stat.key] }
+                  "
+                />
+              </a>
+            } @else {
+              <div class="card stat">
+                <ng-container
+                  *ngTemplateOutlet="
+                    statContent;
+                    context: { $implicit: stat, count: counts[stat.key], plain: true }
+                  "
+                />
+                <span class="visually-hidden">{{ stat.accessibleName(counts[stat.key]) }}</span>
+              </div>
+            }
           </li>
         }
       </ul>
     </section>
   }
+
+  <ng-template #statContent let-stat let-count="count" let-plain="plain">
+    <span class="stat__label" [attr.aria-hidden]="plain ? 'true' : null">{{ stat.label }}</span>
+    <span class="stat__value" [attr.aria-hidden]="plain ? 'true' : null">{{ count }}</span>
+    <span class="stat__icon pill--{{ stat.tone | bemModifier }}" aria-hidden="true">
+      <i class="fa-solid" [class]="stat.icon"></i>
+    </span>
+  </ng-template>
 
   @if (pending() || data.cats) {
     <div class="columns">
@@ -148,14 +169,16 @@
                 }
               </ul>
             }
-            @if (cats.counts.urgent > cats.urgentCats.length) {
-              <a
-                class="panel__action"
-                [routerLink]="catsPath"
-                [queryParams]="urgentQuery"
-                [attr.aria-label]="text.attention.seeAllLabel(cats.counts.urgent)"
-                >{{ text.attention.seeAll(cats.counts.urgent) }}</a
-              >
+            @if (data.catCounts; as counts) {
+              @if (counts.urgent > cats.urgentCats.length) {
+                <a
+                  class="panel__action"
+                  [routerLink]="catsPath"
+                  [queryParams]="urgentQuery"
+                  [attr.aria-label]="text.attention.seeAllLabel(counts.urgent)"
+                  >{{ text.attention.seeAll(counts.urgent) }}</a
+                >
+              }
             }
           </section>
         </div>

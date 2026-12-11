@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   computed,
@@ -12,7 +12,9 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { ADMIN_SECTION_ROLES } from '../../../core/auth/auth.constants';
 import { AuthService } from '../../../core/auth/auth.service';
+import { hasRole } from '../../../core/auth/auth.utils';
 import { toDisplayDateTime, toRelativeAge } from '../../../shared/cats/date';
 import { URGENT_LABEL } from '../../../shared/cats/cat.constants';
 import { imageUrl } from '../../../shared/cats/image-url';
@@ -44,7 +46,7 @@ import {
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({
-  imports: [BemModifierPipe, RouterLink],
+  imports: [BemModifierPipe, NgTemplateOutlet, RouterLink],
   selector: 'app-dashboard',
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
@@ -72,6 +74,7 @@ export class Dashboard {
   protected readonly dashboard = signal<AdminDashboard | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
+  protected readonly canOpenCats = computed(() => hasRole(this.user(), ADMIN_SECTION_ROLES.cats));
   protected readonly title = computed(() => greeting(this.user()?.name ?? ''));
   protected readonly pending = computed<PendingSummary | null>(() => {
     const dashboard = this.dashboard();
@@ -130,7 +133,9 @@ export class Dashboard {
   });
   protected readonly hasSections = computed(() => {
     const dashboard = this.dashboard();
-    return Boolean(dashboard?.cats || dashboard?.adoptionRequests || dashboard?.contactRequests);
+    return Boolean(
+      dashboard?.catCounts || dashboard?.adoptionRequests || dashboard?.contactRequests,
+    );
   });
 
   constructor() {
