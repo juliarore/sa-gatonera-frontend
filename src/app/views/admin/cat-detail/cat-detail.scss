@@ -3,25 +3,7 @@
 
 @include admin.detail-page;
 
-.cat-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-
-  &__main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-}
+@include admin.detail-header;
 
 .pill--featured {
   background-color: var(--color-primary);
@@ -53,11 +35,6 @@
 @include admin.paired-cat-link;
 
 @include bp.below-tablet {
-  .cat-header__actions {
-    flex-direction: column;
-    width: 100%;
-  }
-
   .tags__item,
   .pill {
     padding: 6px var(--space-3);
