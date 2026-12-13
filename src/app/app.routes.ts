@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
-import { guestGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
+import { guestGuard, ownAccountGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
+import { ADMIN_PROFILE_PATH } from './shared/navigation/routes';
 import { ADMIN_LABELS } from './shared/navigation/admin-menu';
 import { resultsGuard } from './views/public/adopt/compatibility/results.guard';
 const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
+
+const loadUserForm = () => import('./views/admin/user-form/user-form').then((m) => m.UserForm);
 
 export const routes: Routes = [
   {
@@ -216,6 +219,44 @@ export const routes: Routes = [
               import('./views/admin/contact-request-detail/contact-request-detail').then(
                 (m) => m.ContactRequestDetail,
               ),
+          },
+        ],
+      },
+      {
+        path: 'users',
+        data: { breadcrumb: ADMIN_LABELS.users, roles: ADMIN_SECTION_ROLES.users },
+        canActivate: [roleGuard],
+        children: [
+          {
+            path: '',
+            title: `${ADMIN_LABELS.users} | Sa Gatonera Blanes`,
+            loadComponent: () => import('./views/admin/users/users').then((m) => m.Users),
+          },
+          {
+            path: 'new',
+            title: 'Afegir usuari | Sa Gatonera Blanes',
+            data: { breadcrumb: 'Nou usuari', mode: 'create' },
+            loadComponent: loadUserForm,
+          },
+          {
+            path: ':id',
+            data: { breadcrumb: "Fitxa de l'usuari", namedByPage: true },
+            children: [
+              {
+                path: '',
+                title: "Detall de l'usuari | Sa Gatonera Blanes",
+                canActivate: [ownAccountGuard(ADMIN_PROFILE_PATH)],
+                loadComponent: () =>
+                  import('./views/admin/user-detail/user-detail').then((m) => m.UserDetail),
+              },
+              {
+                path: 'edit',
+                title: "Edita l'usuari | Sa Gatonera Blanes",
+                data: { breadcrumb: 'Editar', mode: 'edit' },
+                canActivate: [ownAccountGuard(`${ADMIN_PROFILE_PATH}/edit`)],
+                loadComponent: loadUserForm,
+              },
+            ],
           },
         ],
       },

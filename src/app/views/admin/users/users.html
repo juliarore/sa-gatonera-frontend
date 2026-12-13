@@ -1,0 +1,134 @@
+<header class="page-header">
+  <div>
+    <h1 class="page-header__title" #heading>{{ text.title }}</h1>
+    <p class="page-header__subtitle">{{ text.subtitle }}</p>
+  </div>
+  <a class="btn btn--primary" [routerLink]="[usersPath, 'new']">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    {{ text.addUser }}
+  </a>
+</header>
+
+<app-status-notice [notice]="notice()" (closed)="closeNotice()" (expired)="notice.set(null)" />
+
+<section class="card card--table" aria-labelledby="users-title">
+  <div class="card__header">
+    <h2 class="card__title" id="users-title">{{ text.tableTitle }}</h2>
+    <p class="card__meta" aria-live="polite">
+      @if (users(); as items) {
+        {{ listText.records(items.length) }}
+      }
+    </p>
+  </div>
+
+  @if (loading()) {
+    <p class="state" role="status">{{ text.loading }}</p>
+  } @else if (error()) {
+    <div class="state" role="alert">
+      <p>{{ text.error }}</p>
+      <button type="button" class="btn btn--secondary btn--auto-width" (click)="retry()">
+        {{ adminText.retry }}
+      </button>
+    </div>
+  } @else if (users(); as items) {
+    @if (items.length === 0) {
+      <p class="state" role="status">{{ text.empty }}</p>
+    } @else {
+      <div class="table-wrapper" role="region" aria-labelledby="users-title" tabindex="0">
+        <table class="table">
+          <caption class="visually-hidden">
+            {{
+              text.caption
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ labels.name }}</th>
+              <th scope="col">{{ labels.email }}</th>
+              <th scope="col">{{ labels.role }}</th>
+              <th scope="col">{{ labels.status }}</th>
+              <th scope="col">{{ labels.lastLogin }}</th>
+              <th scope="col">{{ listText.actions }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of items; track user.id) {
+              @let state = status(user.isActive);
+              <tr>
+                <th scope="row">
+                  <div class="user">
+                    <span class="user__avatar" aria-hidden="true">{{ initials(user.name) }}</span>
+                    <div class="user__info">
+                      <p class="user__name">
+                        <a class="user__link" [routerLink]="detailLink(user)">{{ user.name }}</a>
+                      </p>
+                    </div>
+                  </div>
+                </th>
+                <td>
+                  <p class="table__email">{{ user.email }}</p>
+                </td>
+                <td>
+                  <span class="pill pill--{{ rolePills[user.role] }}">{{
+                    roleLabels[user.role]
+                  }}</span>
+                </td>
+                <td>
+                  <span class="pill pill--{{ state.modifier }}">{{ state.label }}</span>
+                </td>
+                <td class="table__date">
+                  {{ user.lastLoginAt ? dateTime(user.lastLoginAt) : never }}
+                </td>
+                <td>
+                  <div class="actions">
+                    <a
+                      class="btn-icon"
+                      [routerLink]="editLink(user)"
+                      [attr.aria-label]="editLabel(user.name)"
+                      [title]="editLabel(user.name)"
+                    >
+                      <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                    </a>
+                    @if (!isOwn(user)) {
+                      @if (user.isActive) {
+                        <button
+                          type="button"
+                          class="btn-icon btn-icon--danger"
+                          [attr.aria-label]="deactivateLabel(user.name)"
+                          [title]="deactivateLabel(user.name)"
+                          (click)="pending.set({ user, action: 'deactivate' })"
+                        >
+                          <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="btn-icon btn-icon--danger"
+                          [attr.aria-label]="deleteLabel(user.name)"
+                          [title]="deleteLabel(user.name)"
+                          (click)="pending.set({ user, action: 'delete' })"
+                        >
+                          <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                        </button>
+                      }
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</section>
+
+@if (pending(); as current) {
+  <app-user-action-dialog
+    [user]="current.user"
+    [action]="current.action"
+    (done)="onActionDone($event)"
+    (gone)="onGone()"
+    (cancelled)="pending.set(null)"
+  />
+}

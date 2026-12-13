@@ -1,7 +1,39 @@
 @use 'controls';
 @use 'breakpoints' as bp;
 
-@mixin list {
+@mixin icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: var(--space-1);
+  border: 0;
+  border-radius: calc(var(--radius-md) + var(--space-1));
+  background-color: transparent;
+  background-clip: content-box;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  &:hover {
+    background-color: var(--color-surface-cream);
+  }
+
+  &--danger {
+    color: var(--color-error-icon);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-status-danger);
+    }
+  }
+}
+
+@mixin list-page {
   :host {
     display: flex;
     flex-direction: column;
@@ -53,6 +85,60 @@
     }
   }
 
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  .table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: var(--space-4) var(--space-6);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      padding-block: 0;
+    }
+
+    tbody tr:not(:last-child) > * {
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  .state {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .btn-icon {
+    @include icon-button;
+  }
+
+  @include bp.below-tablet {
+    .card__header,
+    .card__footer {
+      padding: var(--space-4);
+    }
+  }
+}
+
+@mixin list-filters {
   .filters {
     display: grid;
     justify-items: end;
@@ -110,89 +196,16 @@
     @include controls.select-control;
   }
 
-  .table-wrapper {
-    overflow-x: auto;
-  }
-
-  .table {
-    width: 100%;
-    min-width: 720px;
-    border-collapse: collapse;
-
-    th,
-    td {
-      padding: var(--space-4) var(--space-6);
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    thead th {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--color-text-muted);
-      border-top: 1px solid var(--color-border);
-      border-bottom: 1px solid var(--color-border);
-      padding-block: 0;
-    }
-
-    tbody tr:not(:last-child) > * {
-      border-bottom: 1px solid var(--color-border);
-    }
-  }
-
-  .state {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .actions {
-    display: flex;
-    gap: var(--space-2);
-  }
-
-  .btn-icon {
-    display: grid;
-    place-items: center;
-    width: var(--size-touch);
-    height: var(--size-touch);
-    padding: var(--space-1);
-    border: 0;
-    border-radius: calc(var(--radius-md) + var(--space-1));
-    background-color: transparent;
-    background-clip: content-box;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    cursor: pointer;
-
-    &:focus-visible {
-      outline-offset: -2px;
-    }
-
-    &:hover {
-      background-color: var(--color-surface-cream);
-    }
-
-    &--danger {
-      color: var(--color-error-icon);
-
-      &:hover,
-      &:focus-visible {
-        background-color: var(--color-status-danger);
-      }
-    }
-  }
-
   @include bp.below-tablet {
     .field {
       flex-basis: 100%;
     }
-
-    .card__header,
-    .card__footer {
-      padding: var(--space-4);
-    }
   }
+}
+
+@mixin list {
+  @include list-page;
+  @include list-filters;
 }
 
 @mixin detail-page {
@@ -343,7 +356,7 @@
   }
 }
 
-@mixin request-table {
+@mixin data-table {
   .table {
     th,
     td {
@@ -442,6 +455,53 @@
   object-fit: cover;
 }
 
+@mixin initials-avatar {
+  @include avatar;
+
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+@mixin identity-cell($truncate: true) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 600;
+  }
+
+  &__link {
+    @include quiet-link;
+  }
+
+  @include bp.below-tablet {
+    &__info {
+      flex-shrink: 0;
+
+      @if $truncate {
+        width: 128px;
+        min-width: 0;
+      }
+    }
+
+    &__link {
+      @if $truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      white-space: nowrap;
+    }
+  }
+}
+
 @mixin quiet-link {
   color: inherit;
   text-decoration: none;
@@ -535,6 +595,11 @@
   }
 }
 
+@mixin action-row {
+  display: flex;
+  gap: var(--space-4);
+}
+
 @mixin form-rows {
   .form-rows {
     display: flex;
@@ -572,8 +637,7 @@
   }
 
   .actions {
-    display: flex;
-    gap: var(--space-4);
+    @include action-row;
   }
 
   @include bp.below-tablet {
@@ -629,5 +693,28 @@
 
   select.control {
     @include controls.select-control;
+  }
+}
+
+@mixin edit-form {
+  @include detail-page;
+  @include detail-header;
+  @include sections;
+  @include form-controls;
+  @include form-rows;
+  @include form-rows-nav;
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .form-row__control {
+    max-width: 400px;
+  }
+
+  .form-alert p {
+    margin: 0;
   }
 }

@@ -12,6 +12,7 @@ export const LEGAL_NOTICE_PATH = '/avis-legal';
 export const PRIVACY_POLICY_PATH = '/politica-privacitat';
 export const ADMIN_PATH = '/admin';
 export const ADMIN_LOGIN_PATH = '/admin/login';
+export const ADMIN_USERS_PATH = `${ADMIN_PATH}/users`;
 export const ADMIN_PROFILE_PATH = `${ADMIN_PATH}/profile`;
 export const ADMIN_CATS_PATH = `${ADMIN_PATH}/cats`;
 export const ADMIN_ADOPTION_REQUESTS_PATH = `${ADMIN_PATH}/adoption-requests`;

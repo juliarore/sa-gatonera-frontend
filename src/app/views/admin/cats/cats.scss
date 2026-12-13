@@ -4,9 +4,7 @@
 @include admin.list;
 
 .cat {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+  @include admin.identity-cell;
 
   &__avatar {
     @include admin.avatar;
@@ -19,13 +17,6 @@
     @include admin.avatar-photo;
   }
 
-  &__name {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-weight: 600;
-  }
-
   &__star {
     flex-shrink: 0;
     font-size: 0.75em;
@@ -33,26 +24,8 @@
     color: var(--color-primary);
   }
 
-  &__link {
-    @include admin.quiet-link;
-  }
-
   &__detail {
     @include admin.help-text;
-  }
-}
-
-@include bp.below-tablet {
-  .cat__info {
-    flex-shrink: 0;
-    width: 128px;
-    min-width: 0;
-  }
-
-  .cat__link {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 }
 

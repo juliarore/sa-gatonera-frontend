@@ -43,13 +43,13 @@ describe('Profile (read)', () => {
     expect(rows).toEqual([
       ['Nom', 'Anna Puig'],
       ['Correu electrònic', 'anna@example.com'],
-      ['Rol', 'Gestor dels gats'],
+      ['Rol', 'Gestor de gats'],
     ]);
   });
 
   it.each([
     ['admin', 'Administrador', 'available'],
-    ['cat_manager', 'Gestor dels gats', 'reserved'],
+    ['cat_manager', 'Gestor de gats', 'reserved'],
     ['request_manager', 'Gestor de sol·licituds', 'pending'],
     ['content_manager', 'Gestor de continguts', 'closed'],
   ] as const)(

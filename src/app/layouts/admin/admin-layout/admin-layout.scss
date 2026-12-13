@@ -140,13 +140,7 @@ ol {
   }
 
   &__avatar {
-    @include admin.avatar;
-
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font-size: var(--font-size-sm);
-    font-weight: 700;
+    @include admin.initials-avatar;
   }
 
   &__name {

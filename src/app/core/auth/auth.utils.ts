@@ -35,3 +35,7 @@ export function initials(name: string): string {
 export function hasRole(user: AuthUser | null, roles?: readonly UserRole[]): boolean {
   return !!user && (!roles || roles.includes(user.role));
 }
+
+export function isOwnAccount(id: string, user: AuthUser | null): boolean {
+  return !!user && id.toLowerCase() === user.id.toLowerCase();
+}

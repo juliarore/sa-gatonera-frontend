@@ -1,0 +1,12 @@
+<app-delete-dialog
+  [question]="dialog().question(user().name)"
+  [errorMessage]="dialog().errorMessage"
+  [errorFor]="errorFor"
+  [confirmLabel]="dialog().confirmLabel"
+  [busyLabel]="dialog().busyLabel"
+  [danger]="dialog().danger"
+  [action]="run"
+  (deleted)="done.emit(action())"
+  (gone)="gone.emit()"
+  (cancelled)="cancelled.emit()"
+/>

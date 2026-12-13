@@ -1,0 +1,12 @@
+@use '../../../../styles/abstracts/admin';
+
+@include admin.detail-page;
+@include admin.detail-header;
+@include admin.sections;
+@include admin.details;
+
+.actions {
+  @include admin.action-row;
+
+  flex-wrap: wrap;
+}

@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
+import { HttpStatusCode } from '@angular/common/http';
 import {
   afterNextRender,
   Component,
@@ -22,21 +22,22 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { merge, Observable, of } from 'rxjs';
+import { collectFieldErrors } from '../../../shared/forms/field-errors';
 import {
   maxTrimmedLength,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
   PERSON_NAME_MAX_LENGTH,
   requiredText,
 } from '../../../shared/forms/validators';
 import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { httpStatus } from '../shared/http-status';
+import { errorCode, httpStatus } from '../shared/http-status';
 import {
   NAME_FORM_ERRORS,
   PASSWORD_FIELD_SERVER_ERRORS,
   PASSWORD_FORM_ERRORS,
-  PASSWORD_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
   PasswordFieldServerError,
   PROFILE_SERVER_ERRORS,
   PROFILE_TEXT,
@@ -136,9 +137,8 @@ export class ProfileEdit {
 
   protected readonly nameErrors = computed(() => {
     this.formChange();
-    return this.collectErrors(
+    return collectFieldErrors(
       { name: this.form.controls.name },
-      null,
       this.attempted(),
       NAME_FORM_ERRORS,
     );
@@ -147,11 +147,12 @@ export class ProfileEdit {
   protected readonly passwordErrors = computed<Partial<Record<string, string>>>(() => {
     this.formChange();
     const errors = this.wantsPassword()
-      ? this.collectErrors(
+      ? collectFieldErrors(
           this.passwordGroup.controls,
-          this.passwordGroup,
           this.attempted(),
           PASSWORD_FORM_ERRORS,
+          this.passwordGroup,
+          GROUP_ERROR_FIELDS,
         )
       : {};
     const serverField = this.passwordFieldError();
@@ -283,10 +284,7 @@ export class ProfileEdit {
   }
 
   private serverFieldError(error: unknown): PasswordFieldServerError | null {
-    const code =
-      error instanceof HttpErrorResponse && error.status === HttpStatusCode.BadRequest
-        ? (error.error as { code?: string } | null)?.code
-        : undefined;
+    const code = httpStatus(error) === HttpStatusCode.BadRequest ? errorCode(error) : undefined;
     return (code && SERVER_ERROR_CODES[code]) || null;
   }
 
@@ -297,30 +295,14 @@ export class ProfileEdit {
     return status === HttpStatusCode.TooManyRequests ? 'tooMany' : 'failed';
   }
 
-  private collectErrors(
-    controls: Record<string, AbstractControl>,
-    group: AbstractControl | null,
-    attempted: boolean,
-    messages: Record<string, Record<string, string>>,
-  ): Partial<Record<string, string>> {
-    const errors: Partial<Record<string, string>> = {};
-    for (const [name, control] of Object.entries(controls)) {
-      const groupError = GROUP_ERROR_FIELDS[name];
-      const keys = [
-        ...Object.keys(control.errors ?? {}),
-        ...(group && groupError && group.hasError(groupError) ? [groupError] : []),
-      ];
-      const key = keys.find((error) => messages[name]?.[error]);
-      if (keys.length && (control.touched || attempted)) {
-        errors[name] = key ? messages[name][key] : (messages[name]?.['required'] ?? '');
-      }
-    }
-    return errors;
-  }
-
   private focusField(name: string): void {
-    afterNextRender(() => this.document.getElementById(this.fieldId(name))?.focus(), {
-      injector: this.injector,
-    });
+    afterNextRender(
+      () => {
+        const field = this.document.getElementById(this.fieldId(name));
+        field?.blur();
+        field?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 }

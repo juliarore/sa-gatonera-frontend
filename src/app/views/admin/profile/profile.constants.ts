@@ -1,8 +1,5 @@
-import { PERSON_NAME_MAX_LENGTH } from '../../../shared/forms/validators';
+import { PASSWORD_LENGTH_ERROR, PERSON_NAME_MAX_LENGTH } from '../../../shared/forms/validators';
 import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
-
-export const PASSWORD_MIN_LENGTH = 10;
-export const PASSWORD_MAX_LENGTH = 128;
 
 export const PROFILE_TEXT = {
   title: ADMIN_LABELS.profile,
@@ -59,8 +56,6 @@ export const NAME_FORM_ERRORS: Record<string, Record<string, string>> = {
     maxlength: `El nom no pot tenir més de ${PERSON_NAME_MAX_LENGTH} caràcters.`,
   },
 };
-
-const PASSWORD_LENGTH_ERROR = `La contrasenya ha de tenir entre ${PASSWORD_MIN_LENGTH} i ${PASSWORD_MAX_LENGTH} caràcters.`;
 
 export const PASSWORD_FORM_ERRORS: Record<string, Record<string, string>> = {
   currentPassword: { required: 'Introdueix la contrasenya actual.' },

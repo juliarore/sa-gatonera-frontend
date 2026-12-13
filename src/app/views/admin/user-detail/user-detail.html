@@ -1,0 +1,94 @@
+<app-status-notice [notice]="notice()" (closed)="closeNotice()" (expired)="notice.set(null)" />
+
+@if (loading()) {
+  <p class="state" role="status">{{ text.loading }}</p>
+} @else if (error()) {
+  <div class="state" role="alert">
+    <p>{{ text.error }}</p>
+    <button type="button" class="btn btn--secondary" (click)="load()">
+      {{ adminText.retry }}
+    </button>
+  </div>
+} @else if (user(); as data) {
+  <header class="cat-header">
+    <div class="cat-header__main">
+      <h1 #heading>{{ data.name }}</h1>
+    </div>
+  </header>
+
+  <div class="sections">
+    <section class="card card--wide" aria-labelledby="account-title">
+      <h2 class="card__title" id="account-title">{{ text.accountTitle }}</h2>
+      <dl class="details">
+        <div class="details__row">
+          <dt>{{ labels.name }}</dt>
+          <dd>{{ data.name }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ labels.email }}</dt>
+          <dd>{{ data.email }}</dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ labels.role }}</dt>
+          <dd>
+            <span class="pill pill--{{ rolePills[data.role] }}">{{ roleLabels[data.role] }}</span>
+          </dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ labels.status }}</dt>
+          <dd>
+            <span class="pill pill--{{ status().modifier }}">{{ status().label }}</span>
+          </dd>
+        </div>
+        <div class="details__row">
+          <dt>{{ labels.lastLogin }}</dt>
+          <dd>{{ data.lastLoginAt ? dateTime(data.lastLoginAt) : never }}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn--secondary btn--auto-width" [routerLink]="editPath">
+      <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+      {{ adminText.edit }}
+    </a>
+    @if (data.isActive) {
+      <button
+        type="button"
+        class="btn btn--secondary btn--danger btn--auto-width"
+        (click)="action.set('deactivate')"
+      >
+        <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
+        {{ actionsText.deactivate }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="btn btn--secondary btn--auto-width"
+        (click)="action.set('reactivate')"
+      >
+        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+        {{ actionsText.reactivate }}
+      </button>
+      <button
+        type="button"
+        class="btn btn--secondary btn--danger btn--auto-width"
+        (click)="action.set('delete')"
+      >
+        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+        {{ actionsText.delete }}
+      </button>
+    }
+  </div>
+
+  @if (action(); as current) {
+    <app-user-action-dialog
+      [user]="data"
+      [action]="current"
+      (done)="onActionDone($event)"
+      (gone)="leaveGone()"
+      (cancelled)="action.set(null)"
+    />
+  }
+}

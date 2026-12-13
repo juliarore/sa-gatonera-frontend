@@ -1,9 +1,10 @@
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { AuthUser } from '../../../core/auth/auth.models';
 import { initials } from '../../../core/auth/auth.utils';
 import { AuthService } from '../../../core/auth/auth.service';
+import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
 import { AdminLayout } from './admin-layout';
 
 describe('initials', () => {
@@ -78,5 +79,79 @@ describe('AdminLayout account block', () => {
     await fixture.whenStable();
     expect(root.querySelector('.menu__name')!.textContent).toBe('Berta Soler');
     expect(root.querySelector('.menu__avatar')!.textContent).toBe('BS');
+  });
+});
+
+describe('AdminLayout users link', () => {
+  it.each([
+    ['admin', true],
+    ['cat_manager', false],
+    ['request_manager', false],
+    ['content_manager', false],
+  ] as const)('is in the account block only for admins: %s', async (role, visible) => {
+    const user = signal<AuthUser>({ id: '1', name: 'Anna', email: 'a@b.cat', role });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { user: user.asReadonly() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AdminLayout);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#menu-principal + ul a[href="/admin/users"]')).toBeNull();
+    const items = Array.from(root.querySelectorAll('#compte + ul li > *'), (item) =>
+      item.textContent!.trim(),
+    );
+    expect(items.slice(1)).toEqual(
+      visible
+        ? ['Gestió del perfil', "Gestió d'usuaris", 'Tanca la sessió']
+        : ['Gestió del perfil', 'Tanca la sessió'],
+    );
+  });
+});
+
+describe('AdminLayout breadcrumb', () => {
+  @Component({ template: '' })
+  class NamedPage {
+    constructor() {
+      bindAdminPageLabel(() => 'Berta Soler');
+    }
+  }
+
+  it('names the record crumb and links it from its edit page', async () => {
+    const user = signal<AuthUser>({ id: '1', name: 'Anna', email: 'a@b.cat', role: 'admin' });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          {
+            path: 'admin',
+            data: { breadcrumb: 'Tauler' },
+            children: [
+              {
+                path: 'users/:id',
+                data: { breadcrumb: 'Fitxa', namedByPage: true },
+                children: [{ path: 'edit', data: { breadcrumb: 'Editar' }, component: NamedPage }],
+              },
+            ],
+          },
+        ]),
+        { provide: AuthService, useValue: { user: user.asReadonly() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AdminLayout);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/admin/users/2/edit');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const crumbs = Array.from(
+      fixture.nativeElement.querySelectorAll('.breadcrumb__item') as NodeListOf<HTMLElement>,
+      (item) => [item.textContent!.trim(), item.querySelector('a')?.getAttribute('href') ?? null],
+    );
+    expect(crumbs).toEqual([
+      ['Tauler', '/admin'],
+      ['Berta Soler', '/admin/users/2'],
+      ['Editar', null],
+    ]);
   });
 });

@@ -31,6 +31,10 @@ export class DeleteDialog {
   readonly question = input.required<string>();
   readonly errorMessage = input.required<string>();
   readonly action = input.required<() => Observable<void>>();
+  readonly confirmLabel = input<string>(DELETE_DIALOG_TEXT.confirm);
+  readonly busyLabel = input<string>(DELETE_DIALOG_TEXT.deleting);
+  readonly danger = input(true);
+  readonly errorFor = input<((error: unknown) => string | null) | null>(null);
 
   readonly deleted = output<void>();
   readonly gone = output<void>();
@@ -38,7 +42,7 @@ export class DeleteDialog {
 
   protected readonly t = DELETE_DIALOG_TEXT;
   protected readonly busy = signal(false);
-  protected readonly error = signal(false);
+  protected readonly error = signal<string | null>(null);
 
   constructor() {
     afterNextRender(() => this.dialog().nativeElement.showModal());
@@ -56,7 +60,7 @@ export class DeleteDialog {
 
   protected confirm(): void {
     this.busy.set(true);
-    this.error.set(false);
+    this.error.set(null);
     this.action()()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -66,7 +70,7 @@ export class DeleteDialog {
           if (error instanceof HttpErrorResponse && error.status === 404) {
             this.gone.emit();
           } else {
-            this.error.set(true);
+            this.error.set(this.errorFor()?.(error) ?? this.errorMessage());
           }
         },
       });

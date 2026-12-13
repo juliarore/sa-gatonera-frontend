@@ -1,0 +1,31 @@
+@use '../../../../styles/abstracts/admin';
+
+@include admin.list-page;
+@include admin.data-table;
+
+.table {
+  thead th {
+    height: var(--size-touch);
+  }
+
+  tbody th {
+    font-weight: inherit;
+  }
+
+  &__email {
+    min-width: 17rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.user {
+  @include admin.identity-cell($truncate: false);
+
+  &__avatar {
+    @include admin.initials-avatar;
+  }
+
+  &__info {
+    min-width: 7rem;
+  }
+}

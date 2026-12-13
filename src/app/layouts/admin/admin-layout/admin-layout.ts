@@ -16,16 +16,14 @@ import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../../core/auth/auth.consta
 import { AuthService } from '../../../core/auth/auth.service';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { hasRole, initials } from '../../../core/auth/auth.utils';
+import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../../shared/navigation/routes';
 import {
-  ADMIN_LOGIN_PATH,
-  ADMIN_PATH,
-  ADMIN_PROFILE_PATH,
-} from '../../../shared/navigation/routes';
-import {
+  ADMIN_ACCOUNT_MENU,
   ADMIN_ACCOUNT_TEXT,
   ADMIN_LAYOUT_TEXT,
   ADMIN_LOGO_ALT,
   ADMIN_MENU,
+  AdminMenuItem,
 } from '../../../shared/navigation/admin-menu';
 import { AdminPageLabel } from '../../../shared/navigation/admin-page-label';
 
@@ -52,27 +50,24 @@ export class AdminLayout {
   protected readonly layoutText = ADMIN_LAYOUT_TEXT;
   protected readonly logoAlt = ADMIN_LOGO_ALT;
   protected readonly adminPath = ADMIN_PATH;
-  protected readonly profilePath = ADMIN_PROFILE_PATH;
   protected readonly topNavigation = TOP_NAVIGATION;
-  protected readonly menuItems = computed(() =>
-    ADMIN_MENU.filter(
-      (item) => !item.section || hasRole(this.user(), ADMIN_SECTION_ROLES[item.section]),
-    ),
-  );
+  protected readonly menuItems = computed(() => this.allowed(ADMIN_MENU));
+  protected readonly accountItems = computed(() => this.allowed(ADMIN_ACCOUNT_MENU));
 
   private readonly trail = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       startWith(null),
       map(() => {
-        const items: BreadcrumbItem[] = [];
+        const items: (BreadcrumbItem & { namedByPage?: boolean })[] = [];
         const segments: string[] = [];
         let current: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
         while (current) {
           segments.push(...current.url.map((segment) => segment.path));
           const label = current.routeConfig?.data?.['breadcrumb'] as string | undefined;
           if (label) {
-            items.push({ label, link: `/${segments.join('/')}` });
+            const namedByPage = !!current.routeConfig?.data?.['namedByPage'];
+            items.push({ label, link: `/${segments.join('/')}`, namedByPage });
           }
           current = current.firstChild;
         }
@@ -84,14 +79,24 @@ export class AdminLayout {
 
   protected readonly breadcrumb = computed<BreadcrumbItem[]>(() => {
     const items = this.trail();
-    const last = items.at(-1);
-    return last ? [...items.slice(0, -1), { label: this.pageLabel() ?? last.label }] : items;
+    const pageLabel = this.pageLabel();
+    const marked = items.findIndex((item) => item.namedByPage);
+    const named = marked === -1 ? items.length - 1 : marked;
+    return items.map((item, index) =>
+      index === named ? { ...item, label: pageLabel ?? item.label } : item,
+    );
   });
 
   constructor() {
     this.menu.connect(
       () => this.sidebar().nativeElement,
       () => this.menuToggle(),
+    );
+  }
+
+  private allowed(items: readonly AdminMenuItem[]): AdminMenuItem[] {
+    return items.filter(
+      (item) => !item.section || hasRole(this.user(), ADMIN_SECTION_ROLES[item.section]),
     );
   }
 

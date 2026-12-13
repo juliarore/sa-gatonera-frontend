@@ -6,7 +6,7 @@ import { RETURN_URL_PARAM } from './auth.constants';
 import { UserRole } from './auth.models';
 import { AuthService } from './auth.service';
 import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../shared/navigation/routes';
-import { hasRole, safeReturnUrl } from './auth.utils';
+import { hasRole, isOwnAccount, safeReturnUrl } from './auth.utils';
 
 export const sessionGuard: CanActivateFn = (_route, state) => {
   if (!isPlatformBrowser(inject(PLATFORM_ID))) {
@@ -41,3 +41,9 @@ export const guestGuard: CanActivateFn = () => {
 export const roleGuard: CanActivateFn = (route) =>
   hasRole(inject(AuthService).user(), route.data['roles'] as readonly UserRole[] | undefined) ||
   inject(Router).createUrlTree([ADMIN_PATH]);
+
+export const ownAccountGuard =
+  (profilePath: string): CanActivateFn =>
+  (route) =>
+    !isOwnAccount(route.paramMap.get('id') ?? '', inject(AuthService).user()) ||
+    inject(Router).createUrlTree([profilePath]);
