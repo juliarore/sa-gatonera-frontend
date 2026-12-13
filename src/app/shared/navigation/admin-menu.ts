@@ -57,5 +57,5 @@ export const ADMIN_LAYOUT_TEXT = {
 } as const;
 
 export const ADMIN_ACCOUNT_TEXT = {
-  logout: 'Tanca la sessió',
+  logout: 'Tancar la sessió',
 } as const;

@@ -73,14 +73,14 @@ export const USER_FORM_TEXT = {
   dataTitle: 'Dades',
   password: 'Contrasenya',
   newPassword: 'Contrasenya nova',
-  generate: 'Genera una contrasenya',
+  generate: 'Generar una contrasenya',
   passwordHelp: 'Copia-la abans de desar: no es tornarà a mostrar.',
   passwordFailed: "No s'ha pogut canviar la contrasenya. Torna-ho a provar.",
   dataSaved: 'Les dades sí que s’han desat.',
   rolePlaceholder: 'Tria un rol',
-  submit: 'Desa els canvis',
+  submit: 'Desar els canvis',
   sending: 'Desant...',
-  cancel: 'Cancel·la',
+  cancel: 'Cancel·lar',
 } as const;
 
 export const USER_ACTIONS_TEXT = {
@@ -109,7 +109,7 @@ export const USER_FORM_ERRORS: Record<string, Record<string, string>> = {
   },
   email: {
     required: 'Introdueix el correu.',
-    email: 'Introdueix un correu electrònic vàlid (p. e. nom@exemple.com).',
+    email: 'Introdueix un correu electrònic vàlid (p. ex. nom@exemple.com).',
     maxlength: `El correu no pot tenir més de ${EMAIL_MAX_LENGTH} caràcters.`,
   },
   role: { required: 'Tria un rol.' },

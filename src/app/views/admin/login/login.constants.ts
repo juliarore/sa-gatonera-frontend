@@ -1,10 +1,10 @@
 import { ADMIN_LOGO_ALT } from '../../../shared/navigation/admin-menu';
 export const LOGIN_TEXT = {
-  title: 'Inicia sessió',
-  backToPublic: 'Torna a la web pública',
+  title: 'Iniciar sessió',
+  backToPublic: 'Tornar a la web pública',
   email: 'Correu electrònic',
   password: 'Contrasenya',
-  submit: 'Inicia la sessió',
+  submit: 'Iniciar sessió',
   sending: 'Iniciant la sessió...',
   expired: 'La sessió ha caducat. Torna a iniciar-la.',
   logoAlt: ADMIN_LOGO_ALT,

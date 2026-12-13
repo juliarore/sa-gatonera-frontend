@@ -219,7 +219,7 @@ describe('UserForm', () => {
       'Contrasenya nova',
     ]);
     expect(root.querySelector('.pill, dialog')).toBeNull();
-    expect(buttons()).toEqual(['Genera una contrasenya', 'Desa els canvis', 'Cancel·la']);
+    expect(buttons()).toEqual(['Generar una contrasenya', 'Desar els canvis', 'Cancel·lar']);
   });
 
   it.each([
@@ -236,8 +236,8 @@ describe('UserForm', () => {
       'Copia-la abans de desar: no es tornarà a mostrar.',
     );
     expect(root.querySelectorAll('.form-row__help')).toHaveLength(1);
-    const key = root.querySelector('button[aria-label="Genera una contrasenya"]')!;
-    expect(key.getAttribute('title')).toBe('Genera una contrasenya');
+    const key = root.querySelector('button[aria-label="Generar una contrasenya"]')!;
+    expect(key.getAttribute('title')).toBe('Generar una contrasenya');
     expect(key.textContent!.trim()).toBe('');
     expect(Array.from(key.classList)).toEqual(['btn-icon']);
     expect(key.parentElement).toBe(field('password').parentElement);
@@ -320,7 +320,7 @@ describe('UserForm', () => {
       const { field, click } = await render(url);
       const seen = new Set<string>();
       for (let i = 0; i < 50; i++) {
-        await click('Genera una contrasenya');
+        await click('Generar una contrasenya');
         const value = field('password').value;
         seen.add(value);
         expect(value).toHaveLength(GENERATED_PASSWORD_LENGTH);

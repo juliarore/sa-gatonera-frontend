@@ -5,7 +5,7 @@ export const ADMIN_TEXT = {
   retry: 'Reintentar',
   newTab: (label: string) => `${label} (s'obre en una pestanya nova)`,
   saved: 'Canvis desats',
-  closeMessage: 'Tanca el missatge',
+  closeMessage: 'Tancar el missatge',
   badRequest:
     "No s'han pogut desar els canvis perquè alguna dada no és vàlida. Revisa el formulari.",
   saveError: "No s'han pogut desar els canvis. Torna-ho a provar.",

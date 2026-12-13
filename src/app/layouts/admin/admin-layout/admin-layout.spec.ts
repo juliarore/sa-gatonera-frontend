@@ -56,7 +56,7 @@ describe('AdminLayout account block', () => {
     expect(items.map((item) => item.tagName)).toEqual(['DIV', 'A', 'BUTTON']);
     expect(items[1].textContent).toContain('Gestió del perfil');
     expect(items[1].querySelector('.fa-user')).not.toBeNull();
-    expect(items[2].textContent).toContain('Tanca la sessió');
+    expect(items[2].textContent).toContain('Tancar la sessió');
   });
 
   it.each(['/admin/profile', '/admin/profile/edit'])(
@@ -105,8 +105,8 @@ describe('AdminLayout users link', () => {
     );
     expect(items.slice(1)).toEqual(
       visible
-        ? ['Gestió del perfil', "Gestió d'usuaris", 'Tanca la sessió']
-        : ['Gestió del perfil', 'Tanca la sessió'],
+        ? ['Gestió del perfil', "Gestió d'usuaris", 'Tancar la sessió']
+        : ['Gestió del perfil', 'Tancar la sessió'],
     );
   });
 });

@@ -137,9 +137,9 @@ export const CAT_FORM_TEXT = {
   },
   pairedWith: 'Adopció conjunta amb',
   pairedNone: 'Cap',
-  save: 'Desa els canvis',
+  save: 'Desar els canvis',
   saving: 'Desant...',
-  cancel: 'Cancel·la',
+  cancel: 'Cancel·lar',
 } as const;
 
 export const CAT_API_FIELD_ERRORS: Partial<Record<string, CatFieldError>> = {
@@ -171,7 +171,7 @@ export const CAT_API_FIELD_ERRORS: Partial<Record<string, CatFieldError>> = {
 
 export const CAT_CREATE_TEXT = {
   heading: 'Crear gat',
-  submit: 'Crea el gat',
+  submit: 'Crear el gat',
   saving: 'Creant...',
   loading: 'Carregant el formulari...',
   loadError: "No s'ha pogut carregar el formulari. Torna-ho a provar.",
@@ -197,19 +197,19 @@ export const IMAGE_TEXT = {
   limit: 'Màxim de 8 fotos.',
   filesLabel: 'Fotos',
   progress: (done: number, total: number) => `Pujant ${done} de ${total}...`,
-  moveBefore: (n: number) => `Mou la foto ${n} abans`,
-  moveAfter: (n: number) => `Mou la foto ${n} després`,
-  edit: (n: number) => `Edita el text alternatiu de la foto ${n}`,
-  remove: (n: number) => `Elimina la foto ${n}`,
+  moveBefore: (n: number) => `Moure la foto ${n} abans`,
+  moveAfter: (n: number) => `Moure la foto ${n} després`,
+  edit: (n: number) => `Editar el text alternatiu de la foto ${n}`,
+  remove: (n: number) => `Eliminar la foto ${n}`,
   uploaded: 'Foto pujada',
   altSaved: 'Text desat',
   moved: (n: number) => `Foto moguda a la posició ${n}`,
   removed: 'Foto eliminada',
   altLabel: 'Text alternatiu',
-  save: 'Desa',
+  save: 'Desar',
   confirmText: 'Segur que vols eliminar aquesta foto?',
-  confirm: 'Elimina',
-  cancel: 'Cancel·la',
+  confirm: 'Eliminar',
+  cancel: 'Cancel·lar',
   errors: {
     fileType: 'Les fotos han de ser JPG, PNG o WebP.',
     fileSize: 'Cada foto pot fer com a màxim 8 MB.',
@@ -225,7 +225,7 @@ export const IMAGE_TEXT = {
 export const DELETE_CAT_TEXT = {
   ...DELETE_DIALOG_TEXT,
   actionFor: (name: string) => `Eliminar ${name}`,
-  question: (name: string) => `Vols eliminar a ${name}? Aquesta acció no es pot desfer.`,
+  question: (name: string) => `Vols eliminar ${name}? Aquesta acció no es pot desfer.`,
   error: "No s'ha pogut eliminar el gat. Torna-ho a provar.",
   deleted: 'Gat eliminat',
   gone: 'Aquest gat ja no existeix.',

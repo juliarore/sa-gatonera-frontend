@@ -73,8 +73,8 @@ describe('ProfileEdit', () => {
       b.textContent!.trim(),
     ]);
     expect(buttons).toEqual([
-      ['submit', 'Desa els canvis'],
-      ['button', 'Cancel·la'],
+      ['submit', 'Desar els canvis'],
+      ['button', 'Cancel·lar'],
     ]);
     expect(root.querySelector('.actions a')).toBeNull();
     expect(root.querySelector('h1')!.textContent).toContain(PROFILE_TEXT.editTitle);
@@ -88,8 +88,8 @@ describe('ProfileEdit', () => {
     expect(root.textContent).not.toMatch(/Deixa els camps buits|Entre 10 i 128|establerta/);
     expect(root.querySelector('[aria-describedby]')).toBeNull();
     expect(Array.from(root.querySelectorAll('button')).map((b) => b.textContent!.trim())).toEqual([
-      'Desa els canvis',
-      'Cancel·la',
+      'Desar els canvis',
+      'Cancel·lar',
     ]);
   });
 

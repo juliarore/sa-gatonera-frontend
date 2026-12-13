@@ -17,13 +17,13 @@ export const PROFILE_TEXT = {
   form: {
     dataTitle: 'Dades',
     name: 'Nom',
-    submit: 'Desa els canvis',
+    submit: 'Desar els canvis',
     sending: 'Desant...',
-    cancel: 'Cancel·la',
+    cancel: 'Cancel·lar',
     passwordChanged: 'La contrasenya sí que s’ha canviat.',
   },
   password: {
-    title: 'Canvia la contrasenya',
+    title: 'Canviar la contrasenya',
     current: 'Contrasenya actual',
     new: 'Contrasenya nova',
     confirm: 'Repeteix la contrasenya nova',

@@ -107,7 +107,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin/login',
-    title: 'Inicia sessió | Sa Gatonera Blanes',
+    title: 'Iniciar sessió | Sa Gatonera Blanes',
     canActivate: [guestGuard],
     loadComponent: () => import('./views/admin/login/login').then((m) => m.Login),
   },
@@ -135,8 +135,8 @@ export const routes: Routes = [
           },
           {
             path: 'edit',
-            title: 'Edita el perfil | Sa Gatonera Blanes',
-            data: { breadcrumb: 'Edita' },
+            title: 'Editar el perfil | Sa Gatonera Blanes',
+            data: { breadcrumb: 'Editar' },
             loadComponent: () =>
               import('./views/admin/profile/profile-edit').then((m) => m.ProfileEdit),
           },
@@ -251,7 +251,7 @@ export const routes: Routes = [
               },
               {
                 path: 'edit',
-                title: "Edita l'usuari | Sa Gatonera Blanes",
+                title: "Editar l'usuari | Sa Gatonera Blanes",
                 data: { breadcrumb: 'Editar', mode: 'edit' },
                 canActivate: [ownAccountGuard(`${ADMIN_PROFILE_PATH}/edit`)],
                 loadComponent: loadUserForm,
