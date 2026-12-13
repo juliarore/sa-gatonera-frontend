@@ -52,7 +52,7 @@ export function toRecommendationCards(
     .map((item) => ({
       ...toResultCard(item.cat, matchedTags(item, answers)),
       score: item.score,
-      showJointBadge: false,
+      showJointBadge: !item.pairedCat && item.cat.hasJointAdoption,
       pairedCat: item.pairedCat,
     }));
 }

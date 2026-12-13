@@ -139,15 +139,25 @@ describe('Results', () => {
     expect(text(fixture)).not.toContain('%');
   });
 
-  it('lists the catalog cats when no preference is scored', () => {
-    service.result.set({ answers: EMPTY_ANSWERS, items: null });
+  it('shows the filler cats at 100 % when no preference is scored', () => {
+    service.result.set({
+      answers: { ...EMPTY_ANSWERS, age: ['any'], dogs: ['yes'] },
+      items: ['lia', 'mia', 'nora'].map((slug) => recommendation(slug, slug, 100)),
+    });
     const fixture = render();
-
-    http.expectOne(({ url }) => url.endsWith('/cats')).flush({ items: [cat('lia', 'Lia')] });
-    fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('esperen una família');
     expect(text(fixture)).not.toContain('Cap gat encaixa');
+    expect(fixture.nativeElement.querySelectorAll('app-score-bar')).toHaveLength(3);
+    expect(text(fixture)).toContain('100%');
+  });
+
+  it('does not ask the catalog when the filler comes back empty', () => {
+    service.result.set({ answers: EMPTY_ANSWERS, items: [] });
+    const fixture = render();
+
+    http.expectNone(({ url }) => url.endsWith('/cats'));
+    expect(text(fixture)).toContain('Cap gat coincideix amb les teves preferències');
   });
 
   it('shows the empty screen when not even the catalog has cats', () => {

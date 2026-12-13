@@ -106,10 +106,13 @@ describe('result cards', () => {
     const joint = { ...cat, hasJointAdoption: true } as PublicCat;
 
     expect(toCatalogCards([joint])[0].showJointBadge).toBe(true);
-    expect(
-      toRecommendationCards([{ ...recommendation(80), cat: joint }], EMPTY_ANSWERS)[0]
-        .showJointBadge,
-    ).toBe(false);
+    const item = { ...recommendation(80), cat: joint };
+    const pairedCat = { slug: 'leo' } as CatRecommendation['pairedCat'];
+
+    expect(toRecommendationCards([item], EMPTY_ANSWERS)[0].showJointBadge).toBe(true);
+    expect(toRecommendationCards([{ ...item, pairedCat }], EMPTY_ANSWERS)[0].showJointBadge).toBe(
+      false,
+    );
   });
 
   it('rotates every card towards the chosen side', () => {

@@ -27,11 +27,16 @@ import {
   CompatibilityResultsService,
   MAX_RESULTS,
 } from '../compatibility-results.service';
+import { Answers, hasScoringPreferences, toRecommendationRequest } from '../recommendation-request';
 import { rotateCards, toCatalogCards, toRecommendationCards } from './result-cards';
 import { ScoreBar } from './score-bar';
 
 const TAG_ROWS = 2;
 const POSITIONS = ['center', 'left', 'right'] as const;
+
+function isScored(answers: Answers): boolean {
+  return hasScoringPreferences(toRecommendationRequest(answers));
+}
 
 @Component({
   selector: 'app-compatibility-results',
@@ -48,7 +53,7 @@ export class Results {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
   private readonly result = signal<CompatibilityResult | null>(null);
-  protected readonly noMatch = computed(() => this.result()?.items?.length === 0);
+  protected readonly noMatch = computed(() => this.result()?.items.length === 0);
   protected readonly fromResultsState = FROM_RESULTS_STATE;
   protected readonly tagRows = TAG_ROWS;
   protected readonly catalogPath = CATALOG_PATH;
@@ -63,7 +68,7 @@ export class Results {
     if (!result) {
       return null;
     }
-    if (result.items?.length) {
+    if (result.items.length) {
       return toRecommendationCards(result.items, result.answers);
     }
     const cats = this.catalogCats();
@@ -86,7 +91,9 @@ export class Results {
     if (this.noMatch() || this.cards()?.length === 0) {
       return 'No hem trobat cap coincidència';
     }
-    return result.items ? 'Podria ser el teu company de vida…' : 'Aquests gats esperen una família';
+    return isScored(result.answers)
+      ? 'Podria ser el teu company de vida…'
+      : 'Aquests gats esperen una família';
   });
 
   constructor() {
@@ -102,9 +109,12 @@ export class Results {
       .load()
       .pipe(
         tap((result) => this.result.set(result)),
-        switchMap(({ items, answers }) =>
-          items?.length ? of(null) : this.results.getFallbackCats(answers),
-        ),
+        switchMap(({ items, answers }) => {
+          if (items.length) {
+            return of(null);
+          }
+          return isScored(answers) ? this.results.getFallbackCats(answers) : of([]);
+        }),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({

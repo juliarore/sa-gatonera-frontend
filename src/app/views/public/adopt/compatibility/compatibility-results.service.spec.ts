@@ -50,19 +50,20 @@ describe('CompatibilityResultsService', () => {
       expect(service.result()).toEqual({ answers, items: [] });
     });
 
-    it('does not call the recommender when no preference is scored', () => {
+    it('asks the recommender even when no preference is scored', () => {
       const service = TestBed.inject(CompatibilityResultsService);
-      let items: unknown;
 
-      service.submit(EMPTY_ANSWERS).subscribe((result) => (items = result.items));
+      service.submit(EMPTY_ANSWERS).subscribe();
+      const request = TestBed.inject(HttpTestingController).expectOne(recommendations);
+      request.flush({ items: [] });
 
-      expect(items).toBeNull();
+      expect(request.request.body).toEqual({});
     });
 
     it('loads the result in memory before the stored answers', () => {
       sessionStorage.setItem(ANSWERS_STORAGE_KEY, JSON.stringify(answers));
       const service = TestBed.inject(CompatibilityResultsService);
-      const result = { answers: EMPTY_ANSWERS, items: null };
+      const result = { answers: EMPTY_ANSWERS, items: [] };
       service.result.set(result);
       let loaded: unknown;
 
@@ -102,7 +103,7 @@ describe('CompatibilityResultsService', () => {
       expect(run()).toBe(true);
 
       sessionStorage.clear();
-      service.result.set({ answers, items: null });
+      service.result.set({ answers, items: [] });
       expect(run()).toBe(true);
     });
   });

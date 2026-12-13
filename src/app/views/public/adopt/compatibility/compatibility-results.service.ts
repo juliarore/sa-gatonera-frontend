@@ -10,7 +10,6 @@ import {
 import {
   Answers,
   EMPTY_ANSWERS,
-  hasScoringPreferences,
   QuestionKey,
   requestedCompatibility,
   toRecommendationRequest,
@@ -21,7 +20,7 @@ export const ANSWERS_STORAGE_KEY = 'compatibility-answers';
 
 export interface CompatibilityResult {
   answers: Answers;
-  items: CatRecommendation[] | null;
+  items: CatRecommendation[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -45,7 +44,6 @@ export class CompatibilityResultsService {
     return answers ? this.fetch(answers) : EMPTY;
   }
 
-  // Al servidor no hi ha emmagatzematge: la decisió es pren al navegador.
   hasStoredAnswers(): boolean {
     return !this.browser || !!this.storedAnswers();
   }
@@ -68,13 +66,8 @@ export class CompatibilityResultsService {
   }
 
   private fetch(answers: Answers): Observable<CompatibilityResult> {
-    const request = toRecommendationRequest(answers);
-    const items$: Observable<CatRecommendation[] | null> = hasScoringPreferences(request)
-      ? this.publicCats.getRecommendations(request).pipe(map(({ items }) => items))
-      : of(null);
-
-    return items$.pipe(
-      map((items) => ({ answers, items })),
+    return this.publicCats.getRecommendations(toRecommendationRequest(answers)).pipe(
+      map(({ items }) => ({ answers, items })),
       tap((result) => this.result.set(result)),
     );
   }
@@ -90,9 +83,7 @@ export class CompatibilityResultsService {
   private saveAnswers(answers: Answers): void {
     try {
       this.storage()?.setItem(ANSWERS_STORAGE_KEY, JSON.stringify(answers));
-    } catch {
-      // Sense emmagatzematge disponible: es perd només la recàrrega.
-    }
+    } catch {}
   }
 
   private storedAnswers(): Answers | null {
