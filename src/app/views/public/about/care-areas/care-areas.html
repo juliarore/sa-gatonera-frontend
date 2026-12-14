@@ -1,0 +1,96 @@
+<section class="care" aria-labelledby="about-what-title">
+  <div class="care__heading">
+    <h2 id="about-what-title">La nostra tasca de protecció felina</h2>
+    <p>
+      Treballem en diferents àmbits per protegir els gats del carrer, gestionar les colònies felines
+      i atendre els animals que necessiten ajuda.
+    </p>
+  </div>
+
+  <div class="care__rows">
+    <div class="care__row care__row--reverse">
+      <div class="care__body">
+        <h3>Gestió de les colònies felines</h3>
+        <p>
+          Fem el <strong>seguiment de les colònies felines</strong> censades del municipi, coordinem
+          les persones encarregades de cuidar-les i vetllem perquè els gats disposin d'alimentació i
+          unes condicions de vida adequades.
+        </p>
+        <p>
+          A més, treballem per controlar la població de gats mitjançant el
+          <strong>mètode CER (captura, esterilització i retorn)</strong>. Aquest procediment
+          consisteix a capturar els gats, portar-los a un centre veterinari per esterilitzar-los i
+          retornar-los, un cop recuperats, a la colònia d'origen.
+        </p>
+        <a
+          class="btn btn--primary care__action"
+          [routerLink]="links.volunteer.path"
+          [fragment]="links.volunteer.fragment"
+        >
+          Fes-te voluntari/ària
+        </a>
+      </div>
+      <app-responsive-image
+        class="care__photo care__photo--colonies media"
+        [src]="images.colonies.src"
+        [alt]="images.colonies.alt"
+        [sizes]="imageSizes"
+        [widths]="images.colonies.widths"
+        [width]="images.colonies.width"
+        [height]="images.colonies.height"
+      />
+    </div>
+
+    <div class="care__row">
+      <div class="care__body">
+        <h3>Atenció i protecció dels animals</h3>
+        <p>
+          Atenem els gats que necessiten ajuda per
+          <strong>malaltia, accidents, ferides o abandonament</strong>.
+        </p>
+        <p>
+          Treballem amb <strong>centres veterinaris</strong> per garantir l'atenció sanitària
+          necessària i, quan les circumstàncies ho requereixen, busquem una casa d'acollida on el
+          gat pugui recuperar-se en un entorn segur.
+        </p>
+        <a
+          class="btn btn--primary care__action"
+          [routerLink]="links.foster.path"
+          [queryParams]="links.foster.queryParams"
+        >
+          Ofereix casa d'acollida
+        </a>
+      </div>
+      <app-responsive-image
+        class="care__photo media"
+        [src]="images.care.src"
+        [alt]="images.care.alt"
+        [sizes]="imageSizes"
+        [widths]="images.care.widths"
+        [width]="images.care.width"
+        [height]="images.care.height"
+      />
+    </div>
+
+    <div class="care__row care__row--reverse">
+      <div class="care__body">
+        <h3>Adopcions responsables</h3>
+        <p>
+          Gestionem l'adopció dels <strong>gats que necessiten trobar una família</strong>.
+          Acompanyem les persones interessades durant el procés per procurar que cada gat trobi una
+          llar adequada a les seves necessitats.
+        </p>
+        <a class="btn btn--primary care__action" [routerLink]="links.catalog">Adopta</a>
+      </div>
+      <app-responsive-image
+        class="care__photo care__photo--adoption media"
+        [src]="images.adoption.src"
+        [alt]="images.adoption.alt"
+        [sizes]="imageSizes"
+        [widths]="images.adoption.widths"
+        [width]="images.adoption.width"
+        [height]="images.adoption.height"
+      />
+    </div>
+  </div>
+</section>

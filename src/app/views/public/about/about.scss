@@ -1,0 +1,90 @@
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/page-hero';
+@use '../../../../styles/abstracts/section';
+
+:host {
+  display: block;
+}
+
+.about {
+  @include page-hero.page-hero($desktop-position: right top, $overlay-from: bp.$nav);
+
+  &__image {
+    @include bp.below-nav {
+      height: max(200px, 100vw / 3);
+      object-position: 90% center;
+    }
+
+    @include bp.nav {
+      top: var(--header-height);
+    }
+  }
+
+  &__intro {
+    @include bp.below-nav {
+      padding-bottom: var(--space-8);
+    }
+
+    @include bp.nav {
+      max-width: min(page-hero.$intro-max-width, 100% - 592px);
+    }
+  }
+}
+
+.about-who,
+.about-media {
+  @include section.section;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.about-who {
+  gap: var(--space-6);
+  background-color: var(--color-surface-cream);
+}
+
+.about-media {
+  gap: var(--section-gap);
+
+  &__item {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+}
+
+.about-foster {
+  @include section.section-split(repeat(2, minmax(0, 1fr)));
+
+  @include bp.desktop {
+    align-items: start;
+  }
+
+  &__notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-media);
+    background-color: var(--color-surface-cream);
+
+    a {
+      color: var(--color-text-primary);
+
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
+  &__notice-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    i {
+      color: var(--color-primary);
+    }
+  }
+}

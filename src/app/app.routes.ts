@@ -80,8 +80,7 @@ export const routes: Routes = [
         path: 'sobre-nosaltres',
         title: 'Sobre nosaltres | Sa Gatonera Blanes',
         data: { title: 'Sobre nosaltres' },
-        loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () => import('./views/public/about/about').then((m) => m.AboutPage),
       },
       {
         path: 'contacte',

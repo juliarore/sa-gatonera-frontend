@@ -1,0 +1,79 @@
+<section class="about__header">
+  <app-responsive-image
+    class="about__image"
+    [src]="images.hero.src"
+    [alt]="images.hero.alt"
+    sizes="(width >= 1100px) max(100vw, 1420px), max(100vw, 600px)"
+    [widths]="images.hero.widths"
+    [width]="images.hero.width"
+    [height]="images.hero.height"
+    priority
+  />
+  <div class="about__intro">
+    <app-breadcrumb [items]="breadcrumb" />
+    <h1>Sobre nosaltres</h1>
+    <p>
+      Som una associació de voluntariat de Blanes compromesa amb la protecció dels gats i el
+      benestar de les colònies felines.
+    </p>
+  </div>
+</section>
+
+<section class="about-who" aria-labelledby="about-who-title">
+  <h2 id="about-who-title">Sa Gatonera, associació de protecció felina</h2>
+  <p>
+    Sa Gatonera és una <strong>associació de voluntariat de Blanes</strong> fundada l'any 2016 amb
+    la voluntat de millorar les <strong>condicions de vida dels gats que viuen al carrer</strong>.
+    Treballem per protegir-los, atendre les seves necessitats, intervenir en situacions
+    d'abandonament o risc i ajudar-los a trobar una família.
+  </p>
+  <p>
+    La nostra tasca és possible <strong>gràcies a les persones voluntàries</strong>, que dediquen el
+    seu temps a cuidar i alimentar les colònies de gats, col·laborar en rescats i oferir cases
+    d'acollida. També treballem conjuntament amb l'Ajuntament de Blanes i els centres veterinaris
+    per garantir el benestar dels gats.
+  </p>
+</section>
+
+<section class="about-media">
+  <app-colony-stats class="about-media__item" />
+  <div class="about-media__item" role="group" aria-labelledby="about-video-title">
+    <h3 id="about-video-title" class="visually-hidden">Coneix Sa Gatonera</h3>
+    <app-documentary-video />
+  </div>
+</section>
+
+<app-care-areas />
+
+<section class="about-foster" aria-labelledby="about-foster-title">
+  <div class="about-foster__content">
+    <h2 id="about-foster-title">Una xarxa de cases d'acollida</h2>
+    <p>
+      <strong>No disposem d'un refugi físic</strong> ni d'un espai obert al públic. Els gats que
+      busquen una família viuen en <strong>cases d'acollida particulars</strong>, gràcies a la
+      col·laboració de persones que els ofereixen temporalment un entorn segur i familiar.
+    </p>
+    <p>
+      Aquest model ens permet atendre els animals en un ambient domèstic, on poden rebre les cures i
+      l'atenció que necessiten mentre esperen una adopció.
+    </p>
+  </div>
+  <div class="about-foster__content">
+    <div class="about-foster__notice">
+      <h3 class="about-foster__notice-title">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        Informació sobre les visites
+      </h3>
+      <p>
+        Per conèixer els nostres gats, cal contactar prèviament amb l'associació.
+        <strong> No es poden fer visites espontànies</strong> ni venir a veure els animals sense una
+        gestió prèvia.
+      </p>
+      <p>
+        Si estàs interessat a adoptar o oferir casa d'acollida,
+        <a [routerLink]="links.contact">posa't en contacte amb nosaltres</a> i t'explicarem com
+        funciona.
+      </p>
+    </div>
+  </div>
+</section>

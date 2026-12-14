@@ -1,0 +1,20 @@
+<dl class="stats">
+  <div class="stats__figure">
+    <dt>Any de fundació</dt>
+    <dd>
+      <app-count-up [value]="stats.founded" [from]="currentYear" [grouping]="false" />
+    </dd>
+  </div>
+  <div class="stats__figure">
+    <dt>Colònies controlades</dt>
+    <dd>
+      <app-count-up [value]="stats.colonies" />
+    </dd>
+  </div>
+  <div class="stats__figure">
+    <dt>Gats a Blanes</dt>
+    <dd>
+      <app-count-up [value]="stats.cats" prefix="~" />
+    </dd>
+  </div>
+</dl>

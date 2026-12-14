@@ -1,0 +1,86 @@
+@use '../../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../../styles/abstracts/section';
+
+$row-gap: calc(2 * var(--space-7));
+$measure: 700px;
+
+:host {
+  display: block;
+}
+
+.care {
+  @include section.section;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  background-color: var(--color-surface-cream);
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: $measure;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: $row-gap;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+
+    @include bp.tablet-large {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-8);
+
+      &--reverse > .care__body {
+        order: 1;
+      }
+    }
+
+    @include bp.desktop {
+      column-gap: $row-gap;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    @include bp.tablet {
+      max-width: $measure;
+    }
+  }
+
+  &__photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    &--colonies {
+      object-position: center 30%;
+    }
+
+    &--adoption {
+      object-position: center 12%;
+    }
+
+    @media (width >= #{bp.$large-phone}) and (width < #{bp.$tablet-large}) {
+      aspect-ratio: 2 / 1;
+
+      &--adoption {
+        object-position: center 20%;
+      }
+    }
+  }
+
+  &__action {
+    align-self: flex-start;
+  }
+}

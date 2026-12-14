@@ -1,0 +1,32 @@
+@let title = 'Sa Gatonera: "Entre sombras y ronroneos"';
+<div class="documentary__frame">
+  @if (playing()) {
+    <iframe
+      #player
+      allow="autoplay"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+      [title]="title"
+      [src]="url"
+    ></iframe>
+  } @else {
+    <app-responsive-image
+      class="documentary__cover"
+      [src]="cover.src"
+      [alt]="cover.alt"
+      sizes="min(1000px, 100vw)"
+      [widths]="cover.widths"
+      [width]="cover.width"
+      [height]="cover.height"
+    />
+    <button
+      type="button"
+      class="documentary__play"
+      [attr.aria-label]="video.play"
+      (click)="playing.set(true)"
+    >
+      <i class="fa-solid fa-play" aria-hidden="true"></i>
+    </button>
+    <p class="documentary__title">{{ title }}</p>
+  }
+</div>
