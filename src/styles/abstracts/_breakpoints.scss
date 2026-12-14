@@ -1,6 +1,8 @@
 $narrow: 360px;
 $phone: 480px;
+$large-phone: 600px;
 $tablet: 768px;
+$tablet-large: 900px;
 $desktop: 1024px;
 $nav: 1100px;
 $wide: 1280px;
@@ -20,6 +22,18 @@ $ultrawide: 1440px;
 
 @mixin below-tablet {
   @media (width < #{$tablet}) {
+    @content;
+  }
+}
+
+@mixin large-phone {
+  @media (width >= #{$large-phone}) {
+    @content;
+  }
+}
+
+@mixin tablet-large {
+  @media (width >= #{$tablet-large}) {
     @content;
   }
 }
