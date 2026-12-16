@@ -60,12 +60,17 @@ export class PageFocusService {
         } else if ((pageChanged || toTop) && !anchor) {
           this.viewportScroller.scrollToPosition([0, 0]);
         }
-        if (pageChanged || (toTop && !anchor)) {
+        if ((pageChanged && !this.hasAnchorFocus(anchor)) || (toTop && !anchor)) {
           this.focusPageHeading();
         }
       },
       { injector: this.injector },
     );
+  }
+
+  private hasAnchorFocus(anchor: string | null): boolean {
+    const target = anchor ? this.document.getElementById(anchor) : null;
+    return !!target?.contains(this.document.activeElement);
   }
 
   private anchorScrollMargin(): number {
