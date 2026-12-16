@@ -1,9 +1,171 @@
-<div class="collaborate-page__intro">
-  <h1>Col·labora amb Sa Gatonera</h1>
-</div>
+<section class="collaborate__header">
+  <app-responsive-image
+    class="collaborate__image"
+    [src]="images.hero.src"
+    [alt]="images.hero.alt"
+    sizes="(width >= 1100px) max(100vw, 1420px), max(100vw, 600px)"
+    [widths]="images.hero.widths"
+    [width]="images.hero.width"
+    [height]="images.hero.height"
+    priority
+  />
+  <div class="collaborate__intro">
+    <app-breadcrumb [items]="breadcrumb" />
+    <h1>Col·labora amb nosaltres</h1>
+    <p>
+      Hi ha moltes maneres d'ajudar els gats de Blanes. Pots fer una donació, col·laborar com a
+      voluntari/ària, oferir casa d'acollida o fer-te soci/a.
+    </p>
+  </div>
+</section>
 
-@for (option of options; track option.id) {
-  <section class="collaborate-page__section" [id]="option.id" [attr.aria-labelledby]="option.id + '-title'">
-    <h2 [id]="option.id + '-title'" tabindex="-1">{{ option.title }}</h2>
-  </section>
-}
+<section class="donations" id="donacions" aria-labelledby="donacions-title">
+  <div class="heading">
+    <h2 id="donacions-title" tabindex="-1">Fes una donació</h2>
+    <p>
+      Les aportacions ens ajuden a cobrir les despeses veterinàries, alimentar les colònies i
+      atendre els gats que necessiten ajuda.
+    </p>
+  </div>
+
+  <div class="donations__boxes">
+    <div class="donations__box">
+      <div class="donations__title">
+        <span class="donations__icon" aria-hidden="true"
+          ><i class="fa-solid fa-euro-sign"></i
+        ></span>
+        <h3>Donacions econòmiques</h3>
+      </div>
+      <p>
+        Qualsevol <strong>aportació econòmica</strong> és benvinguda. Pots col·laborar puntualment o
+        fer una petita donació mensual d'1 € a través de <em>Teaming</em>.
+      </p>
+      <a class="btn btn--primary donations__action" [routerLink]="contactPath">Fer una donació</a>
+    </div>
+
+    <div class="donations__box">
+      <div class="donations__title">
+        <span class="donations__icon" aria-hidden="true"><i class="fa-solid fa-box-open"></i></span>
+        <h3>Donacions materials</h3>
+      </div>
+      <p>Per al dia a dia de l'associació, ens són especialment útils:</p>
+      <ul class="donations__list">
+        <li>Menjar sec i humit per a gats.</li>
+        <li>Sorra i material d'higiene.</li>
+        <li>Mantes i llits.</li>
+        <li>Transportins i altres accessoris.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+@let cardSizes =
+  '(width >= 1280px) min(304px, 25vw - 56px), (width >= 1024px) calc(50vw - 88px), (width >= 600px) calc(50vw - 48px), calc(100vw - 48px)';
+
+<section class="volunteer" id="voluntariat" aria-labelledby="voluntariat-title">
+  <div class="heading">
+    <h2 id="voluntariat-title" tabindex="-1">Fes-te voluntari/ària</h2>
+    <div class="volunteer__intro">
+      <p>
+        Pots col·laborar amb nosaltres de diferents maneres, segons la teva disponibilitat i les
+        teves possibilitats.
+      </p>
+      <a class="btn btn--primary" [routerLink]="contactPath">Fer-me voluntari/ària</a>
+    </div>
+  </div>
+
+  <ul class="volunteer__grid" role="list">
+    <li class="volunteer__card">
+      <app-responsive-image
+        class="volunteer__photo media"
+        [src]="images.colonies.src"
+        [alt]="images.colonies.alt"
+        [sizes]="cardSizes"
+        [widths]="images.colonies.widths"
+        [width]="images.colonies.width"
+        [height]="images.colonies.height"
+      />
+      <h3>Cura de les colònies</h3>
+      <p>
+        Ajuda'ns a alimentar i supervisar les colònies felines per vetllar pel benestar dels gats.
+      </p>
+    </li>
+    <li class="volunteer__card">
+      <app-responsive-image
+        class="volunteer__photo media"
+        [src]="images.rescue.src"
+        [alt]="images.rescue.alt"
+        [sizes]="cardSizes"
+        [widths]="images.rescue.widths"
+        [width]="images.rescue.width"
+        [height]="images.rescue.height"
+      />
+      <h3>Rescats i atenció dels gats</h3>
+      <p>
+        Col·labora en l'atenció dels gats que necessiten ajuda, sobretot en situacions
+        d'abandonament, malaltia o risc.
+      </p>
+    </li>
+    <li class="volunteer__card">
+      <app-responsive-image
+        class="volunteer__photo media"
+        [src]="images.foster.src"
+        [alt]="images.foster.alt"
+        [sizes]="cardSizes"
+        [widths]="images.foster.widths"
+        [width]="images.foster.width"
+        [height]="images.foster.height"
+      />
+      <h3>Cases d'acollida</h3>
+      <p>
+        Ofereix temporalment casa teva a un gat que necessita un entorn segur mentre es recupera o
+        espera trobar una família.
+      </p>
+    </li>
+    <li class="volunteer__card">
+      <app-responsive-image
+        class="volunteer__photo volunteer__photo--align-right media"
+        [src]="images.kittens.src"
+        [alt]="images.kittens.alt"
+        [sizes]="cardSizes"
+        [widths]="images.kittens.widths"
+        [width]="images.kittens.width"
+        [height]="images.kittens.height"
+      />
+      <h3>Alletament de cadells</h3>
+      <p>
+        Ajuda els cadells que necessiten alimentació i atenció especial durant les primeres etapes
+        de vida.
+      </p>
+    </li>
+  </ul>
+</section>
+
+<section class="membership" id="socis" aria-labelledby="socis-title">
+  <div class="membership__content">
+    <h2 id="socis-title" tabindex="-1">Fes-te soci/a</h2>
+    <p>
+      Fent-te soci o sòcia, contribueixes de manera continuada a la
+      <strong>protecció dels gats de Blanes</strong> i ens ajudes a mantenir l'activitat de
+      l'associació.
+    </p>
+    <p>
+      La teva aportació ens permet continuar gestionant les colònies felines, atendre els gats que
+      necessiten ajuda i cobrir les despeses derivades de la nostra activitat.
+    </p>
+  </div>
+  <app-responsive-image
+    class="membership__photo media"
+    [src]="images.membership.src"
+    [alt]="images.membership.alt"
+    sizes="(width >= 1024px) 628px, calc(100vw - 48px)"
+    [widths]="images.membership.widths"
+    [width]="images.membership.width"
+    [height]="images.membership.height"
+  />
+  <div class="membership__box">
+    <h3>Una petita aportació, una gran ajuda</h3>
+    <p>La quota de soci és de <strong>30 € anuals</strong>, l'equivalent a només 2,50 € al mes.</p>
+    <a class="btn btn--primary" [routerLink]="contactPath">Fer-me soci/a</a>
+  </div>
+</section>

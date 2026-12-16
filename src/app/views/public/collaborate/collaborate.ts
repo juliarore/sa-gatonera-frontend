@@ -1,20 +1,40 @@
-import { Component, ElementRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, Scroll } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
+import { Router, RouterLink, Scroll } from '@angular/router';
 import { filter } from 'rxjs';
-import { COLLABORATE_OPTIONS } from '../../../shared/collaborate/collaborate-options';
+import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
+import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
+import { CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
+import { COLLABORATE_IMAGES } from './collaborate.constants';
+
+const BREADCRUMB: readonly BreadcrumbItem[] = [
+  { label: 'Inici', link: HOME_PATH },
+  { label: 'Col·labora' },
+];
+
+const DESCRIPTION =
+  'Descobreix com col·laborar amb Sa Gatonera: donacions econòmiques i materials, voluntariat i com fer-te soci o sòcia.';
 
 @Component({
   selector: 'app-collaborate-page',
+  imports: [Breadcrumb, ResponsiveImage, RouterLink],
   templateUrl: './collaborate.html',
   styleUrl: './collaborate.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CollaboratePage {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  protected readonly options = COLLABORATE_OPTIONS;
+  protected readonly breadcrumb = BREADCRUMB;
+  protected readonly images = COLLABORATE_IMAGES;
+  protected readonly contactPath = CONTACT_PATH;
 
   constructor() {
+    const meta = inject(Meta);
+    meta.updateTag({ name: 'description', content: DESCRIPTION });
+    inject(DestroyRef).onDestroy(() => meta.removeTag("name='description'"));
+
     inject(Router)
       .events.pipe(
         filter((event): event is Scroll => event instanceof Scroll && !!event.anchor),
