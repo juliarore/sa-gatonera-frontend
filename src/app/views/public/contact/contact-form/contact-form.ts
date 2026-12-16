@@ -13,10 +13,11 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { merge } from 'rxjs';
 import { PrivacyConsent } from '../../../../shared/components/privacy-consent/privacy-consent';
 import {
+  CONTACT_REASON_PARAM,
   CONTACT_SUBJECT_LABELS,
   CONTACT_SUBJECTS,
   ContactSubject,
@@ -37,13 +38,13 @@ import {
   personName,
   requiredText,
 } from '../../../../shared/forms/validators';
+import { CONTACT_FORM_ANCHOR } from '../../../../shared/navigation/routes';
 import { CONTACT_FORM_ERRORS, CONTACT_FORM_TEXT } from '../contact.constants';
 import { ContactRequestsService } from './contact-requests.service';
 
 type SubmitError = 'invalid' | 'tooMany' | 'failed';
 
 const ID_PREFIX = 'contact-';
-const SUBJECT_PARAM = 'motiu';
 const BAD_REQUEST = 400;
 const TOO_MANY_REQUESTS = 429;
 
@@ -56,6 +57,7 @@ const TOO_MANY_REQUESTS = 429;
 })
 export class ContactForm {
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly router = inject(Router);
   private readonly contactRequests = inject(ContactRequestsService);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
@@ -64,6 +66,7 @@ export class ContactForm {
   private readonly successAlert = viewChild<ElementRef<HTMLElement>>('successAlert');
 
   protected readonly text = CONTACT_FORM_TEXT;
+  protected readonly anchor = CONTACT_FORM_ANCHOR;
   protected readonly subjects = CONTACT_SUBJECTS.map((value) => ({
     value,
     label: CONTACT_SUBJECT_LABELS[value],
@@ -83,7 +86,7 @@ export class ContactForm {
     merge(...Object.values(this.form.controls).map((control) => control.events)),
   );
   private readonly attempted = signal(false);
-  private readonly initialSubject = signal<ContactSubject | ''>('');
+  private urlSubject: ContactSubject | '' = '';
 
   protected readonly sending = signal(false);
   protected readonly submitError = signal<SubmitError | null>(null);
@@ -98,9 +101,10 @@ export class ContactForm {
     inject(ActivatedRoute)
       .queryParamMap.pipe(takeUntilDestroyed())
       .subscribe((params) => {
-        const subject = params.get(SUBJECT_PARAM);
-        if (isContactSubject(subject)) {
-          this.initialSubject.set(subject);
+        const reason = params.get(CONTACT_REASON_PARAM);
+        const subject = isContactSubject(reason) ? reason : '';
+        this.urlSubject = subject;
+        if (this.form.controls.subject.value !== subject) {
           this.form.controls.subject.setValue(subject);
         }
       });
@@ -117,6 +121,16 @@ export class ContactForm {
 
   protected describedBy(name: string): string | null {
     return this.errors()[name] ? this.errorId(name) : null;
+  }
+
+  protected updateReasonParam(reason: string): void {
+    void this.router.navigate([], {
+      queryParams: { [CONTACT_REASON_PARAM]: reason || null },
+      queryParamsHandling: 'merge',
+      preserveFragment: true,
+      replaceUrl: true,
+      scroll: 'manual',
+    });
   }
 
   protected submit(): void {
@@ -144,7 +158,7 @@ export class ContactForm {
             this.form,
             this.injector,
             () => this.successAlert()?.nativeElement,
-            { subject: this.initialSubject() },
+            { subject: this.urlSubject },
           ),
         error: (error: unknown) => {
           this.sending.set(false);

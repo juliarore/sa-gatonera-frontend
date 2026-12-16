@@ -1,11 +1,6 @@
-<section
-  id="formulari-contacte"
-  class="contact-form"
-  tabindex="-1"
-  aria-labelledby="contact-form-title"
->
+<section class="contact-form" [attr.aria-labelledby]="anchor">
   <header class="contact-form__header">
-    <h2 id="contact-form-title">{{ text.title }}</h2>
+    <h2 class="contact-form__title" tabindex="-1" [id]="anchor">{{ text.title }}</h2>
     <p class="form-note">{{ text.requiredNote }}</p>
   </header>
 
@@ -77,12 +72,14 @@
           >{{ text.subject }} <span aria-hidden="true">*</span></label
         >
         <select
+          #reasonSelect
           class="form-field__control form-field__control--select"
           formControlName="subject"
           aria-required="true"
           [id]="fieldId('subject')"
           [attr.aria-invalid]="errors()['subject'] ? 'true' : null"
           [attr.aria-describedby]="describedBy('subject')"
+          (change)="updateReasonParam(reasonSelect.value)"
         >
           <option value="" disabled>{{ text.subjectPlaceholder }}</option>
           @for (subject of subjects; track subject.value) {

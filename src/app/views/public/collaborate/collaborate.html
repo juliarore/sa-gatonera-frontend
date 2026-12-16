@@ -40,7 +40,13 @@
         Qualsevol <strong>aportació econòmica</strong> és benvinguda. Pots col·laborar puntualment o
         fer una petita donació mensual d'1 € a través de <em>Teaming</em>.
       </p>
-      <a class="btn btn--primary donations__action" [routerLink]="contactPath">Fer una donació</a>
+      <a
+        class="btn btn--primary donations__action"
+        [routerLink]="contactPath"
+        [queryParams]="contactParams.donation"
+        [fragment]="contactFragment"
+        >Fer una donació</a
+      >
     </div>
 
     <div class="donations__box">
@@ -70,7 +76,13 @@
         Pots col·laborar amb nosaltres de diferents maneres, segons la teva disponibilitat i les
         teves possibilitats.
       </p>
-      <a class="btn btn--primary" [routerLink]="contactPath">Fer-me voluntari/ària</a>
+      <a
+        class="btn btn--primary"
+        [routerLink]="contactPath"
+        [queryParams]="contactParams.volunteering"
+        [fragment]="contactFragment"
+        >Fer-me voluntari/ària</a
+      >
     </div>
   </div>
 
@@ -166,6 +178,12 @@
   <div class="membership__box">
     <h3>Una petita aportació, una gran ajuda</h3>
     <p>La quota de soci és de <strong>30 € anuals</strong>, l'equivalent a només 2,50 € al mes.</p>
-    <a class="btn btn--primary" [routerLink]="contactPath">Fer-me soci/a</a>
+    <a
+      class="btn btn--primary"
+      [routerLink]="contactPath"
+      [queryParams]="contactParams.membership"
+      [fragment]="contactFragment"
+      >Fer-me soci/a</a
+    >
   </div>
 </section>

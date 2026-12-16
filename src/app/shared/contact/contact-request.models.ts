@@ -1,6 +1,8 @@
 export type ContactSubject =
   'adoption' | 'foster' | 'volunteering' | 'membership' | 'collaboration' | 'other';
 
+export const CONTACT_REASON_PARAM = 'reason';
+
 export const CONTACT_SUBJECT_LABELS: Record<ContactSubject, string> = {
   adoption: 'Adopció',
   foster: 'Acollida',

@@ -43,7 +43,7 @@ describe('AboutPage', () => {
 
     expect(links).toEqual([
       ['Fes-te voluntari/ària', '/collabora#voluntariat'],
-      ["Ofereix casa d'acollida", '/contacte?motiu=foster'],
+      ["Ofereix casa d'acollida", '/contacte?reason=foster#formulari'],
       ['Adopta', '/adopta/gats-adopcio'],
       ["posa't en contacte amb nosaltres", '/contacte'],
     ]);

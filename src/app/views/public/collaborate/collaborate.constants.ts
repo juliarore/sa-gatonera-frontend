@@ -1,3 +1,16 @@
+import {
+  CONTACT_REASON_PARAM,
+  ContactSubject,
+} from '../../../shared/contact/contact-request.models';
+
+const contactReason = (reason: ContactSubject) => ({ [CONTACT_REASON_PARAM]: reason });
+
+export const COLLABORATE_CONTACT_PARAMS = {
+  donation: contactReason('collaboration'),
+  volunteering: contactReason('volunteering'),
+  membership: contactReason('membership'),
+} as const;
+
 export const COLLABORATE_IMAGES = {
   hero: {
     src: 'images/collaborate/hero/collabora-capcalera-gatets',

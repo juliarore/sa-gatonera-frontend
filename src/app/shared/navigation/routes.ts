@@ -8,6 +8,7 @@ export const COLLABORATE_PATH = '/collabora';
 export const NEWS_PATH = '/actualitat';
 export const ABOUT_PATH = '/sobre-nosaltres';
 export const CONTACT_PATH = '/contacte';
+export const CONTACT_FORM_ANCHOR = 'formulari';
 export const LEGAL_NOTICE_PATH = '/avis-legal';
 export const PRIVACY_POLICY_PATH = '/politica-privacitat';
 export const ADMIN_PATH = '/admin';

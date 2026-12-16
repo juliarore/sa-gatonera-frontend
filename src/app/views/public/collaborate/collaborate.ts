@@ -5,8 +5,8 @@ import { Router, RouterLink, Scroll } from '@angular/router';
 import { filter } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
-import { COLLABORATE_IMAGES } from './collaborate.constants';
+import { CONTACT_FORM_ANCHOR, CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
+import { COLLABORATE_CONTACT_PARAMS, COLLABORATE_IMAGES } from './collaborate.constants';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
@@ -29,6 +29,8 @@ export class CollaboratePage {
   protected readonly breadcrumb = BREADCRUMB;
   protected readonly images = COLLABORATE_IMAGES;
   protected readonly contactPath = CONTACT_PATH;
+  protected readonly contactParams = COLLABORATE_CONTACT_PARAMS;
+  protected readonly contactFragment = CONTACT_FORM_ANCHOR;
 
   constructor() {
     const meta = inject(Meta);

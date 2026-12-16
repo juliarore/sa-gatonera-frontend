@@ -1,4 +1,10 @@
-import { CATALOG_PATH, COLLABORATE_PATH, CONTACT_PATH } from '../../../shared/navigation/routes';
+import { CONTACT_REASON_PARAM } from '../../../shared/contact/contact-request.models';
+import {
+  CATALOG_PATH,
+  COLLABORATE_PATH,
+  CONTACT_FORM_ANCHOR,
+  CONTACT_PATH,
+} from '../../../shared/navigation/routes';
 
 export const ABOUT_STATS = {
   founded: 2016,
@@ -8,7 +14,11 @@ export const ABOUT_STATS = {
 
 export const ABOUT_LINKS = {
   volunteer: { path: COLLABORATE_PATH, fragment: 'voluntariat' },
-  foster: { path: CONTACT_PATH, queryParams: { motiu: 'foster' } },
+  foster: {
+    path: CONTACT_PATH,
+    queryParams: { [CONTACT_REASON_PARAM]: 'foster' },
+    fragment: CONTACT_FORM_ANCHOR,
+  },
   catalog: CATALOG_PATH,
   contact: CONTACT_PATH,
 } as const;

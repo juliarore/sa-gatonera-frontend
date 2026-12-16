@@ -55,7 +55,7 @@ describe('CollaboratePage', () => {
     }
   });
 
-  it('links every call to action to the contact form', async () => {
+  it('links every call to action to the contact form with its reason', async () => {
     const element = await create();
     const links = Array.from(element.querySelectorAll('a.btn'), (link) => [
       text(link),
@@ -63,9 +63,9 @@ describe('CollaboratePage', () => {
     ]);
 
     expect(links).toEqual([
-      ['Fer una donació', '/contacte'],
-      ['Fer-me voluntari/ària', '/contacte'],
-      ['Fer-me soci/a', '/contacte'],
+      ['Fer una donació', '/contacte?reason=collaboration#formulari'],
+      ['Fer-me voluntari/ària', '/contacte?reason=volunteering#formulari'],
+      ['Fer-me soci/a', '/contacte?reason=membership#formulari'],
     ]);
     expect(
       element
