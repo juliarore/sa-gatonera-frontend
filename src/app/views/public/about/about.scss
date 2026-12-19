@@ -11,14 +11,7 @@
   @include page-hero.page-hero($desktop-position: right top, $overlay-from: bp.$nav);
 
   &__image {
-    @include bp.below-nav {
-      height: max(200px, 100vw / 3);
-      object-position: 90% center;
-    }
-
-    @include bp.nav {
-      top: var(--header-height);
-    }
+    @include page-hero.image-below-header(90% center);
   }
 
   &__intro {
