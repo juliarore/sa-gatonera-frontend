@@ -91,17 +91,25 @@ describe('CollaboratePage', () => {
     ]);
   });
 
+  it('uses its own header photo', async () => {
+    const element = await create();
+
+    expect(element.querySelector('.collaborate__header img')!.getAttribute('src')).toBe(
+      'images/collaborate/hero/collabora-capcalera-1774.jpg',
+    );
+  });
+
   it('gives every image its alternative text', async () => {
     const element = await create();
     const alts = Array.from(element.querySelectorAll('img'), (image) => image.getAttribute('alt'));
 
     expect(alts).toEqual([
       '',
-      "Una voluntària prepara el menjar per a un grup de gats d'una colònia.",
-      "Un gat menja d'un plat entre plantes.",
-      'Un gatet tricolor estirat sobre una tela grisa, mirant a la càmera, amb una joguina blava al costat.',
+      "Un grup de gats mengen pinso del terra de rajoles d'una terrassa.",
+      'Dos gatets molt petits, un de ratllat i un de color crema amb les orelles fosques, descansen junts sobre una manta peluda blanca.',
+      'Una gata de tres colors, amb el cap lleugerament girat i els ulls verds, mira a la càmera sobre una manta de pèl clar.',
       'Una gata siamesa alleta quatre cries de color crema sobre una tovallola blanca.',
-      "Dos gats joves d'ulls blaus, un de blanc i un de gris clar ratllat, descansen de costat.",
+      'Un gatet tricolor estirat sobre una tela grisa, mirant a la càmera, amb una joguina blava al costat.',
     ]);
   });
 

@@ -3,7 +3,7 @@
     class="collaborate__image"
     [src]="images.hero.src"
     [alt]="images.hero.alt"
-    sizes="(width >= 1100px) max(100vw, 1420px), max(100vw, 600px)"
+    sizes="(width >= 1100px) 100vw, max(100vw, 400px)"
     [widths]="images.hero.widths"
     [width]="images.hero.width"
     [height]="images.hero.height"
@@ -90,6 +90,7 @@
     <li class="volunteer__card">
       <app-responsive-image
         class="volunteer__photo media"
+        [style.object-position]="images.colonies.position"
         [src]="images.colonies.src"
         [alt]="images.colonies.alt"
         [sizes]="cardSizes"
@@ -121,6 +122,7 @@
     <li class="volunteer__card">
       <app-responsive-image
         class="volunteer__photo media"
+        [style.object-position]="images.foster.position"
         [src]="images.foster.src"
         [alt]="images.foster.alt"
         [sizes]="cardSizes"
@@ -136,7 +138,8 @@
     </li>
     <li class="volunteer__card">
       <app-responsive-image
-        class="volunteer__photo volunteer__photo--align-right media"
+        class="volunteer__photo media"
+        [style.object-position]="images.kittens.position"
         [src]="images.kittens.src"
         [alt]="images.kittens.alt"
         [sizes]="cardSizes"
@@ -168,6 +171,7 @@
   </div>
   <app-responsive-image
     class="membership__photo media"
+    [style.object-position]="images.membership.position"
     [src]="images.membership.src"
     [alt]="images.membership.alt"
     sizes="(width >= 1024px) 628px, calc(100vw - 48px)"
