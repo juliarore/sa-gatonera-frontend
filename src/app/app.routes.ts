@@ -60,12 +60,14 @@ export const routes: Routes = [
         title: "Condicions d'adopció | Sa Gatonera Blanes",
         data: { title: "Condicions d'adopció" },
         loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+          import('./views/public/adopt/conditions/conditions').then(
+            (m) => m.AdoptionConditionsPage,
+          ),
       },
       {
         path: 'collabora',
-        title: 'Col·labora | Sa Gatonera Blanes',
-        data: { title: 'Col·labora' },
+        title: 'Col·labora amb nosaltres | Sa Gatonera Blanes',
+        data: { title: 'Col·labora amb nosaltres' },
         loadComponent: () =>
           import('./views/public/collaborate/collaborate').then((m) => m.CollaboratePage),
       },
@@ -73,8 +75,7 @@ export const routes: Routes = [
         path: 'actualitat',
         title: 'Actualitat | Sa Gatonera Blanes',
         data: { title: 'Actualitat' },
-        loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+        loadComponent: () => import('./views/public/news/news').then((m) => m.NewsPage),
       },
       {
         path: 'sobre-nosaltres',

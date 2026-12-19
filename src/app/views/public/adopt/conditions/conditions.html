@@ -1,0 +1,177 @@
+<section class="conditions__header">
+  <app-responsive-image
+    class="conditions__image"
+    [src]="images.hero.src"
+    [alt]="images.hero.alt"
+    sizes="(width >= 1100px) max(100vw, 1420px), max(100vw, 600px)"
+    [widths]="images.hero.widths"
+    [width]="images.hero.width"
+    [height]="images.hero.height"
+    priority
+  />
+  <div class="conditions__intro">
+    <app-breadcrumb [items]="breadcrumb" />
+    <h1>Condicions d'adopció</h1>
+    <p>
+      Adoptar és assumir un compromís amb un animal que formarà part de la teva vida. T'expliquem
+      què cal tenir en compte abans de fer aquest pas.
+    </p>
+  </div>
+</section>
+
+<section class="aspects" aria-labelledby="aspects-title">
+  <div class="aspects__heading">
+    <h2 id="aspects-title">Aspectes importants abans d'adoptar</h2>
+    <p>
+      Volem assegurar-nos que cada gat trobi
+      <strong>una llar on pugui créixer i viure amb seguretat</strong>. Per això, abans de
+      formalitzar l'adopció, valorem les circumstàncies de cada família i les necessitats de
+      l'animal.
+    </p>
+  </div>
+
+  <ul class="aspects__grid" role="list">
+    <li class="aspects__card">
+      <div class="aspects__title">
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-house"></i></span>
+        <h3>Un entorn segur</h3>
+      </div>
+      <p>
+        És important
+        <strong>protegir les finestres, els balcons i altres espais exteriors</strong> per evitar
+        que el gat pugui escapar o patir una caiguda.
+      </p>
+    </li>
+    <li class="aspects__card">
+      <div class="aspects__title">
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+        <h3>Una decisió compartida</h3>
+      </div>
+      <p>
+        <strong>Tots els membres de la família han d'estar d'acord</strong> amb l'adopció. També
+        tenim en compte la presència d'infants i altres animals a la llar.
+      </p>
+    </li>
+    <li class="aspects__card">
+      <div class="aspects__title">
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+        <h3>Un compromís a llarg termini</h3>
+      </div>
+      <p>
+        Adoptar implica responsabilitzar-te de la seva cura i benestar
+        <strong>durant tota la seva vida</strong>, amb tot el que això comporta.
+      </p>
+    </li>
+    <li class="aspects__card">
+      <div class="aspects__title">
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
+        <h3>Atenció veterinària</h3>
+      </div>
+      <p>
+        Cal garantir les <strong>atencions veterinàries necessàries</strong>, incloses les vacunes,
+        la desparasitació i l'esterilització.
+      </p>
+    </li>
+  </ul>
+</section>
+
+<section class="included split" aria-labelledby="included-title">
+  <div class="split__content">
+    <h2 id="included-title">Què inclou l'adopció?</h2>
+    <p>
+      Totes les adopcions es formalitzen mitjançant un <strong>contracte responsable</strong> entre
+      la persona adoptant, Sa Gatonera i el centre veterinari col·laborador.
+    </p>
+    <p>
+      El contracte inclou les <strong>atencions veterinàries necessàries</strong> per garantir que
+      el gat marxi amb unes condicions de salut adequades:
+    </p>
+    <ul class="included__list" role="list">
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i>Revisió veterinària.</li>
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i>Desparasitació interna i externa.</li>
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i>Vacunació corresponent.</li>
+      <li>
+        <i class="fa-solid fa-check" aria-hidden="true"></i>Test de leucèmia i immunodeficiència
+        felina (FeLV i FIV).
+      </li>
+      <li>
+        <i class="fa-solid fa-check" aria-hidden="true"></i>Identificació mitjançant microxip i
+        cartilla sanitària.
+      </li>
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i>Esterilització.</li>
+    </ul>
+  </div>
+  <div class="included__aside">
+    <app-responsive-image
+      class="split__photo split__photo--fill media"
+      [style.object-position]="images.care.position"
+      [src]="images.care.src"
+      [alt]="images.care.alt"
+      [sizes]="photoSizes"
+      [widths]="images.care.widths"
+      [width]="images.care.width"
+      [height]="images.care.height"
+    />
+    <div class="included__note">
+      <p>
+        En els gatets que encara <strong>no tenen sis mesos</strong>, l'esterilització es programa
+        quan arriben a aquesta edat i se'n fa el seguiment veterinari corresponent.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cost split" aria-labelledby="cost-title">
+  <div class="split__content">
+    <h2 id="cost-title">Cost de l'adopció</h2>
+    <p>
+      L'aportació econòmica cobreix les despeses veterinàries associades a cada adopció i es destina
+      <strong>íntegrament al centre veterinari</strong>.
+      <strong>Sa Gatonera no es queda cap import.</strong>
+    </p>
+    <p>
+      El cost varia segons <strong>el sexe del gat i si ja està esterilitzat</strong>. En els gatets
+      més petits, també inclou el pagament anticipat de l'esterilització.
+    </p>
+    <p>
+      Pots consultar l'import corresponent a cada gat a la seva fitxa o
+      <a [routerLink]="links.contact">contactar amb nosaltres</a> si necessites més informació.
+    </p>
+    <a class="btn btn--primary" [routerLink]="links.catalog">Consulta els gats en adopció</a>
+  </div>
+  <app-responsive-image
+    class="split__photo split__photo--fill cost__photo media"
+    [style.object-position]="images.arrival.position"
+    [src]="images.arrival.src"
+    [alt]="images.arrival.alt"
+    [sizes]="photoSizes"
+    [widths]="images.arrival.widths"
+    [width]="images.arrival.width"
+    [height]="images.arrival.height"
+  />
+</section>
+
+<section class="follow-up split" aria-labelledby="follow-up-title">
+  <div class="split__content">
+    <h2 id="follow-up-title">Després de l'adopció, continuem al teu costat</h2>
+    <p>
+      Un cop formalitzada l'adopció, <strong>mantenim el contacte</strong> per saber com està el gat
+      i com evoluciona la seva adaptació. De tant en tant, et demanarem
+      <strong>fotografies i notícies</strong> per fer-ne el seguiment.
+    </p>
+    <p>
+      També podràs comptar amb nosaltres si tens qualsevol dubte o necessites orientació sobre algun
+      aspecte.
+    </p>
+  </div>
+  <app-responsive-image
+    class="split__photo split__photo--fill media"
+    [style.object-position]="images.followUp.position"
+    [src]="images.followUp.src"
+    [alt]="images.followUp.alt"
+    [sizes]="photoSizes"
+    [widths]="images.followUp.widths"
+    [width]="images.followUp.width"
+    [height]="images.followUp.height"
+  />
+</section>

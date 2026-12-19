@@ -1,0 +1,149 @@
+@use '../../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../../styles/abstracts/icon-heading';
+@use '../../../../../styles/abstracts/info-box';
+@use '../../../../../styles/abstracts/page-hero';
+@use '../../../../../styles/abstracts/section';
+
+:host {
+  display: block;
+}
+
+.conditions {
+  @include page-hero.page-hero($desktop-position: right top, $overlay-from: bp.$nav);
+
+  &__image {
+    @include page-hero.image-below-header(90% center);
+  }
+
+  &__intro {
+    @include bp.below-nav {
+      padding-bottom: var(--space-8);
+    }
+
+    @include bp.nav {
+      max-width: min(page-hero.$intro-max-width, 100% - 620px);
+    }
+  }
+}
+
+.aspects {
+  @include section.section;
+
+  display: grid;
+  gap: var(--space-10);
+  background-color: var(--color-surface-cream);
+
+  &__heading {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include bp.tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-10);
+    }
+  }
+
+  &__card {
+    @include info-box.info-box(var(--color-white));
+
+    gap: var(--space-4);
+
+    @include bp.tablet {
+      padding: var(--space-10);
+    }
+  }
+
+  &__title {
+    @include icon-heading.icon-title;
+  }
+}
+
+.icon {
+  @include icon-heading.icon-circle;
+}
+
+.split {
+  @include section.section-split(repeat(2, minmax(0, 1fr)));
+
+  &__photo {
+    aspect-ratio: 3 / 2;
+
+    @include bp.desktop {
+      &--fill {
+        align-self: stretch;
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+        contain: size;
+      }
+    }
+  }
+}
+
+.included {
+  @include bp.desktop {
+    align-items: stretch;
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.5625;
+
+    li {
+      display: flex;
+      gap: var(--space-3);
+    }
+
+    i {
+      color: var(--color-primary);
+      font-size: 1.25rem;
+      line-height: 1.5625rem;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  &__note {
+    @include info-box.info-box(var(--color-surface-cream));
+  }
+}
+
+.cost {
+  background-color: var(--color-surface-cream);
+
+  &__photo {
+    @include bp.desktop {
+      order: -1;
+    }
+  }
+
+  .btn {
+    @include bp.tablet {
+      align-self: flex-start;
+    }
+  }
+
+  p a {
+    color: var(--color-text-primary);
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
