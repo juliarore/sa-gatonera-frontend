@@ -8,13 +8,7 @@
 }
 
 .contact-page {
-  @include page-hero.page-hero(center 20%, center 22%);
-
-  &__image {
-    @include bp.ultrawide {
-      object-position: center 16%;
-    }
-  }
+  @include page-hero.page-hero(85% top, right top, bp.$nav);
 
   &__content {
     @include section.section;
