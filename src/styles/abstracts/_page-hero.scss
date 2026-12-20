@@ -45,7 +45,8 @@ $overlay-from: bp.$tablet-large;
 @mixin page-hero(
   $mobile-position: 70% top,
   $desktop-position: center top,
-  $stacked-background: null
+  $stacked-background: null,
+  $widescreen-position: null
 ) {
   &__header {
     @include overlay {
@@ -70,6 +71,12 @@ $overlay-from: bp.$tablet-large;
       inset: var(--header-height) 0 0;
       height: auto;
       object-position: $desktop-position;
+
+      @if $widescreen-position {
+        @include bp.widescreen {
+          object-position: $widescreen-position;
+        }
+      }
     }
   }
 

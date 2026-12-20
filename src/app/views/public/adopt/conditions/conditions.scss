@@ -10,7 +10,7 @@
 }
 
 .conditions {
-  @include page-hero.page-hero($desktop-position: right top);
+  @include page-hero.page-hero($desktop-position: right top, $widescreen-position: right 80%);
 
   @include page-hero.overlay {
     @include page-hero.edge-fade(30%);

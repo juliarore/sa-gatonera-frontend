@@ -9,7 +9,7 @@
 }
 
 .contact-page {
-  @include page-hero.page-hero(85% top, right top);
+  @include page-hero.page-hero(85% top, right top, $widescreen-position: right 60%);
 
   &__content {
     @include section.section;

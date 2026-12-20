@@ -8,7 +8,7 @@
 }
 
 .catalog {
-  @include page-hero.page-hero;
+  @include page-hero.page-hero($widescreen-position: center 16%);
 
   &__list {
     @include section.section;

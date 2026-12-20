@@ -10,7 +10,7 @@
 }
 
 .process {
-  @include page-hero.page-hero($desktop-position: right top);
+  @include page-hero.page-hero($desktop-position: right top, $widescreen-position: right 9%);
 
   &__image {
     @include page-hero.image-below-header(90% center);

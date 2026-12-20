@@ -7,6 +7,7 @@ $desktop: 1024px;
 $nav: 1100px;
 $wide: 1280px;
 $ultrawide: 1440px;
+$widescreen: 1600px;
 
 @mixin below-narrow {
   @media (width < #{$narrow}) {
@@ -94,6 +95,12 @@ $ultrawide: 1440px;
 
 @mixin ultrawide {
   @media (width >= #{$ultrawide}) {
+    @content;
+  }
+}
+
+@mixin widescreen {
+  @media (width >= #{$widescreen}) {
     @content;
   }
 }
