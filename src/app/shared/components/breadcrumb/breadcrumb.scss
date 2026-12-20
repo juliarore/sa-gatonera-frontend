@@ -1,3 +1,4 @@
+@use '../../../../styles/abstracts/link';
 :host {
   display: block;
 }
@@ -31,6 +32,7 @@
 
     &:hover {
       text-decoration: underline;
+      @include link.underline;
     }
 
     &:focus-visible {

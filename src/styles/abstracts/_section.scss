@@ -12,6 +12,20 @@
   }
 }
 
+@mixin bottom-divider {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: var(--public-inline);
+    bottom: 0;
+    left: var(--public-inline);
+    height: 1px;
+    background-color: var(--color-border-cream);
+  }
+}
+
 @mixin section-split($columns) {
   @include section;
 

@@ -12,7 +12,6 @@
   @include page-hero.page-hero(
     $mobile-position: right 12%,
     $desktop-position: right 12%,
-    $overlay-from: bp.$nav,
     $stacked-background: var(--color-surface-cream)
   );
 
@@ -20,18 +19,8 @@
     @include page-hero.image-below-header;
   }
 
-  @include bp.nav {
-    &__header::after {
-      content: '';
-      position: absolute;
-      inset: 0 30% 0 0;
-      background: var(--public-edge-fade);
-      transform: scaleX(-1);
-    }
-
-    &__intro {
-      z-index: 1;
-    }
+  @include page-hero.overlay {
+    @include page-hero.edge-fade(30%);
   }
 }
 

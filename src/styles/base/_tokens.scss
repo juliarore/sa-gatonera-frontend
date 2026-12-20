@@ -1,8 +1,10 @@
 @use '../abstracts/breakpoints' as bp;
+@use '../abstracts/page-hero';
 
 :root {
   --color-primary: #f0ab6a;
   --color-primary-hover: #f3bb86;
+  --color-link-hover: var(--color-accent-turquoise-strong);
   --color-surface-cream: #fcf5ed;
   --color-surface-cream-strong: #f7efe6;
   --color-surface-gray: #efedeb;
@@ -14,6 +16,7 @@
   --color-text-primary: #29201b;
   --color-text-muted: #69635f;
   --color-white: #ffffff;
+  --color-shadow: #5c381e;
   --color-border: #e5e4e4;
   --color-border-cream: #e8d7c7;
   --color-border-input: #857c75;
@@ -64,3 +67,5 @@
     --header-logo-height: 64px;
   }
 }
+
+@include page-hero.tablet-tokens;

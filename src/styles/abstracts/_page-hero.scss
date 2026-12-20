@@ -1,20 +1,59 @@
 @use 'breakpoints' as bp;
 
 $intro-max-width: 426px;
+$tablet-description-max-width: 280px;
+$tablet-fade-end: 15%;
+$overlay-from: bp.$tablet-large;
+
+@mixin stacked {
+  @media (width < #{$overlay-from}) {
+    @content;
+  }
+}
+
+@mixin overlay {
+  @media (width >= #{$overlay-from}) {
+    @content;
+  }
+}
+
+@mixin tablet-range {
+  @media (#{$overlay-from} <= width < #{bp.$nav}) {
+    @content;
+  }
+}
+
+@mixin tablet-tokens {
+  @include tablet-range {
+    :root {
+      --hero-fade-end: #{$tablet-fade-end};
+      --hero-description-max-width: #{$tablet-description-max-width};
+    }
+  }
+}
+
+@mixin edge-fade($end: 50%) {
+  &__header::after {
+    content: '';
+    position: absolute;
+    inset: 0 var(--hero-fade-end, $end) 0 0;
+    background: var(--public-edge-fade);
+    transform: scaleX(-1);
+  }
+}
 
 @mixin page-hero(
   $mobile-position: 70% top,
   $desktop-position: center top,
-  $overlay-from: bp.$desktop,
   $stacked-background: null
 ) {
   &__header {
-    @media (width >= #{$overlay-from}) {
+    @include overlay {
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 550px;
+      min-height: clamp(470px, 40vw + 110px, 550px);
       margin-top: calc(-1 * var(--header-height));
       padding: var(--header-height) var(--public-inline) 0;
       overflow: hidden;
@@ -26,9 +65,9 @@ $intro-max-width: 426px;
     object-fit: cover;
     object-position: $mobile-position;
 
-    @media (width >= #{$overlay-from}) {
+    @include overlay {
       position: absolute;
-      inset: 0;
+      inset: var(--header-height) 0 0;
       height: auto;
       object-position: $desktop-position;
     }
@@ -41,14 +80,15 @@ $intro-max-width: 426px;
     padding: var(--space-8) var(--public-inline) 0;
 
     @if $stacked-background {
-      @media (width < #{$overlay-from}) {
+      @include stacked {
         padding-bottom: var(--space-10);
         background-color: $stacked-background;
       }
     }
 
-    @media (width >= #{$overlay-from}) {
+    @include overlay {
       position: relative;
+      z-index: 1;
       gap: var(--space-6);
       max-width: $intro-max-width;
       padding: 0;
@@ -56,20 +96,26 @@ $intro-max-width: 426px;
       h1 {
         margin-bottom: var(--space-2);
       }
+
+      p {
+        max-width: var(--hero-description-max-width, none);
+      }
     }
   }
 }
 
-@mixin image-below-header($below-nav-position: null) {
-  @include bp.below-nav {
+@mixin intro-beside-image($reserved) {
+  @include bp.nav {
+    max-width: min($intro-max-width, 100% - $reserved);
+  }
+}
+
+@mixin image-below-header($stacked-position: null) {
+  @include stacked {
     height: max(200px, 100vw / 3);
 
-    @if $below-nav-position {
-      object-position: $below-nav-position;
+    @if $stacked-position {
+      object-position: $stacked-position;
     }
-  }
-
-  @include bp.nav {
-    top: var(--header-height);
   }
 }

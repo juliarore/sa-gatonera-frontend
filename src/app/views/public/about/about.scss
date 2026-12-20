@@ -1,5 +1,6 @@
 @use '../../../../styles/abstracts/breakpoints' as bp;
 @use '../../../../styles/abstracts/info-box';
+@use '../../../../styles/abstracts/link';
 @use '../../../../styles/abstracts/page-hero';
 @use '../../../../styles/abstracts/section';
 
@@ -8,20 +9,18 @@
 }
 
 .about {
-  @include page-hero.page-hero($desktop-position: right top, $overlay-from: bp.$nav);
+  @include page-hero.page-hero($desktop-position: right top);
 
   &__image {
     @include page-hero.image-below-header(90% center);
   }
 
   &__intro {
-    @include bp.below-nav {
+    @include page-hero.stacked {
       padding-bottom: var(--space-8);
     }
 
-    @include bp.nav {
-      max-width: min(page-hero.$intro-max-width, 100% - 592px);
-    }
+    @include page-hero.intro-beside-image(592px);
   }
 }
 
@@ -59,11 +58,7 @@
     @include info-box.info-box(var(--color-surface-cream));
 
     a {
-      color: var(--color-text-primary);
-
-      &:hover {
-        text-decoration-thickness: 2px;
-      }
+      @include link.text-link;
     }
   }
 

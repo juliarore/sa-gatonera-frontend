@@ -1,4 +1,5 @@
 @use 'controls';
+@use 'link';
 @use 'breakpoints' as bp;
 
 @mixin icon-button {
@@ -273,6 +274,7 @@
   &:hover .back-link__text,
   &:focus-visible .back-link__text {
     text-decoration: underline;
+    @include link.underline;
   }
 }
 
@@ -509,6 +511,7 @@
   &:hover,
   &:focus-visible {
     text-decoration: underline;
+    @include link.underline;
   }
 }
 

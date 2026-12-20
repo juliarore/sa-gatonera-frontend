@@ -1,3 +1,4 @@
+@use '../abstracts/link';
 @use '../abstracts/breakpoints' as bp;
 
 .btn {
@@ -89,5 +90,6 @@
   color: var(--color-text-primary);
   font: inherit;
   text-decoration: underline;
+  @include link.underline;
   cursor: pointer;
 }

@@ -33,8 +33,7 @@ h1 {
   }
 
   h2 {
-    font-size: 1.75rem;
-    line-height: 1.125;
+    @include typography.heading-2;
   }
 
   h3 {
@@ -48,10 +47,6 @@ h1 {
   @include bp.desktop {
     h1 {
       font-size: 2.5rem;
-    }
-
-    h2 {
-      font-size: 2rem;
     }
   }
 }

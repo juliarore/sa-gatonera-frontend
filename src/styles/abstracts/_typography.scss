@@ -2,6 +2,17 @@
 
 $heading-3-desktop-size: 1.5rem;
 
+@mixin heading-2 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.125;
+
+  @include bp.desktop {
+    font-size: 2rem;
+  }
+}
+
 @mixin heading-3 {
   font-family: var(--font-body);
   font-size: 1.25rem;

@@ -1,0 +1,24 @@
+$underline-thickness: 1px;
+$underline-offset: 2px;
+
+@mixin underline {
+  text-decoration-thickness: $underline-thickness;
+  text-underline-offset: $underline-offset;
+}
+
+@mixin color-transition {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0.15s ease;
+  }
+}
+
+@mixin text-link {
+  color: var(--color-text-primary);
+  @include underline;
+
+  @include color-transition;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--color-link-hover);
+  }
+}
