@@ -1,0 +1,10 @@
+@mixin bullet-list {
+  margin: 0;
+  padding-left: var(--space-6);
+  line-height: 1.5625;
+
+  li::marker {
+    color: var(--color-primary);
+    font-size: 1.25em;
+  }
+}

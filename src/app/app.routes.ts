@@ -95,16 +95,14 @@ export const routes: Routes = [
       {
         path: 'avis-legal',
         title: 'Avís legal | Sa Gatonera Blanes',
-        data: { title: 'Avís legal' },
         loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+          import('./views/public/legal-notice/legal-notice').then((m) => m.LegalNotice),
       },
       {
         path: 'politica-privacitat',
         title: 'Política de privacitat | Sa Gatonera Blanes',
-        data: { title: 'Política de privacitat' },
         loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+          import('./views/public/privacy-policy/privacy-policy').then((m) => m.PrivacyPolicy),
       },
       {
         matcher: publicNotFoundMatcher,

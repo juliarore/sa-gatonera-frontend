@@ -1,0 +1,59 @@
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/bullet-list';
+@use '../abstracts/link';
+@use '../abstracts/typography';
+
+.legal-text {
+  --legal-section-gap: var(--space-10);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--legal-section-gap);
+  max-width: 720px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+
+  @include bp.desktop {
+    --legal-section-gap: 50px;
+  }
+
+  section,
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  ul {
+    @include bullet-list.bullet-list;
+  }
+
+  a {
+    @include link.text-link;
+  }
+}
+
+.public__main .legal-text {
+  h2 {
+    font-size: typography.$heading-3-desktop-size;
+
+    @include bp.desktop {
+      font-size: typography.$heading-2-size;
+    }
+  }
+
+  h3 {
+    font-size: 1.125rem;
+
+    @include bp.desktop {
+      font-size: 1.25rem;
+    }
+  }
+}

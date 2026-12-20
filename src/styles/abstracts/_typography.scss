@@ -1,10 +1,11 @@
 @use 'breakpoints' as bp;
 
+$heading-2-size: 1.75rem;
 $heading-3-desktop-size: 1.5rem;
 
 @mixin heading-2 {
   font-family: var(--font-heading);
-  font-size: 1.75rem;
+  font-size: $heading-2-size;
   font-weight: 500;
   line-height: 1.125;
 

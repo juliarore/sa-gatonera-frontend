@@ -1,0 +1,29 @@
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/section';
+
+:host {
+  display: block;
+}
+
+.legal-page {
+  &__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 120px;
+    padding: 0 var(--public-inline);
+    background-color: var(--color-surface-cream);
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    @include bp.desktop {
+      min-height: 200px;
+    }
+  }
+
+  &__body {
+    @include section.section;
+
+    background-color: var(--color-white);
+  }
+}
