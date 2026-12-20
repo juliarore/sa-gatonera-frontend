@@ -12,19 +12,17 @@ $answers-width: 600px;
 }
 
 .questionnaire {
-  @include page-hero.page-hero(70% 55%, center 38%);
+  @include page-hero.page-hero(92% 55%, 90% 38%);
 
-  @include bp.desktop {
-    &__header::after {
-      content: '';
-      position: absolute;
-      inset: 0 50% 0 0;
-      background: var(--public-edge-fade);
-      transform: scaleX(-1);
-    }
+  @include page-hero.overlay {
+    @include page-hero.edge-fade(50%);
 
     &__intro {
-      z-index: 1;
+      max-width: 340px;
+
+      p {
+        max-width: 300px;
+      }
     }
   }
 
