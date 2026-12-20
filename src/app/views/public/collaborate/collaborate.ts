@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink, Scroll } from '@angular/router';
 import { filter } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
 import { CONTACT_FORM_ANCHOR, CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { COLLABORATE_CONTACT_PARAMS, COLLABORATE_IMAGES } from './collaborate.constants';
+import { setPageDescription } from '../../../shared/seo/page-description';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
@@ -33,9 +33,7 @@ export class CollaboratePage {
   protected readonly contactFragment = CONTACT_FORM_ANCHOR;
 
   constructor() {
-    const meta = inject(Meta);
-    meta.updateTag({ name: 'description', content: DESCRIPTION });
-    inject(DestroyRef).onDestroy(() => meta.removeTag("name='description'"));
+    setPageDescription(DESCRIPTION);
 
     inject(Router)
       .events.pipe(

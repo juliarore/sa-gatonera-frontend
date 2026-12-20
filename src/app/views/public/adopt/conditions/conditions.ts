@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
@@ -9,6 +8,7 @@ import {
   CONDITIONS_LINKS,
   CONDITIONS_PHOTO_SIZES,
 } from './conditions.constants';
+import { setPageDescription } from '../../../../shared/seo/page-description';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
@@ -32,8 +32,6 @@ export class AdoptionConditionsPage {
   protected readonly photoSizes = CONDITIONS_PHOTO_SIZES;
 
   constructor() {
-    const meta = inject(Meta);
-    meta.updateTag({ name: 'description', content: DESCRIPTION });
-    inject(DestroyRef).onDestroy(() => meta.removeTag("name='description'"));
+    setPageDescription(DESCRIPTION);
   }
 }

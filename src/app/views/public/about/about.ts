@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
@@ -8,6 +7,7 @@ import { ABOUT_IMAGES, ABOUT_LINKS } from './about.constants';
 import { CareAreas } from './care-areas/care-areas';
 import { ColonyStats } from './colony-stats/colony-stats';
 import { DocumentaryVideo } from './documentary-video/documentary-video';
+import { setPageDescription } from '../../../shared/seo/page-description';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
@@ -30,8 +30,6 @@ export class AboutPage {
   protected readonly links = ABOUT_LINKS;
 
   constructor() {
-    const meta = inject(Meta);
-    meta.updateTag({ name: 'description', content: DESCRIPTION });
-    inject(DestroyRef).onDestroy(() => meta.removeTag("name='description'"));
+    setPageDescription(DESCRIPTION);
   }
 }

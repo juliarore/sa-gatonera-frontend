@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { setPageDescription } from '../../../shared/seo/page-description';
 
 const DESCRIPTION = "Novetats i notícies de Sa Gatonera, l'associació de gats de Blanes.";
 
@@ -11,8 +11,6 @@ const DESCRIPTION = "Novetats i notícies de Sa Gatonera, l'associació de gats 
 })
 export class NewsPage {
   constructor() {
-    const meta = inject(Meta);
-    meta.updateTag({ name: 'description', content: DESCRIPTION });
-    inject(DestroyRef).onDestroy(() => meta.removeTag("name='description'"));
+    setPageDescription(DESCRIPTION);
   }
 }
