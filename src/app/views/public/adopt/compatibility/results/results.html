@@ -1,4 +1,4 @@
-<div class="results">
+<div class="results section-divider">
   <h1 class="results__title" #heading>{{ title() }}</h1>
 
   @if (failed()) {
@@ -108,6 +108,6 @@
 <ng-template #repeatLink>
   <a class="results__repeat link-button" [routerLink]="questionnairePath" (click)="restart()">
     <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-    Repetir el qüestionari
+    <span class="back-link__text">Repetir el qüestionari</span>
   </a>
 </ng-template>
