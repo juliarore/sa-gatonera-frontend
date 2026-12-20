@@ -1,9 +1,18 @@
-import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  booleanAttribute,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CatCard } from '../../../../shared/components/cat-card/cat-card';
-import { toCatCardImage } from '../../../../shared/cats/cat-card-image';
-import { PublicCat, PublicCatsService } from '../../../../shared/cats/public-cats.service';
-import { CATALOG_PATH } from '../../../../shared/navigation/routes';
+import { CatCard } from '../cat-card/cat-card';
+import { toCatCardImage } from '../../cats/cat-card-image';
+import { PublicCat, PublicCatsService } from '../../cats/public-cats.service';
+import { CATALOG_PATH } from '../../navigation/routes';
 
 type LoadState = 'loading' | 'ready' | 'hidden';
 
@@ -14,6 +23,8 @@ type LoadState = 'loading' | 'ready' | 'hidden';
   styleUrl: './featured-cats.scss',
 })
 export class FeaturedCats {
+  readonly divider = input(false, { transform: booleanAttribute });
+
   private readonly publicCats = inject(PublicCatsService);
   private readonly destroyRef = inject(DestroyRef);
 

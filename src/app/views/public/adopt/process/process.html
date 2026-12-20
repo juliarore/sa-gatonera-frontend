@@ -1,0 +1,77 @@
+<section class="process__header">
+  <app-responsive-image
+    class="process__image"
+    [src]="images.hero.src"
+    [alt]="images.hero.alt"
+    sizes="(width >= 1100px) max(100vw, 1420px), max(100vw, 600px)"
+    [widths]="images.hero.widths"
+    [width]="images.hero.width"
+    [height]="images.hero.height"
+    priority
+  />
+  <div class="process__intro">
+    <app-breadcrumb [items]="breadcrumb" />
+    <h1>Procés d'adopció</h1>
+    <p>
+      Adoptar és una decisió important. T'expliquem com funciona el procés, des del primer contacte
+      fins a la formalització de l'adopció.
+    </p>
+  </div>
+</section>
+
+<section class="steps">
+  <ol class="steps__list" aria-label="Passos del procés d'adopció">
+    <li class="steps__item">
+      <span class="steps__number" aria-hidden="true"></span>
+      <div class="steps__body">
+        <h2 class="steps__title">Consulta els gats en adopció</h2>
+        <p>
+          Descobreix els <a [routerLink]="links.catalog">gats que busquen una família</a> i coneix
+          la història, la personalitat i les necessitats de cadascun.
+        </p>
+      </div>
+    </li>
+    <li class="steps__item">
+      <span class="steps__number" aria-hidden="true"></span>
+      <div class="steps__body">
+        <h2 class="steps__title">Posa't en contacte amb nosaltres</h2>
+        <p>
+          Si t'interessa algun dels nostres gats, omple el formulari que trobaràs a la seva fitxa o
+          escriu-nos directament a <a [href]="links.email">{{ email }}</a> per iniciar el procés.
+        </p>
+      </div>
+    </li>
+    <li class="steps__item">
+      <span class="steps__number" aria-hidden="true"></span>
+      <div class="steps__body">
+        <h2 class="steps__title">Valorem la compatibilitat</h2>
+        <p>
+          Contactem amb tu per conèixer millor el teu entorn, les teves circumstàncies i les teves
+          expectatives, i valorar si encaixen amb les necessitats del gat.
+        </p>
+      </div>
+    </li>
+    <li class="steps__item">
+      <span class="steps__number" aria-hidden="true"></span>
+      <div class="steps__body">
+        <h2 class="steps__title">Coneix el gat</h2>
+        <p>
+          Coordinem una trobada amb la família d'acollida perquè puguis conèixer el gat en persona.
+        </p>
+      </div>
+    </li>
+    <li class="steps__item">
+      <span class="steps__number" aria-hidden="true"></span>
+      <div class="steps__body">
+        <h2 class="steps__title">Formalitzem l'adopció</h2>
+        <p>
+          Si tot encaixa, acordem com fer el pas següent. Podem formalitzar directament l'adopció o
+          començar amb un <strong>període d'acollida preadoptiva</strong> per facilitar l'adaptació.
+          Finalment, formalitzem l'adopció mitjançant un <strong>contracte responsable</strong>.
+        </p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<app-featured-cats divider />

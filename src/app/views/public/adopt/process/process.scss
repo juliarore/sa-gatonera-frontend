@@ -1,0 +1,95 @@
+@use '../../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../../styles/abstracts/icon-heading';
+@use '../../../../../styles/abstracts/link';
+@use '../../../../../styles/abstracts/page-hero';
+@use '../../../../../styles/abstracts/section';
+@use '../../../../../styles/abstracts/typography';
+
+:host {
+  display: block;
+}
+
+.process {
+  @include page-hero.page-hero($desktop-position: right top);
+
+  &__image {
+    @include page-hero.image-below-header(90% center);
+  }
+
+  &__intro {
+    @include page-hero.intro-beside-image(620px);
+  }
+}
+
+.steps {
+  @include section.section;
+
+  background-color: var(--color-white);
+
+  &__list {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding-bottom: var(--space-10);
+    counter-increment: step;
+
+    @include bp.tablet {
+      padding-bottom: 56px;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 52px;
+      bottom: var(--space-2);
+      left: 21px;
+      width: 2px;
+      background-color: var(--color-primary);
+    }
+  }
+
+  &__number {
+    @include icon-heading.icon-circle;
+
+    color: var(--color-text-primary);
+    font-size: 1.625rem;
+    font-family: var(--font-heading);
+    font-variant-numeric: lining-nums;
+    font-weight: 500;
+    line-height: 1;
+
+    &::before {
+      content: counter(step);
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  &__title {
+    @include typography.heading-3;
+
+    padding-top: calc((44px - 1lh) / 2);
+  }
+
+  a {
+    @include link.text-link;
+
+    overflow-wrap: anywhere;
+  }
+}

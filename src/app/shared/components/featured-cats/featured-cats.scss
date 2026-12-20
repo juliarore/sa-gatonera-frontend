@@ -1,5 +1,5 @@
-@use '../../../../../styles/abstracts/breakpoints' as bp;
-@use '../../../../../styles/abstracts/section' as section;
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/section' as section;
 
 :host {
   display: block;
@@ -9,6 +9,10 @@
   @include section.section;
 
   background-color: var(--color-surface-cream);
+
+  &--divider {
+    @include section.bottom-divider;
+  }
 
   &__content {
     display: flex;

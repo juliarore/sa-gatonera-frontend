@@ -1,5 +1,9 @@
 @if (state() !== 'hidden') {
-  <div class="featured" [attr.aria-busy]="state() === 'loading'">
+  <div
+    class="featured"
+    [class.featured--divider]="divider()"
+    [attr.aria-busy]="state() === 'loading'"
+  >
     @if (state() === 'ready') {
       <section class="featured__content" aria-labelledby="featured-title">
         <div class="featured__text">
