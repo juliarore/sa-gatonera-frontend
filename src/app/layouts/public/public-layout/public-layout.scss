@@ -22,5 +22,10 @@
 
   &__main {
     flex: 1;
+
+    &:has(> app-not-found-page) {
+      display: flex;
+      flex-direction: column;
+    }
   }
 }

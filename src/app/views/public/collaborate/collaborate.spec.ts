@@ -47,7 +47,7 @@ describe('CollaboratePage', () => {
     ).filter((fragment) => !!fragment);
 
     expect(ids).toEqual(['donacions', 'voluntariat', 'socis']);
-    expect(menuFragments).toEqual(ids);
+    expect(menuFragments).toEqual(ids.slice(1));
     expect(COLLABORATE_OPTIONS.map((option) => option.id)).toEqual(ids);
     for (const section of sections) {
       const label = section.getAttribute('aria-labelledby');

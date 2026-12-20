@@ -1,10 +1,13 @@
-import { Routes } from '@angular/router';
+import { Routes, UrlMatcher } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, ownAccountGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
 import { ADMIN_PROFILE_PATH } from './shared/navigation/routes';
 import { ADMIN_LABELS } from './shared/navigation/admin-menu';
 import { resultsGuard } from './views/public/adopt/compatibility/results.guard';
 const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
+
+const publicNotFoundMatcher: UrlMatcher = (segments) =>
+  segments[0]?.path === 'admin' ? null : { consumed: segments };
 
 const loadUserForm = () => import('./views/admin/user-form/user-form').then((m) => m.UserForm);
 
@@ -53,7 +56,7 @@ export const routes: Routes = [
         title: "Procés d'adopció | Sa Gatonera Blanes",
         data: { title: "Procés d'adopció" },
         loadComponent: () =>
-          import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+          import('./views/public/adopt/process/process').then((m) => m.AdoptionProcessPage),
       },
       {
         path: 'adopta/condicions-adopcio',
@@ -65,7 +68,7 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'collabora',
+        path: 'colabora',
         title: 'Col·labora amb nosaltres | Sa Gatonera Blanes',
         data: { title: 'Col·labora amb nosaltres' },
         loadComponent: () =>
@@ -102,6 +105,12 @@ export const routes: Routes = [
         data: { title: 'Política de privacitat' },
         loadComponent: () =>
           import('./views/public/simple-page/simple-page').then((m) => m.SimplePage),
+      },
+      {
+        matcher: publicNotFoundMatcher,
+        title: 'Pàgina no trobada | Sa Gatonera Blanes',
+        loadComponent: () =>
+          import('./views/public/not-found/not-found').then((m) => m.NotFoundPage),
       },
     ],
   },

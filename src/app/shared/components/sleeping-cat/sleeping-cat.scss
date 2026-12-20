@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  color: var(--color-text-primary);
+  line-height: 0;
+  pointer-events: none;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+#cat {
+  fill: currentColor;
+}
+
+#ear,
+#zzz {
+  fill: var(--color-primary);
+}

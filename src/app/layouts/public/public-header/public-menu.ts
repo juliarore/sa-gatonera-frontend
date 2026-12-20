@@ -11,7 +11,7 @@ import {
   NEWS_PATH,
 } from '../../../shared/navigation/routes';
 
-export interface MenuSingleItem extends MenuLink {
+interface MenuSingleItem extends MenuLink {
   kind: 'link';
 }
 
@@ -22,7 +22,7 @@ export interface MenuGroupItem {
   links: MenuLink[];
 }
 
-export type MenuItem = MenuSingleItem | MenuGroupItem;
+type MenuItem = MenuSingleItem | MenuGroupItem;
 
 export const MENU_ITEMS: readonly MenuItem[] = [
   { kind: 'link', label: 'Inici', path: HOME_PATH },
@@ -42,7 +42,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     key: 'collaborate',
     label: 'Col·labora',
     links: [
-      { label: 'Donacions', path: COLLABORATE_PATH, fragment: 'donacions' },
+      { label: 'Donacions', path: COLLABORATE_PATH },
       { label: 'Voluntariat', path: COLLABORATE_PATH, fragment: 'voluntariat' },
       { label: 'Fes-te soci/sòcia', path: COLLABORATE_PATH, fragment: 'socis' },
     ],

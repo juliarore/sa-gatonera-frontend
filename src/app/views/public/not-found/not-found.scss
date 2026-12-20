@@ -1,0 +1,61 @@
+@use '../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../styles/abstracts/typography';
+
+:host {
+  --code-size: clamp(6rem, 2.5rem + 12vw, 11.25rem);
+  --cat-height: calc(var(--code-size) * 0.7281);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--public-inline) calc(var(--space-10) + var(--cat-height) / 2);
+  text-align: center;
+
+  @include bp.desktop {
+    gap: 48px;
+    padding-block: 56px calc(56px + var(--cat-height) / 2);
+  }
+
+  h1 {
+    @include typography.heading-2;
+  }
+
+  h1,
+  p {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.not-found__code {
+  --cat-width: 0.4633em;
+  --cat-lift: 0.007em;
+
+  font-size: var(--code-size);
+}
+
+app-sleeping-cat {
+  position: relative;
+  width: var(--cat-width);
+  margin: 0 auto var(--cat-lift);
+}
+
+.not-found__digits {
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.not-found__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+
+  @include bp.desktop {
+    gap: var(--space-8);
+  }
+}
