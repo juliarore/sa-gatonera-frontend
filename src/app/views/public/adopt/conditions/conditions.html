@@ -9,7 +9,7 @@
     [height]="images.hero.height"
     priority
   />
-  <div class="conditions__intro">
+  <div class="conditions__intro hero-intro">
     <app-breadcrumb [items]="breadcrumb" />
     <h1>Condicions d'adopció</h1>
     <p>
@@ -31,7 +31,7 @@
   </div>
 
   <ul class="aspects__grid" role="list">
-    <li class="aspects__card">
+    <li class="aspects__card" appFadeIn>
       <div class="aspects__title">
         <span class="icon" aria-hidden="true"><i class="fa-solid fa-house"></i></span>
         <h3>Un entorn segur</h3>
@@ -42,7 +42,7 @@
         que el gat pugui escapar o patir una caiguda.
       </p>
     </li>
-    <li class="aspects__card">
+    <li class="aspects__card" appFadeIn>
       <div class="aspects__title">
         <span class="icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
         <h3>Una decisió compartida</h3>
@@ -52,7 +52,7 @@
         tenim en compte la presència d'infants i altres animals a la llar.
       </p>
     </li>
-    <li class="aspects__card">
+    <li class="aspects__card" appFadeIn>
       <div class="aspects__title">
         <span class="icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
         <h3>Un compromís a llarg termini</h3>
@@ -62,7 +62,7 @@
         <strong>durant tota la seva vida</strong>, amb tot el que això comporta.
       </p>
     </li>
-    <li class="aspects__card">
+    <li class="aspects__card" appFadeIn>
       <div class="aspects__title">
         <span class="icon" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
         <h3>Atenció veterinària</h3>

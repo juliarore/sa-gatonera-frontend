@@ -9,7 +9,7 @@
     [height]="images.hero.height"
     priority
   />
-  <div class="collaborate__intro">
+  <div class="collaborate__intro hero-intro">
     <app-breadcrumb [items]="breadcrumb" />
     <h1>Col·labora amb nosaltres</h1>
     <p>
@@ -29,7 +29,7 @@
   </div>
 
   <div class="donations__boxes">
-    <div class="donations__box">
+    <div class="donations__box" appFadeIn>
       <div class="donations__title">
         <span class="donations__icon" aria-hidden="true"
           ><i class="fa-solid fa-euro-sign"></i
@@ -49,7 +49,7 @@
       >
     </div>
 
-    <div class="donations__box">
+    <div class="donations__box" appFadeIn>
       <div class="donations__title">
         <span class="donations__icon" aria-hidden="true"><i class="fa-solid fa-box-open"></i></span>
         <h3>Donacions materials</h3>
@@ -87,7 +87,7 @@
   </div>
 
   <ul class="volunteer__grid" role="list">
-    <li class="volunteer__card">
+    <li class="volunteer__card" appFadeIn>
       <app-responsive-image
         class="volunteer__photo media"
         [style.object-position]="images.colonies.position"
@@ -103,7 +103,7 @@
         Ajuda'ns a alimentar i supervisar les colònies felines per vetllar pel benestar dels gats.
       </p>
     </li>
-    <li class="volunteer__card">
+    <li class="volunteer__card" appFadeIn>
       <app-responsive-image
         class="volunteer__photo media"
         [src]="images.rescue.src"
@@ -119,7 +119,7 @@
         d'abandonament, malaltia o risc.
       </p>
     </li>
-    <li class="volunteer__card">
+    <li class="volunteer__card" appFadeIn>
       <app-responsive-image
         class="volunteer__photo media"
         [style.object-position]="images.foster.position"
@@ -136,7 +136,7 @@
         espera trobar una família.
       </p>
     </li>
-    <li class="volunteer__card">
+    <li class="volunteer__card" appFadeIn>
       <app-responsive-image
         class="volunteer__photo media"
         [style.object-position]="images.kittens.position"

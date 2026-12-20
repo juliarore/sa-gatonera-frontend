@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COLLABORATE_OPTIONS } from '../../../../shared/collaborate/collaborate-options';
 import { COLLABORATE_PATH } from '../../../../shared/navigation/routes';
+import { FadeIn } from '../../../../shared/motion/fade-in';
 
 @Component({
-  imports: [RouterLink],
+  imports: [FadeIn, RouterLink],
   selector: 'app-home-collaborate',
   templateUrl: './home-collaborate.html',
   styleUrl: './home-collaborate.scss',

@@ -9,7 +9,7 @@
     [height]="images.hero.height"
     priority
   />
-  <div class="process__intro">
+  <div class="process__intro hero-intro">
     <app-breadcrumb [items]="breadcrumb" />
     <h1>Procés d'adopció</h1>
     <p>
@@ -21,7 +21,7 @@
 
 <section class="steps">
   <ol class="steps__list" aria-label="Passos del procés d'adopció">
-    <li class="steps__item">
+    <li class="steps__item" appFadeIn>
       <span class="steps__number" aria-hidden="true"></span>
       <div class="steps__body">
         <h2 class="steps__title">Consulta els gats en adopció</h2>
@@ -31,17 +31,18 @@
         </p>
       </div>
     </li>
-    <li class="steps__item">
+    <li class="steps__item" appFadeIn>
       <span class="steps__number" aria-hidden="true"></span>
       <div class="steps__body">
         <h2 class="steps__title">Posa't en contacte amb nosaltres</h2>
         <p>
-          Si t'interessa algun dels nostres gats, omple el formulari que trobaràs a la seva fitxa o
-          escriu-nos directament a <a [href]="links.email">{{ email }}</a> per iniciar el procés.
+          Si t'interessa algun dels nostres gats, <strong>omple el formulari</strong> que trobaràs a
+          la seva fitxa o escriu-nos directament a <a [href]="links.email">{{ email }}</a> per
+          iniciar el procés.
         </p>
       </div>
     </li>
-    <li class="steps__item">
+    <li class="steps__item" appFadeIn>
       <span class="steps__number" aria-hidden="true"></span>
       <div class="steps__body">
         <h2 class="steps__title">Valorem la compatibilitat</h2>
@@ -51,7 +52,7 @@
         </p>
       </div>
     </li>
-    <li class="steps__item">
+    <li class="steps__item" appFadeIn>
       <span class="steps__number" aria-hidden="true"></span>
       <div class="steps__body">
         <h2 class="steps__title">Coneix el gat</h2>
@@ -60,7 +61,7 @@
         </p>
       </div>
     </li>
-    <li class="steps__item">
+    <li class="steps__item" appFadeIn>
       <span class="steps__number" aria-hidden="true"></span>
       <div class="steps__body">
         <h2 class="steps__title">Formalitzem l'adopció</h2>

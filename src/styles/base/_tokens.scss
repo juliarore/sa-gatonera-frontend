@@ -46,6 +46,12 @@
   --cat-card-min-height: 508px;
   --tag-height: 28px;
 
+  --motion-base: 300ms;
+  --motion-slow: 500ms;
+  --ease-fade: ease-in-out;
+  --fade-in-start: 50ms;
+  --fade-in-step: 110ms;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

@@ -5,6 +5,7 @@ import { filter } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
 import { CONTACT_FORM_ANCHOR, CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
+import { FadeIn } from '../../../shared/motion/fade-in';
 import { COLLABORATE_CONTACT_PARAMS, COLLABORATE_IMAGES } from './collaborate.constants';
 import { setPageDescription } from '../../../shared/seo/page-description';
 
@@ -18,7 +19,7 @@ const DESCRIPTION =
 
 @Component({
   selector: 'app-collaborate-page',
-  imports: [Breadcrumb, ResponsiveImage, RouterLink],
+  imports: [Breadcrumb, FadeIn, ResponsiveImage, RouterLink],
   templateUrl: './collaborate.html',
   styleUrl: './collaborate.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

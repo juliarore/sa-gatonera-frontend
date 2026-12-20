@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadcrumb/breadcrumb';
 import { FeaturedCats } from '../../../../shared/components/featured-cats/featured-cats';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
+import { FadeIn } from '../../../../shared/motion/fade-in';
 import { HOME_PATH } from '../../../../shared/navigation/routes';
 import { CONTACT_EMAIL } from '../../../../shared/navigation/social-links';
 import { PROCESS_IMAGES, PROCESS_LINKS } from './process.constants';
@@ -18,7 +19,7 @@ const DESCRIPTION =
 
 @Component({
   selector: 'app-adoption-process-page',
-  imports: [Breadcrumb, FeaturedCats, ResponsiveImage, RouterLink],
+  imports: [Breadcrumb, FeaturedCats, ResponsiveImage, FadeIn, RouterLink],
   templateUrl: './process.html',
   styleUrl: './process.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

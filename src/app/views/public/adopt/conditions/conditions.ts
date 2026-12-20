@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
 import { HOME_PATH } from '../../../../shared/navigation/routes';
+import { FadeIn } from '../../../../shared/motion/fade-in';
 import {
   CONDITIONS_IMAGES,
   CONDITIONS_LINKS,
@@ -20,7 +21,7 @@ const DESCRIPTION =
 
 @Component({
   selector: 'app-adoption-conditions-page',
-  imports: [Breadcrumb, ResponsiveImage, RouterLink],
+  imports: [Breadcrumb, FadeIn, ResponsiveImage, RouterLink],
   templateUrl: './conditions.html',
   styleUrl: './conditions.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -46,6 +46,8 @@
   }
 
   &__actions {
+    --fade-in-index: 1;
+
     display: flex;
     gap: var(--space-4);
   }

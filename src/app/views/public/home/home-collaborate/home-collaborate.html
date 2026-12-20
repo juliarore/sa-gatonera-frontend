@@ -2,7 +2,7 @@
   <h2 id="home-collaborate-title">Col·labora amb nosaltres</h2>
   <ul class="home-collaborate__options" role="list">
     @for (option of options; track option.id) {
-      <li>
+      <li appFadeIn>
         <a class="home-collaborate__option" [routerLink]="path" [fragment]="option.id">
           <img
             class="home-collaborate__icon"

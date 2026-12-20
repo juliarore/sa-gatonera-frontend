@@ -102,6 +102,19 @@ describe('AdoptionProcessPage', () => {
     }
   });
 
+  it('fades in every step', async () => {
+    const element = await create();
+    const items = Array.from(element.querySelectorAll('ol.steps__list > li'));
+
+    expect(items.map((item) => item.classList.contains('fade-in-on-load'))).toEqual([
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+  });
+
   it('keeps the literal text of every step', async () => {
     const element = await create();
     const paragraphs = Array.from(element.querySelectorAll('.steps__body p'), text);
@@ -132,10 +145,11 @@ describe('AdoptionProcessPage', () => {
     ]);
   });
 
-  it('highlights only the key phrases', async () => {
+  it('highlights the three key phrases', async () => {
     const element = await create();
 
     expect(Array.from(element.querySelectorAll('strong'), text)).toEqual([
+      'omple el formulari',
       "període d'acollida preadoptiva",
       'contracte responsable',
     ]);

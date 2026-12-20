@@ -1,0 +1,43 @@
+@function delay($start) {
+  @return min(calc(#{$start} + var(--fade-in-step) * var(--fade-in-index, 0)), 600ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .fade-in-on-load,
+  .hero-intro > :nth-child(n + 2) {
+    animation: fade-in var(--motion-slow) var(--ease-fade) backwards;
+    animation-delay: delay(var(--fade-in-start));
+  }
+
+  .hero-intro > :nth-child(3) {
+    --fade-in-index: 1;
+  }
+
+  .fade-in {
+    transition:
+      opacity var(--motion-slow) var(--ease-fade),
+      transform var(--motion-slow) var(--ease-fade);
+    transition-delay: delay(0ms);
+
+    &--hidden {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    &--instant {
+      transition: none;
+    }
+  }
+}

@@ -16,7 +16,7 @@
 
         <ul class="featured__cards" role="list">
           @for (cat of cards(); track cat.slug) {
-            <li>
+            <li [appFadeIn]="fadeIn()">
               <app-cat-card
                 [name]="cat.name"
                 [gender]="cat.gender"

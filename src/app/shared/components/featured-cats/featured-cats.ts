@@ -13,17 +13,19 @@ import { CatCard } from '../cat-card/cat-card';
 import { toCatCardImage } from '../../cats/cat-card-image';
 import { PublicCat, PublicCatsService } from '../../cats/public-cats.service';
 import { CATALOG_PATH } from '../../navigation/routes';
+import { FadeIn } from '../../motion/fade-in';
 
 type LoadState = 'loading' | 'ready' | 'hidden';
 
 @Component({
-  imports: [CatCard, RouterLink],
+  imports: [CatCard, FadeIn, RouterLink],
   selector: 'app-featured-cats',
   templateUrl: './featured-cats.html',
   styleUrl: './featured-cats.scss',
 })
 export class FeaturedCats {
   readonly divider = input(false, { transform: booleanAttribute });
+  readonly fadeIn = input(false, { transform: booleanAttribute });
 
   private readonly publicCats = inject(PublicCatsService);
   private readonly destroyRef = inject(DestroyRef);
