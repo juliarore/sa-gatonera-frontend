@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
-import { MenuLink } from '../../../shared/navigation/menu-link';
 import {
   ABOUT_PATH,
   CONTACT_PATH,
@@ -25,11 +24,15 @@ const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
       { label: 'Contacte', path: CONTACT_PATH },
     ],
   },
-];
-
-const LEGAL_LINKS: readonly MenuLink[] = [
-  { label: 'Avís legal', path: LEGAL_NOTICE_PATH },
-  { label: 'Política de privacitat', path: PRIVACY_POLICY_PATH },
+  {
+    kind: 'group',
+    key: 'legal',
+    label: 'Legal',
+    links: [
+      { label: 'Avís legal', path: LEGAL_NOTICE_PATH },
+      { label: 'Política de privacitat', path: PRIVACY_POLICY_PATH },
+    ],
+  },
 ];
 
 @Component({
@@ -42,7 +45,6 @@ export class PublicFooter {
   protected readonly homePath = HOME_PATH;
   protected readonly topNavigation = TOP_NAVIGATION;
   protected readonly columns = FOOTER_COLUMNS;
-  protected readonly legalLinks = LEGAL_LINKS;
   protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly year = new Date().getFullYear();
 }

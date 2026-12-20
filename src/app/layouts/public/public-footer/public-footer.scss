@@ -1,6 +1,5 @@
 @use '../../../../styles/abstracts/link';
 @use '../../../../styles/abstracts/breakpoints' as bp;
-@use '../../../../styles/abstracts/social-icon';
 
 :host {
   display: block;
@@ -62,8 +61,12 @@
 
     &--social {
       flex-direction: row;
-      gap: var(--space-3);
-      margin-inline: calc(-1 * var(--space-1));
+      align-items: center;
+      gap: var(--space-4);
+
+      @include bp.nav {
+        justify-self: end;
+      }
     }
   }
 
@@ -82,17 +85,32 @@
       text-decoration: underline;
       @include link.underline;
     }
-
-    &--legal {
-      margin-block: calc(-1 * var(--footer-link-padding));
-    }
   }
 
   &__social {
-    @include social-icon.social-icon;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 1.125rem;
+    line-height: 1;
+    text-decoration: none;
 
-    &:is(:hover, :focus-visible) {
-      @include social-icon.social-icon-active;
+    i {
+      display: block;
+      --fa-width: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 300ms ease;
+
+      &:is(:hover, :focus-visible) {
+        transform: scale(1.08);
+      }
     }
   }
 
@@ -130,17 +148,6 @@
 
     @include bp.nav {
       height: 64px;
-    }
-  }
-
-  &__list--legal {
-    align-items: center;
-    gap: var(--space-2);
-
-    @include bp.nav {
-      flex-direction: row;
-      justify-self: end;
-      gap: var(--space-8);
     }
   }
 }
