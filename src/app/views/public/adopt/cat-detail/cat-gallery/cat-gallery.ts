@@ -5,6 +5,7 @@ import {
   ElementRef,
   input,
   linkedSignal,
+  signal,
   viewChildren,
 } from '@angular/core';
 import { JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../../../../shared/cats/cat.constants';
@@ -16,6 +17,9 @@ const PHOTO_HEIGHT = 1000;
 const THUMB_WIDTH = 204;
 const THUMB_HEIGHT = 180;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+type GalleryDirection = 'next' | 'prev';
+type Photo = { src: string; alt: string };
 
 @Component({
   selector: 'app-cat-gallery',
@@ -42,15 +46,46 @@ export class CatGallery {
   );
   protected readonly active = linkedSignal({ source: this.photos, computation: () => 0 });
   protected readonly current = computed(() => this.photos()[this.active()]);
+  protected readonly leaving = linkedSignal<Photo[], Photo | undefined>({
+    source: this.photos,
+    computation: () => undefined,
+  });
+  protected readonly loaded = linkedSignal({ source: this.photos, computation: () => true });
+  protected readonly direction = signal<GalleryDirection>('next');
+  protected readonly shown = computed(() =>
+    [this.leaving(), this.current()].filter((photo): photo is Photo => !!photo),
+  );
 
-  protected show(index: number): void {
+  protected show(index: number, direction?: GalleryDirection): void {
     const count = this.photos().length;
     const next = (index + count) % count;
+    if (next !== this.active()) {
+      const visible = this.loaded() ? this.current() : this.leaving();
+      const back = this.photos()[next] === visible;
+      this.leaving.set(back ? undefined : visible);
+      this.loaded.set(back);
+      this.direction.set(direction ?? (next > this.active() ? 'next' : 'prev'));
+    }
     this.active.set(next);
     this.thumbs()[next]?.nativeElement.scrollIntoView({
       inline: 'nearest',
       block: 'nearest',
-      behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? 'auto' : 'smooth',
+      behavior: this.reducedMotion ? 'auto' : 'smooth',
     });
+  }
+
+  protected async reveal(event: Event, src: string): Promise<void> {
+    await (event.target as HTMLImageElement).decode?.().catch(() => undefined);
+    if (src !== this.current()?.src) {
+      return;
+    }
+    this.loaded.set(true);
+    if (this.reducedMotion) {
+      this.leaving.set(undefined);
+    }
+  }
+
+  private get reducedMotion(): boolean {
+    return window.matchMedia(REDUCED_MOTION_QUERY).matches;
   }
 }

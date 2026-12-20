@@ -3,17 +3,22 @@
     <ng-container *ngTemplateOutlet="summary" />
   </div>
 } @else {
-  <a
-    class="paired-cat"
-    [routerLink]="[catalogPath, cat().slug]"
-    [state]="linkState() ?? undefined"
-    [attr.aria-label]="'Veure detalls de ' + cat().name"
-  >
+  <a class="paired-cat" [routerLink]="[catalogPath, cat().slug]" [state]="linkState() ?? undefined">
     <ng-container *ngTemplateOutlet="summary" />
-    <span class="paired-cat__more">
-      Veure detalls
-      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-    </span>
+    <svg
+      class="paired-cat__arrow"
+      viewBox="0 0 11 8"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M5.96147 0.128141C6.13233 -0.0427136 6.40934 -0.0427136 6.58019 0.128141L10.0802 3.62814C10.251 3.799 10.251 4.076 10.0802 4.24686L6.58019 7.74686C6.40934 7.91771 6.13233 7.91771 5.96147 7.74686C5.79062 7.576 5.79062 7.29899 5.96147 7.12814L8.71462 4.375H0.4375C0.195875 4.375 0 4.17912 0 3.9375C0 3.69588 0.195875 3.5 0.4375 3.5H8.71462L5.96147 0.746859C5.79062 0.576005 5.79062 0.298995 5.96147 0.128141Z"
+        fill="currentColor"
+      />
+    </svg>
   </a>
 }
 
@@ -24,7 +29,7 @@
     }
   </span>
   <p class="paired-cat__text">
-    Adopció conjunta amb
+    <span class="paired-cat__label">Adopció conjunta amb</span>
     <span class="paired-cat__name">
       <i
         class="gender-icon fa-solid"

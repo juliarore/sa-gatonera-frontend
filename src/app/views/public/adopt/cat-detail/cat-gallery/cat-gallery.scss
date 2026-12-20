@@ -19,6 +19,23 @@
 
   &__photo {
     @include cover-image.cover-image;
+
+    position: absolute;
+    inset: 0;
+
+    &--pending {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &--fade {
+        animation: photo-in var(--motion-base) var(--ease-fade);
+      }
+
+      &--prev {
+        --photo-shift: -14px;
+      }
+    }
   }
 
   &__nav {
@@ -44,6 +61,15 @@
     background-color: var(--color-white);
     color: var(--color-text-primary);
     cursor: pointer;
+    --arrow-nudge: 0.875px;
+
+    &:last-child {
+      --arrow-nudge: -0.875px;
+    }
+
+    i {
+      translate: var(--arrow-nudge) 0.5px;
+    }
 
     &:hover {
       background-color: var(--color-surface-cream);
@@ -99,5 +125,12 @@
     img {
       @include cover-image.cover-image;
     }
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    translate: var(--photo-shift, 14px) 0;
   }
 }

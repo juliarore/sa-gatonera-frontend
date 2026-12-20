@@ -94,7 +94,15 @@ describe('CatDetail back to results', () => {
     flushCat('mia', detail('mia', 'Mia', partner as PublicCatDetail['pairedCat']));
     await settle(fixture);
 
-    fixture.nativeElement.querySelector('a.paired-cat').click();
+    const pairedLink: HTMLAnchorElement = fixture.nativeElement.querySelector('a.paired-cat');
+    expect(pairedLink.textContent).toMatch(/Adopció conjunta amb\s+Leo/);
+    expect(pairedLink.textContent).not.toContain('Veure detalls');
+    expect(pairedLink.hasAttribute('aria-label')).toBe(false);
+    expect(pairedLink.querySelector('.paired-cat__arrow')?.getAttribute('aria-hidden')).toBe(
+      'true',
+    );
+
+    pairedLink.click();
     await settle(fixture);
     flushCat('leo', detail('leo', 'Leo'));
     await settle(fixture);

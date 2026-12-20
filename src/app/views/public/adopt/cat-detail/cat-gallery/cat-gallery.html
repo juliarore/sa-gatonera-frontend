@@ -1,15 +1,22 @@
 <div class="gallery__main">
-  @if (current(); as photo) {
+  @for (photo of shown(); track photo.src; let last = $last) {
     <img
       class="gallery__photo"
+      [class.gallery__photo--pending]="last && !loaded()"
+      [class.gallery__photo--fade]="last && !!leaving() && loaded()"
+      [class.gallery__photo--prev]="direction() === 'prev'"
       [src]="photo.src"
       [alt]="photo.alt"
+      [attr.aria-hidden]="last ? null : 'true'"
       [attr.width]="photoWidth"
       [attr.height]="photoHeight"
       loading="eager"
       fetchpriority="high"
+      (load)="reveal($event, photo.src)"
+      (error)="reveal($event, photo.src)"
+      (animationend)="leaving.set(undefined)"
     />
-  } @else {
+  } @empty {
     <span class="media-placeholder" aria-hidden="true">
       <i class="fa-solid fa-paw"></i>
     </span>
@@ -33,7 +40,7 @@
       type="button"
       class="gallery__arrow"
       aria-label="Foto anterior"
-      (click)="show(active() - 1)"
+      (click)="show(active() - 1, 'prev')"
     >
       <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
     </button>
@@ -65,7 +72,7 @@
       type="button"
       class="gallery__arrow"
       aria-label="Foto següent"
-      (click)="show(active() + 1)"
+      (click)="show(active() + 1, 'next')"
     >
       <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
     </button>
