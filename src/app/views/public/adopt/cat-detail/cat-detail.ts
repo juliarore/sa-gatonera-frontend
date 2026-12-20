@@ -124,7 +124,6 @@ export class CatDetail {
   protected readonly cost = computed(() => COST_FORMAT.format(this.cat()?.adoptionCost ?? 0));
 
   constructor() {
-    // L'estat de navegació només existeix al navegador: es llegeix després de la hidratació.
     afterNextRender(() => {
       this.fromResults.set(this.cameFromResults());
       this.router.events

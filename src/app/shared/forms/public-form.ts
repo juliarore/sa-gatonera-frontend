@@ -64,7 +64,7 @@ export function visibleFieldErrors(
   return errors;
 }
 
-export interface SubmissionState {
+interface SubmissionState {
   sending: WritableSignal<boolean>;
   attempted: WritableSignal<boolean>;
   succeeded: WritableSignal<boolean>;

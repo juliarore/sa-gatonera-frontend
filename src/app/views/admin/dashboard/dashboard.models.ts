@@ -1,18 +1,18 @@
 import { ContactSubject } from '../contact-requests/admin-contact-request.models';
 import { CatStatus } from '../cats/cat.models';
 
-export interface DashboardCat {
+interface DashboardCat {
   id: string;
   name: string;
   coverImageUrl: string | null;
   coverImageAlt: string | null;
 }
 
-export interface DashboardUrgentCat extends DashboardCat {
+interface DashboardUrgentCat extends DashboardCat {
   status: CatStatus;
 }
 
-export interface DashboardFeaturedCat extends DashboardUrgentCat {
+interface DashboardFeaturedCat extends DashboardUrgentCat {
   slug: string;
   isUrgent: boolean;
 }
@@ -25,12 +25,12 @@ export interface DashboardCatCounts {
   urgent: number;
 }
 
-export interface DashboardCats {
+interface DashboardCats {
   featuredCats: DashboardFeaturedCat[];
   urgentCats: DashboardUrgentCat[];
 }
 
-export interface DashboardAdoptionRequest {
+interface DashboardAdoptionRequest {
   id: string;
   referenceNumber: string;
   catName: string;
@@ -38,12 +38,12 @@ export interface DashboardAdoptionRequest {
   createdAt: string;
 }
 
-export interface DashboardAdoptionRequests {
+interface DashboardAdoptionRequests {
   pendingCount: number;
   recentPending: DashboardAdoptionRequest[];
 }
 
-export interface DashboardContactRequest {
+interface DashboardContactRequest {
   id: string;
   referenceNumber: string;
   senderName: string;
@@ -51,7 +51,7 @@ export interface DashboardContactRequest {
   createdAt: string;
 }
 
-export interface DashboardContactRequests {
+interface DashboardContactRequests {
   pendingCount: number;
   recentPending: DashboardContactRequest[];
 }

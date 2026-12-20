@@ -1,4 +1,5 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
+import { CONTACT_SUBJECT_LABELS } from '../../../shared/contact/contact-request.models';
 import {
   Component,
   computed,
@@ -34,11 +35,7 @@ import {
 import { AdminDashboard, PendingItem, PendingLink, PendingSummary } from './dashboard.models';
 import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
 import { APPLICANT_LABEL, CAT_LABEL } from '../adoption-requests/admin-adoption-request.constants';
-import {
-  CONTACT_SUBJECT_LABELS,
-  SENDER_LABEL,
-  SUBJECT_LABEL,
-} from '../contact-requests/admin-contact-request.constants';
+import { SENDER_LABEL, SUBJECT_LABEL } from '../contact-requests/admin-contact-request.constants';
 import {
   ADMIN_ADOPTION_REQUESTS_PATH,
   ADMIN_CONTACT_REQUESTS_PATH,

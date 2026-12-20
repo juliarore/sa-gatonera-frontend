@@ -10,7 +10,7 @@ import { catTags, MatchedTags } from '../../../../../shared/cats/cat-tags';
 import { CATALOG_PATH } from '../../../../../shared/navigation/routes';
 import { Answers, toRecommendationRequest } from '../recommendation-request';
 
-export interface ResultCard {
+interface ResultCard {
   cat: PublicCat;
   image: ReturnType<typeof toCatCardImage>;
   link: string[];
@@ -32,7 +32,7 @@ function toResultCard(cat: PublicCat, matched: MatchedTags = {}): ResultCard {
   };
 }
 
-export function matchedTags({ cat, reasons }: CatRecommendation, answers: Answers): MatchedTags {
+function matchedTags({ cat, reasons }: CatRecommendation, answers: Answers): MatchedTags {
   const reason = (code: string) => reasons.find((item) => item.code === code);
   const activity = toRecommendationRequest(answers).activityLevel as ActivityLevel | undefined;
   const activityLabel = reason('activity') && activity ? activityTag(activity, cat.gender) : null;

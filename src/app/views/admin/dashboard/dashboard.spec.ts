@@ -27,7 +27,6 @@ const REQUESTS = {
   contactRequests: { pendingCount: 0, recentPending: [] },
 };
 
-// Mirrors what the backend returns for each role.
 const PAYLOADS: Record<UserRole, AdminDashboard> = {
   admin: { catCounts: COUNTS, cats: CATS, ...REQUESTS },
   cat_manager: { catCounts: COUNTS, cats: CATS },

@@ -33,8 +33,6 @@ export const CONTACT_REQUEST_STATUS_DESCRIPTIONS: Record<ContactRequestStatus, s
   closed: "La sol·licitud ja s'ha resolt.",
 };
 
-export { CONTACT_SUBJECT_LABELS };
-
 export const CONTACT_REQUEST_STATUS_OPTIONS = labelOptions(CONTACT_REQUEST_STATUS_LABELS);
 export const CONTACT_SUBJECT_OPTIONS = labelOptions(CONTACT_SUBJECT_LABELS);
 

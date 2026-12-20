@@ -5,7 +5,7 @@ import { Profile } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
 import { AUTH_ENDPOINTS } from '../../../core/auth/auth.utils';
 
-export interface PasswordChange {
+interface PasswordChange {
   currentPassword: string;
   newPassword: string;
 }

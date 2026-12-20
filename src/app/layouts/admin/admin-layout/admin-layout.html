@@ -89,12 +89,7 @@
           height="268"
         />
       </a>
-      <app-menu-toggle
-        class="topbar__toggle"
-        controls="admin-sidebar"
-        [open]="menu.isOpen()"
-        (toggled)="menu.toggle()"
-      />
+      <app-menu-toggle controls="admin-sidebar" [open]="menu.isOpen()" (toggled)="menu.toggle()" />
     </header>
 
     <main id="main-content" class="main" tabindex="-1" [attr.inert]="menu.isOpen() ? '' : null">

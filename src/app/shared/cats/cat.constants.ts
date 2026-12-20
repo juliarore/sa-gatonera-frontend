@@ -22,7 +22,7 @@ export const COMPATIBLE_WITH_LABELS: Record<CompatibleWith, string> = {
   children: 'Infants',
 };
 
-export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, Record<CatGender, string>> = {
+const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, Record<CatGender, string>> = {
   low: { male: 'Tranquil', female: 'Tranquil·la' },
   medium: { male: 'Normal', female: 'Normal' },
   high: { male: 'Actiu', female: 'Activa' },

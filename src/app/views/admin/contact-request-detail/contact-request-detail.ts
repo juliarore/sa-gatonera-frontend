@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CONTACT_SUBJECT_LABELS } from '../../../shared/contact/contact-request.models';
 import { ADMIN_CONTACT_REQUESTS_PATH } from '../../../shared/navigation/routes';
 import { AdminContactRequestsService } from '../contact-requests/admin-contact-requests.service';
 import {
@@ -8,7 +9,6 @@ import {
   CONTACT_REQUEST_STATUS_DESCRIPTIONS,
   CONTACT_REQUEST_STATUS_LABELS,
   CONTACT_REQUEST_STATUS_OPTIONS,
-  CONTACT_SUBJECT_LABELS,
 } from '../contact-requests/admin-contact-request.constants';
 import {
   AdminContactRequestDetail,

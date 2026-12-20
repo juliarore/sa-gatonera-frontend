@@ -76,7 +76,7 @@ export interface PublicCatsFilters {
   search: string;
 }
 
-export interface PublicCatsQuery extends PublicCatsFilters {
+interface PublicCatsQuery extends PublicCatsFilters {
   page: number;
   pageSize: number;
   sort: CatsSort;
@@ -108,7 +108,7 @@ export interface CatRecommendation {
   }[];
 }
 
-export interface CatRecommendations {
+interface CatRecommendations {
   items: CatRecommendation[];
 }
 

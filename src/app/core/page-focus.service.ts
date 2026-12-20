@@ -20,7 +20,6 @@ export class PageFocusService {
   private previousPath: string | null = null;
 
   constructor() {
-    // Amb hidratació, la navegació inicial no emet Scroll: la ruta de partida es pren de NavigationEnd.
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),

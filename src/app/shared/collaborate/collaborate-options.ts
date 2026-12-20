@@ -1,4 +1,4 @@
-export interface CollaborateOption {
+interface CollaborateOption {
   id: string;
   title: string;
   text: string;

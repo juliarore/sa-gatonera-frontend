@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CONTACT_SUBJECT_LABELS } from '../../../shared/contact/contact-request.models';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import { REQUEST_LIST, RequestList } from '../shared/request-list';
@@ -12,7 +13,6 @@ import {
   CONTACT_REQUEST_STATUS_LABELS,
   CONTACT_REQUEST_STATUS_OPTIONS,
   CONTACT_REQUESTS_TEXT,
-  CONTACT_SUBJECT_LABELS,
   CONTACT_SUBJECT_OPTIONS,
   DEFAULT_SORT,
   DEFAULT_SORT_DIRECTION,

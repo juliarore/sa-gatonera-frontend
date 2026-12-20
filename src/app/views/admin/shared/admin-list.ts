@@ -12,7 +12,7 @@ export interface AdminPage<T> {
   totalPages: number;
 }
 
-export interface CountNoun {
+interface CountNoun {
   one: string;
   other: string;
 }
