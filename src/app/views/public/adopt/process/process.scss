@@ -35,12 +35,22 @@
   }
 
   &__item {
+    --step-circle: 44px;
+    --step-gap: var(--space-4);
+    --step-number-size: 1.625rem;
+
     position: relative;
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    column-gap: var(--space-4);
+    grid-template-columns: var(--step-circle) minmax(0, 1fr);
+    column-gap: var(--step-gap);
     padding-bottom: var(--space-10);
     counter-increment: step;
+
+    @include bp.below-desktop {
+      --step-circle: 36px;
+      --step-gap: var(--space-3);
+      --step-number-size: 1.25rem;
+    }
 
     @include bp.tablet {
       padding-bottom: 56px;
@@ -53,9 +63,9 @@
     &:not(:last-child)::before {
       content: '';
       position: absolute;
-      top: 52px;
+      top: calc(var(--step-circle) + var(--space-2));
       bottom: var(--space-2);
-      left: 21px;
+      left: calc(var(--step-circle) / 2 - 1px);
       width: 2px;
       background-color: var(--color-primary);
     }
@@ -64,8 +74,10 @@
   &__number {
     @include icon-heading.icon-circle;
 
+    width: var(--step-circle);
+    height: var(--step-circle);
     color: var(--color-text-primary);
-    font-size: 1.625rem;
+    font-size: var(--step-number-size);
     font-family: var(--font-heading);
     font-variant-numeric: lining-nums;
     font-weight: 500;
@@ -84,7 +96,7 @@
   &__title {
     @include typography.heading-3;
 
-    padding-top: calc((44px - 1lh) / 2);
+    padding-top: calc((var(--step-circle) - 1lh) / 2);
   }
 
   a {
