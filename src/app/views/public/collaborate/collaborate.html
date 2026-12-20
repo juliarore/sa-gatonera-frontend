@@ -65,8 +65,10 @@
   </div>
 </section>
 
-@let cardSizes =
-  '(width >= 1280px) min(304px, 25vw - 56px), (width >= 1024px) calc(50vw - 88px), (width >= 600px) calc(50vw - 48px), calc(100vw - 48px)';
+@let cardSizesRest =
+  '(width >= 1024px) calc(50vw - 88px), (width >= 600px) calc(50vw - 48px), calc(100vw - 48px)';
+@let cardSizes = '(width >= 1280px) min(304px, 25vw - 56px), ' + cardSizesRest;
+@let kittenSizes = '(width >= 1280px) calc(min(304px, 25vw - 56px) * 1.19), ' + cardSizesRest;
 
 <section class="volunteer" id="voluntariat" aria-labelledby="voluntariat-title">
   <div class="heading">
@@ -142,7 +144,7 @@
         [style.object-position]="images.kittens.position"
         [src]="images.kittens.src"
         [alt]="images.kittens.alt"
-        [sizes]="cardSizes"
+        [sizes]="kittenSizes"
         [widths]="images.kittens.widths"
         [width]="images.kittens.width"
         [height]="images.kittens.height"
@@ -174,7 +176,7 @@
     [style.object-position]="images.membership.position"
     [src]="images.membership.src"
     [alt]="images.membership.alt"
-    sizes="(width >= 1024px) 628px, calc(100vw - 48px)"
+    sizes="(width >= 1440px) 628px, (width >= 1024px) 700px, calc(100vw - 48px)"
     [widths]="images.membership.widths"
     [width]="images.membership.width"
     [height]="images.membership.height"

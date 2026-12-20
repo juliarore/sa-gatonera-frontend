@@ -26,6 +26,9 @@ function featuredCat(slug: string, name: string): PublicCat {
     characteristics: [],
     coverImageUrl: null,
     coverImageAlt: null,
+    coverImageBase: null,
+    coverImageWidth: null,
+    coverImageHeight: null,
   } as PublicCat;
 }
 

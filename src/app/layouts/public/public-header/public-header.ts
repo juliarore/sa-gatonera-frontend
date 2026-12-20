@@ -11,6 +11,7 @@ import { filter, map, startWith } from 'rxjs';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
 import { CompactMenu } from '../../../shared/navigation/compact-menu';
+import { HEADER_LOGO } from '../../../shared/navigation/logo';
 import { CATALOG_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { MENU_ITEMS, MenuGroupItem } from './public-menu';
 
@@ -32,6 +33,7 @@ export class PublicHeader {
 
   private hoverOpenedGroupKey: string | null = null;
 
+  protected readonly logo = HEADER_LOGO;
   protected readonly homePath = HOME_PATH;
   protected readonly menuItems = MENU_ITEMS;
   protected readonly topNavigation = TOP_NAVIGATION;

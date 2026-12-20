@@ -5,13 +5,24 @@ import sharp from 'sharp';
 
 const PRESETS = {
   hero: {
-    widths: [960, 1440, 1920, 2880],
+    widths: [960, 1440, 1920, 2880, 3840],
     sizes: 'max(100vw, 840px)',
     minOriginalWidth: 2880,
     quality: {
-      avif: [[1920, 72], [2880, 60]],
-      webp: [[1920, 85], [2880, 80]],
-      jpg: 82,
+      avif: [
+        [1920, 72],
+        [2880, 60],
+        [3840, 50],
+      ],
+      webp: [
+        [1920, 85],
+        [2880, 80],
+        [3840, 70],
+      ],
+      jpg: [
+        [2880, 82],
+        [3840, 70],
+      ],
     },
   },
   card: {
@@ -95,7 +106,8 @@ const requestedWidths = values.widths ? parseWidths(values.widths) : preset.widt
 const { width: originalWidth, height: originalHeight } = await sharp(input).metadata();
 const widths = requestedWidths.filter((width) => width <= originalWidth);
 
-if (widths.length === 0) fail(`The original (${originalWidth}px) is narrower than every requested width`);
+if (widths.length === 0)
+  fail(`The original (${originalWidth}px) is narrower than every requested width`);
 
 if (preset.minOriginalWidth && originalWidth < preset.minOriginalWidth) {
   console.warn(

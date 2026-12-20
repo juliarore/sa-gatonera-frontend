@@ -9,6 +9,7 @@ import {
   NEWS_PATH,
   PRIVACY_POLICY_PATH,
 } from '../../../shared/navigation/routes';
+import { FOOTER_LOGO } from '../../../shared/navigation/logo';
 import { SOCIAL_LINKS } from '../../../shared/navigation/social-links';
 import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu';
 
@@ -42,6 +43,7 @@ const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
   styleUrl: './public-footer.scss',
 })
 export class PublicFooter {
+  protected readonly logo = FOOTER_LOGO;
   protected readonly homePath = HOME_PATH;
   protected readonly topNavigation = TOP_NAVIGATION;
   protected readonly columns = FOOTER_COLUMNS;

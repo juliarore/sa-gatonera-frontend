@@ -25,10 +25,12 @@
     <a class="footer__brand" [routerLink]="homePath" [info]="topNavigation">
       <img
         class="footer__logo"
-        src="images/logos/logo-sa-gatonera-horizontal.png"
+        [attr.src]="logo.src"
+        [attr.srcset]="logo.srcset"
+        [attr.sizes]="logo.sizes"
         alt="Sa Gatonera Blanes, inici"
-        width="1722"
-        height="573"
+        [attr.width]="logo.width"
+        [attr.height]="logo.height"
         loading="lazy"
         decoding="async"
       />
