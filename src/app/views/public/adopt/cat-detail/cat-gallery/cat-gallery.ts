@@ -9,8 +9,13 @@ import {
   viewChildren,
 } from '@angular/core';
 import { JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../../../../shared/cats/cat.constants';
-import { imageUrl } from '../../../../../shared/cats/image-url';
+import { CatPhoto, toCatPhoto } from '../../../../../shared/cats/cat-photo';
 import { PublicCatImage } from '../../../../../shared/cats/public-cats.service';
+import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
+import {
+  CAT_PHOTO_IMAGE_SIZES,
+  CAT_THUMB_IMAGE_SIZES,
+} from '../../../../../shared/components/responsive-image/sizes';
 
 const PHOTO_WIDTH = 1272;
 const PHOTO_HEIGHT = 1000;
@@ -19,9 +24,9 @@ const THUMB_HEIGHT = 180;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 type GalleryDirection = 'next' | 'prev';
-type Photo = { src: string; alt: string };
 
 @Component({
+  imports: [ResponsiveImage],
   selector: 'app-cat-gallery',
   templateUrl: './cat-gallery.html',
   styleUrl: './cat-gallery.scss',
@@ -40,20 +45,20 @@ export class CatGallery {
   protected readonly photoHeight = PHOTO_HEIGHT;
   protected readonly thumbWidth = THUMB_WIDTH;
   protected readonly thumbHeight = THUMB_HEIGHT;
+  protected readonly photoSizes = CAT_PHOTO_IMAGE_SIZES;
+  protected readonly thumbSizes = CAT_THUMB_IMAGE_SIZES;
 
-  protected readonly photos = computed(() =>
-    this.images().map(({ url, alt }) => ({ src: imageUrl(url), alt })),
-  );
+  protected readonly photos = computed(() => this.images().map(toCatPhoto));
   protected readonly active = linkedSignal({ source: this.photos, computation: () => 0 });
   protected readonly current = computed(() => this.photos()[this.active()]);
-  protected readonly leaving = linkedSignal<Photo[], Photo | undefined>({
+  protected readonly leaving = linkedSignal<CatPhoto[], CatPhoto | undefined>({
     source: this.photos,
     computation: () => undefined,
   });
   protected readonly loaded = linkedSignal({ source: this.photos, computation: () => true });
   protected readonly direction = signal<GalleryDirection>('next');
   protected readonly shown = computed(() =>
-    [this.leaving(), this.current()].filter((photo): photo is Photo => !!photo),
+    [this.leaving(), this.current()].filter((photo): photo is CatPhoto => !!photo),
   );
 
   protected show(index: number, direction?: GalleryDirection): void {

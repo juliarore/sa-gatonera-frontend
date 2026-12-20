@@ -22,6 +22,7 @@ export interface AdminCat {
   isVisible: boolean;
   coverImageUrl: string | null;
   coverImageAlt: string | null;
+  coverImageBase: string | null;
 }
 
 export type AdminCatsPage = AdminPage<AdminCat>;
@@ -46,6 +47,9 @@ export interface AdminCatsQuery {
 export interface CatImage {
   id: string;
   imageUrl: string;
+  imageBase: string | null;
+  width: number | null;
+  height: number | null;
   altText: string;
   displayOrder: number;
 }

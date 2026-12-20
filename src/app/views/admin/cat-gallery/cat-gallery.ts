@@ -22,13 +22,16 @@ import {
   IMAGE_TYPES,
 } from '../cats/cat.constants';
 import { CatImage } from '../cats/cat.models';
+import { toCatPhoto } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
+import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
+import { ADMIN_PHOTO_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
 
 type EditMode = 'alt' | 'remove';
 
 @Component({
   selector: 'app-cat-gallery',
-  imports: [RouterLink],
+  imports: [ResponsiveImage, RouterLink],
   templateUrl: './cat-gallery.html',
   styleUrl: './cat-gallery.scss',
 })
@@ -47,6 +50,15 @@ export class CatGallery {
   protected readonly t = IMAGE_TEXT;
   protected readonly accept = IMAGE_ACCEPT;
   protected readonly imageUrl = imageUrl;
+  protected readonly photoSizes = ADMIN_PHOTO_IMAGE_SIZES;
+  protected readonly photo = (image: CatImage) =>
+    toCatPhoto({
+      url: image.imageUrl,
+      alt: image.altText,
+      imageBase: image.imageBase,
+      width: image.width,
+      height: image.height,
+    });
   protected readonly failed = signal<ReadonlySet<string>>(new Set());
 
   protected readonly uploadable = computed(() => this.catId() !== null);
@@ -207,7 +219,9 @@ export class CatGallery {
     this.adminCats.updateImageAltText(catId, image.id, value).subscribe({
       next: (updated) => {
         this.busy.set(false);
-        this.imagesChange.emit(this.images().map((item) => (item.id === image.id ? updated : item)));
+        this.imagesChange.emit(
+          this.images().map((item) => (item.id === image.id ? updated : item)),
+        );
         this.announce(IMAGE_TEXT.altSaved);
         this.cancelEdit();
       },

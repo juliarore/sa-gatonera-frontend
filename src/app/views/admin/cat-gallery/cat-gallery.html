@@ -73,15 +73,29 @@
             @if (failed().has(image.id)) {
               <p class="photo__fallback">{{ image.altText }}</p>
             } @else {
-              <img
-                class="photo__image"
-                [src]="imageUrl(image.imageUrl)"
-                [alt]="image.altText"
-                width="800"
-                height="600"
-                loading="lazy"
-                (error)="markFailed(image.id)"
-              />
+              @if (photo(image).variants; as variants) {
+                <app-responsive-image
+                  class="photo__image"
+                  [src]="variants.base"
+                  [widths]="variants.widths"
+                  [sizes]="photoSizes"
+                  [alt]="image.altText"
+                  [width]="variants.width"
+                  [height]="variants.height"
+                  [avif]="false"
+                  (failed)="markFailed(image.id)"
+                />
+              } @else {
+                <img
+                  class="photo__image"
+                  [src]="imageUrl(image.imageUrl)"
+                  [alt]="image.altText"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  (error)="markFailed(image.id)"
+                />
+              }
             }
             @if (first) {
               <span class="photo__badge">{{ t.cover }}</span>

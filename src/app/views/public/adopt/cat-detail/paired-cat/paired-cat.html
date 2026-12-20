@@ -24,8 +24,20 @@
 
 <ng-template #summary>
   <span class="paired-cat__image">
-    @if (image(); as src) {
-      <img [src]="src" alt="" width="180" height="180" loading="lazy" />
+    @if (image(); as photo) {
+      @if (photo.variants; as variants) {
+        <app-responsive-image
+          [src]="variants.base"
+          [widths]="variants.widths"
+          [sizes]="imageSizes"
+          alt=""
+          [width]="variants.width"
+          [height]="variants.height"
+          [avif]="false"
+        />
+      } @else {
+        <img [src]="photo.src" alt="" width="180" height="180" loading="lazy" />
+      }
     }
   </span>
   <p class="paired-cat__text">

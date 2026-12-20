@@ -4,6 +4,7 @@ import {
   Component,
   computed,
   input,
+  output,
 } from '@angular/core';
 
 @Component({
@@ -20,6 +21,9 @@ export class ResponsiveImage {
   readonly widths = input<readonly number[]>([480, 960, 1440, 1920]);
   readonly sizes = input('100vw');
   readonly priority = input(false, { transform: booleanAttribute });
+  readonly avif = input(true, { transform: booleanAttribute });
+  readonly loaded = output<Event>();
+  readonly failed = output<Event>();
 
   protected readonly avifSrcset = computed(() => this.srcset('avif'));
   protected readonly webpSrcset = computed(() => this.srcset('webp'));

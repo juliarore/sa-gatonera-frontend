@@ -122,7 +122,8 @@
       border-color: var(--color-primary);
     }
 
-    img {
+    img,
+    app-responsive-image {
       @include cover-image.cover-image;
     }
   }

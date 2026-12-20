@@ -53,7 +53,10 @@ import {
   FeaturedSummary,
 } from './cat.models';
 import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { THUMBNAIL_WIDTHS } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
+import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
+import { ADMIN_AVATAR_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { ariaSort, nextSort, SortDirection, sortDescription } from '../shared/list-sort';
 import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
@@ -105,7 +108,15 @@ function parseUrlState(params: ParamMap): CatsUrlState {
 
 @Component({
   selector: 'app-cats',
-  imports: [BemModifierPipe, SortHeader, RouterLink, DeleteDialog, Pagination, StatusNotice],
+  imports: [
+    BemModifierPipe,
+    SortHeader,
+    RouterLink,
+    DeleteDialog,
+    Pagination,
+    ResponsiveImage,
+    StatusNotice,
+  ],
   templateUrl: './cats.html',
   styleUrl: './cats.scss',
 })
@@ -130,6 +141,8 @@ export class Cats {
   protected readonly visibilityLabels = VISIBILITY_LABELS;
   protected readonly urgentLabel = URGENT_LABEL;
   protected readonly imageUrl = imageUrl;
+  protected readonly thumbnailWidths = THUMBNAIL_WIDTHS;
+  protected readonly avatarSizes = ADMIN_AVATAR_IMAGE_SIZES;
 
   protected readonly featuredLabel = FEATURED_TEXT.label;
   protected readonly featuredCount = signal<number | null>(null);

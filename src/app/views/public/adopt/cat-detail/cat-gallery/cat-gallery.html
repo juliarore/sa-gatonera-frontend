@@ -1,21 +1,42 @@
 <div class="gallery__main">
   @for (photo of shown(); track photo.src; let last = $last) {
-    <img
-      class="gallery__photo"
-      [class.gallery__photo--pending]="last && !loaded()"
-      [class.gallery__photo--fade]="last && !!leaving() && loaded()"
-      [class.gallery__photo--prev]="direction() === 'prev'"
-      [src]="photo.src"
-      [alt]="photo.alt"
-      [attr.aria-hidden]="last ? null : 'true'"
-      [attr.width]="photoWidth"
-      [attr.height]="photoHeight"
-      loading="eager"
-      fetchpriority="high"
-      (load)="reveal($event, photo.src)"
-      (error)="reveal($event, photo.src)"
-      (animationend)="leaving.set(undefined)"
-    />
+    @if (photo.variants; as variants) {
+      <app-responsive-image
+        class="gallery__photo"
+        [class.gallery__photo--pending]="last && !loaded()"
+        [class.gallery__photo--fade]="last && !!leaving() && loaded()"
+        [class.gallery__photo--prev]="direction() === 'prev'"
+        [src]="variants.base"
+        [widths]="variants.widths"
+        [sizes]="photoSizes"
+        [alt]="photo.alt"
+        [width]="variants.width"
+        [height]="variants.height"
+        [attr.aria-hidden]="last ? null : 'true'"
+        [avif]="false"
+        priority
+        (loaded)="reveal($event, photo.src)"
+        (failed)="reveal($event, photo.src)"
+        (animationend)="leaving.set(undefined)"
+      />
+    } @else {
+      <img
+        class="gallery__photo"
+        [class.gallery__photo--pending]="last && !loaded()"
+        [class.gallery__photo--fade]="last && !!leaving() && loaded()"
+        [class.gallery__photo--prev]="direction() === 'prev'"
+        [src]="photo.src"
+        [alt]="photo.alt"
+        [attr.aria-hidden]="last ? null : 'true'"
+        [attr.width]="photoWidth"
+        [attr.height]="photoHeight"
+        loading="eager"
+        fetchpriority="high"
+        (load)="reveal($event, photo.src)"
+        (error)="reveal($event, photo.src)"
+        (animationend)="leaving.set(undefined)"
+      />
+    }
   } @empty {
     <span class="media-placeholder" aria-hidden="true">
       <i class="fa-solid fa-paw"></i>
@@ -56,13 +77,25 @@
             [attr.aria-current]="$index === active() ? 'true' : null"
             (click)="show($index)"
           >
-            <img
-              [src]="photo.src"
-              alt=""
-              [attr.width]="thumbWidth"
-              [attr.height]="thumbHeight"
-              loading="lazy"
-            />
+            @if (photo.variants; as variants) {
+              <app-responsive-image
+                [src]="variants.base"
+                [widths]="variants.widths"
+                [sizes]="thumbSizes"
+                alt=""
+                [width]="variants.width"
+                [height]="variants.height"
+                [avif]="false"
+              />
+            } @else {
+              <img
+                [src]="photo.src"
+                alt=""
+                [attr.width]="thumbWidth"
+                [attr.height]="thumbHeight"
+                loading="lazy"
+              />
+            }
           </button>
         </li>
       }

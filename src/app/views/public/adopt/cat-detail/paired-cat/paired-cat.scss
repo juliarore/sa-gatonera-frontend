@@ -70,7 +70,8 @@
       height: 96px;
     }
 
-    img {
+    img,
+    app-responsive-image {
       @include cover-image.cover-image;
     }
   }

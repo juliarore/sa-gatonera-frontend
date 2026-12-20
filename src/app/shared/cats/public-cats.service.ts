@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { CatPhotoSource } from './cat-photo';
 import {
   ActivityLevel,
   AgeGroup,
@@ -27,14 +28,23 @@ export interface PublicCat {
   characteristics: CatCharacteristic[];
   coverImageUrl: string | null;
   coverImageAlt: string | null;
+  coverImageBase: string | null;
+  coverImageWidth: number | null;
+  coverImageHeight: number | null;
 }
 
-export interface PublicCatImage {
-  url: string;
-  alt: string;
-}
+export type PublicCatImage = CatPhotoSource;
 
-export type PublicPairedCat = Pick<PublicCat, 'slug' | 'name' | 'gender' | 'coverImageUrl'>;
+export type PublicPairedCat = Pick<
+  PublicCat,
+  | 'slug'
+  | 'name'
+  | 'gender'
+  | 'coverImageUrl'
+  | 'coverImageBase'
+  | 'coverImageWidth'
+  | 'coverImageHeight'
+>;
 
 export interface PublicCatDetail extends Pick<
   PublicCat,

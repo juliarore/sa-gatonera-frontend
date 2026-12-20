@@ -15,3 +15,7 @@ img {
   object-fit: inherit;
   object-position: inherit;
 }
+
+img[hidden] {
+  display: none;
+}

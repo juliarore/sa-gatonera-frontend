@@ -1,15 +1,29 @@
 <article class="cat-card">
   <div class="cat-card__media">
     @if (image(); as photo) {
-      <img
-        class="cat-card__image"
-        [src]="photo.src"
-        [alt]="photo.alt"
-        [attr.width]="imageWidth"
-        [attr.height]="imageHeight"
-        [attr.loading]="eager() ? 'eager' : 'lazy'"
-        decoding="async"
-      />
+      @if (photo.variants; as variants) {
+        <app-responsive-image
+          class="cat-card__image"
+          [src]="variants.base"
+          [widths]="variants.widths"
+          [sizes]="imageSizes"
+          [alt]="photo.alt"
+          [width]="variants.width"
+          [height]="variants.height"
+          [priority]="eager()"
+          [avif]="false"
+        />
+      } @else {
+        <img
+          class="cat-card__image"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          [attr.width]="imageWidth"
+          [attr.height]="imageHeight"
+          [attr.loading]="eager() ? 'eager' : 'lazy'"
+          decoding="async"
+        />
+      }
     } @else {
       <span class="media-placeholder" aria-hidden="true">
         <i class="fa-solid fa-paw"></i>

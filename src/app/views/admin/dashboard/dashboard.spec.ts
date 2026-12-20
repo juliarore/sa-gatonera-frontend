@@ -4,6 +4,8 @@ import { signal } from '@angular/core';
 import { of } from 'rxjs';
 import { AuthUser, UserRole } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
+import { NEW_PHOTO_BASE, variantSrcset } from '../../../shared/cats/cat-photo.testing';
+import { imageUrl } from '../../../shared/cats/image-url';
 import { AdminDashboardService } from './admin-dashboard.service';
 import { CAT_STATS, DASHBOARD_TEXT } from './dashboard.constants';
 import { AdminDashboard, DashboardCatCounts } from './dashboard.models';
@@ -107,4 +109,62 @@ describe('Dashboard', () => {
       expect(!!root.querySelector('#pending-title')).toBe(pending);
     },
   );
+
+  describe('cat photos', () => {
+    const cat = (id: string, coverImageBase: string | null) => ({
+      id,
+      slug: id,
+      name: id,
+      status: 'available' as const,
+      isUrgent: true,
+      coverImageUrl: `/uploads/cats/${id}-1272.jpg`,
+      coverImageAlt: null,
+      coverImageBase,
+    });
+
+    async function renderPhotos() {
+      const cats = {
+        urgentCats: [cat('nala', NEW_PHOTO_BASE), cat('bruna', null)],
+        featuredCats: [cat('nala', NEW_PHOTO_BASE), cat('bruna', null)],
+      };
+      TestBed.configureTestingModule({
+        providers: [
+          provideRouter([]),
+          {
+            provide: AuthService,
+            useValue: {
+              user: signal({ id: '1', name: 'Anna', email: 'a@b.cat', role: 'admin' }).asReadonly(),
+            },
+          },
+          {
+            provide: AdminDashboardService,
+            useValue: { get: () => of({ ...PAYLOADS.admin, cats }) },
+          },
+        ],
+      });
+      const fixture = TestBed.createComponent(Dashboard);
+      await fixture.whenStable();
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    it('uses the 480 variant for new photos and the original for old ones', async () => {
+      const root = await renderPhotos();
+      const base = imageUrl(NEW_PHOTO_BASE);
+
+      for (const selector of ['.avatar', '.featured__media']) {
+        const [fresh, old] = Array.from(root.querySelectorAll(selector));
+        const img = fresh.querySelector('picture img')!;
+
+        expect(fresh.querySelector('picture source')!.getAttribute('srcset')).toBe(
+          variantSrcset(NEW_PHOTO_BASE, 'webp', [480]),
+        );
+        expect(fresh.querySelector('source[type="image/avif"]')).toBeNull();
+        expect(img.getAttribute('src')).toBe(`${base}-480.jpg`);
+        expect(old.querySelector('picture')).toBeNull();
+        expect(old.querySelector('img')!.getAttribute('src')).toBe(
+          imageUrl('/uploads/cats/bruna-1272.jpg'),
+        );
+      }
+    });
+  });
 });

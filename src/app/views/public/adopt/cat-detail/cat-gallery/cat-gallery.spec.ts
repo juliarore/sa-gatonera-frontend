@@ -1,17 +1,31 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  NEW_PHOTO,
+  NEW_PHOTO_BASE,
+  OLD_PHOTO,
+  photoOfWidth,
+  variantSrcset,
+} from '../../../../../shared/cats/cat-photo.testing';
+import { imageUrl } from '../../../../../shared/cats/image-url';
+import { PublicCatImage } from '../../../../../shared/cats/public-cats.service';
 import { CatGallery } from './cat-gallery';
 
 const IMAGES = [
-  { url: '/uploads/a.jpg', alt: 'A' },
-  { url: '/uploads/b.jpg', alt: 'B' },
+  { ...OLD_PHOTO, url: '/uploads/a.jpg', alt: 'A' },
+  { ...OLD_PHOTO, url: '/uploads/b.jpg', alt: 'B' },
+];
+const SECOND_BASE = '/uploads/cats/b';
+const NEW_IMAGES = [
+  { ...NEW_PHOTO, alt: 'A' },
+  { ...photoOfWidth(1000), url: `${SECOND_BASE}-1000.jpg`, imageBase: SECOND_BASE, alt: 'B' },
 ];
 
 describe('CatGallery', () => {
-  async function create() {
+  async function create(images: readonly PublicCatImage[] = IMAGES) {
     Element.prototype.scrollIntoView = () => undefined;
     vi.stubGlobal('matchMedia', () => ({ matches: false }));
     const fixture = TestBed.createComponent(CatGallery);
-    fixture.componentRef.setInput('images', IMAGES);
+    fixture.componentRef.setInput('images', images);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const photo = () =>
@@ -155,6 +169,66 @@ describe('CatGallery', () => {
     expect(next.getAttribute('aria-label')).toBe('Foto següent');
     expect(element.querySelectorAll('.gallery__thumb')).toHaveLength(2);
     expect(element.querySelector('.gallery__thumb')!.getAttribute('aria-current')).toBe('true');
+  });
+
+  it('paints pictures with WebP and JPG for new photos, without AVIF', async () => {
+    const { element } = await create(NEW_IMAGES);
+    const base = imageUrl(NEW_PHOTO_BASE);
+    const main = element.querySelector('.gallery__main picture')!;
+    const img = main.querySelector('img')!;
+
+    expect(Array.from(main.querySelectorAll('source'), (source) => source.type)).toEqual([
+      'image/webp',
+    ]);
+    expect(main.querySelector('source')!.getAttribute('srcset')).toBe(
+      variantSrcset(NEW_PHOTO_BASE, 'webp'),
+    );
+    expect(main.querySelector('source')!.getAttribute('sizes')).toContain('636px');
+    expect(img.getAttribute('src')).toBe(`${base}-1272.jpg`);
+    expect(img.getAttribute('width')).toBe('1600');
+    expect(img.getAttribute('height')).toBe('1000');
+    expect(img.getAttribute('loading')).toBe('eager');
+    expect(img.getAttribute('fetchpriority')).toBe('high');
+
+    const thumbs = element.querySelectorAll('.gallery__thumb picture');
+    expect(thumbs).toHaveLength(2);
+    expect(thumbs[1].querySelector('source')!.getAttribute('srcset')).toBe(
+      variantSrcset(SECOND_BASE, 'webp', [480, 960, 1000]),
+    );
+    expect(thumbs[0].querySelector('source')!.getAttribute('sizes')).toBe('204px');
+    expect(thumbs[0].querySelector('img')!.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('keeps the plain images for old photos', async () => {
+    const { element } = await create();
+
+    expect(element.querySelector('picture')).toBeNull();
+    expect(element.querySelector('.gallery__photo')!.getAttribute('srcset')).toBeNull();
+  });
+
+  it('keeps the transition and waits for the picture to load', async () => {
+    const { fixture, element, next } = await create(NEW_IMAGES);
+    const photos = () => element.querySelectorAll<HTMLElement>('.gallery__photo');
+    const loading = () => photos()[photos().length - 1];
+
+    expect(loading().className).toContain('gallery__photo');
+    next.click();
+    await fixture.whenStable();
+
+    expect(photos()).toHaveLength(2);
+    expect(photos()[0].getAttribute('aria-hidden')).toBe('true');
+    expect(loading().classList).toContain('gallery__photo--pending');
+
+    loading().querySelector('img')!.dispatchEvent(new Event('load'));
+    await fixture.whenStable();
+
+    expect(loading().classList).not.toContain('gallery__photo--pending');
+    expect(loading().classList).toContain('gallery__photo--fade');
+
+    loading().dispatchEvent(new Event('animationend'));
+    await fixture.whenStable();
+
+    expect(photos()).toHaveLength(1);
   });
 
   it('shows the placeholder when there are no photos', async () => {

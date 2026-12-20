@@ -7,12 +7,14 @@ import {
   input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { imageUrl } from '../../../../../shared/cats/image-url';
+import { toCoverPhoto } from '../../../../../shared/cats/cat-card-image';
 import { PublicPairedCat } from '../../../../../shared/cats/public-cats.service';
+import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
+import { PAIRED_CAT_IMAGE_SIZES } from '../../../../../shared/components/responsive-image/sizes';
 import { CATALOG_PATH } from '../../../../../shared/navigation/routes';
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, ResponsiveImage, RouterLink],
   selector: 'app-paired-cat',
   templateUrl: './paired-cat.html',
   styleUrl: './paired-cat.scss',
@@ -24,8 +26,6 @@ export class PairedCat {
   readonly compact = input(false, { transform: booleanAttribute });
 
   protected readonly catalogPath = CATALOG_PATH;
-  protected readonly image = computed(() => {
-    const coverImageUrl = this.cat().coverImageUrl;
-    return coverImageUrl ? imageUrl(coverImageUrl) : null;
-  });
+  protected readonly imageSizes = PAIRED_CAT_IMAGE_SIZES;
+  protected readonly image = computed(() => toCoverPhoto(this.cat(), ''));
 }

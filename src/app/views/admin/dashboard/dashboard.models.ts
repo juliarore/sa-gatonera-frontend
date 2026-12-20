@@ -6,6 +6,7 @@ interface DashboardCat {
   name: string;
   coverImageUrl: string | null;
   coverImageAlt: string | null;
+  coverImageBase: string | null;
 }
 
 interface DashboardUrgentCat extends DashboardCat {

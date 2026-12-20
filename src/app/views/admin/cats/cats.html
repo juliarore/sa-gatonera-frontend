@@ -148,7 +148,19 @@
                       aria-hidden="true"
                     >
                       <i class="fa-solid fa-cat" aria-hidden="true"></i>
-                      @if (cat.coverImageUrl) {
+                      @if (cat.coverImageBase) {
+                        <app-responsive-image
+                          class="cat__photo"
+                          [src]="imageUrl(cat.coverImageBase)"
+                          [widths]="thumbnailWidths"
+                          [sizes]="avatarSizes"
+                          alt=""
+                          [width]="48"
+                          [height]="48"
+                          [avif]="false"
+                          (failed)="$any($event.target).hidden = true"
+                        />
+                      } @else if (cat.coverImageUrl) {
                         <img
                           class="cat__photo"
                           [src]="imageUrl(cat.coverImageUrl)"

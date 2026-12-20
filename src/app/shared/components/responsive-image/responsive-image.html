@@ -1,5 +1,7 @@
 <picture>
-  <source type="image/avif" [attr.srcset]="avifSrcset()" [attr.sizes]="sizes()" />
+  @if (avif()) {
+    <source type="image/avif" [attr.srcset]="avifSrcset()" [attr.sizes]="sizes()" />
+  }
   <source type="image/webp" [attr.srcset]="webpSrcset()" [attr.sizes]="sizes()" />
   <img
     [attr.src]="fallbackSrc()"
@@ -11,5 +13,7 @@
     [attr.loading]="priority() ? 'eager' : 'lazy'"
     [attr.fetchpriority]="priority() ? 'high' : null"
     decoding="async"
+    (load)="loaded.emit($event)"
+    (error)="failed.emit($event)"
   />
 </picture>

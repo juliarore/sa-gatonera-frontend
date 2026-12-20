@@ -1,9 +1,18 @@
-import { CatCardImage } from '../components/cat-card/cat-card';
-import { imageUrl } from './image-url';
-import { PublicCat } from './public-cats.service';
+import { CatPhoto, toCatPhoto } from './cat-photo';
+import { PublicCat, PublicPairedCat } from './public-cats.service';
 
-export function toCatCardImage(cat: PublicCat): CatCardImage | null {
+export function toCoverPhoto(cat: PublicPairedCat, alt: string): CatPhoto | null {
   return cat.coverImageUrl
-    ? { src: imageUrl(cat.coverImageUrl), alt: cat.coverImageAlt || `Foto de ${cat.name}` }
+    ? toCatPhoto({
+        url: cat.coverImageUrl,
+        alt,
+        imageBase: cat.coverImageBase,
+        width: cat.coverImageWidth,
+        height: cat.coverImageHeight,
+      })
     : null;
+}
+
+export function toCatCardImage(cat: PublicCat): CatPhoto | null {
+  return toCoverPhoto(cat, cat.coverImageAlt || `Foto de ${cat.name}`);
 }

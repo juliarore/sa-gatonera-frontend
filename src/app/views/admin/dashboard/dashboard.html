@@ -144,7 +144,19 @@
                   <li class="item">
                     <span class="avatar" aria-hidden="true">
                       <i class="fa-solid fa-cat"></i>
-                      @if (cat.coverImageUrl) {
+                      @if (cat.coverImageBase) {
+                        <app-responsive-image
+                          class="avatar__photo"
+                          [src]="imageUrl(cat.coverImageBase)"
+                          [widths]="thumbnailWidths"
+                          [sizes]="avatarSizes"
+                          alt=""
+                          [width]="48"
+                          [height]="48"
+                          [avif]="false"
+                          (failed)="$any($event.target).hidden = true"
+                        />
+                      } @else if (cat.coverImageUrl) {
                         <img
                           class="avatar__photo"
                           [src]="imageUrl(cat.coverImageUrl)"
@@ -210,7 +222,18 @@
                   <span class="media-placeholder" aria-hidden="true">
                     <i class="fa-solid fa-paw"></i>
                   </span>
-                  @if (cat.coverImageUrl) {
+                  @if (cat.coverImageBase) {
+                    <app-responsive-image
+                      class="featured__image"
+                      [src]="imageUrl(cat.coverImageBase)"
+                      [widths]="thumbnailWidths"
+                      alt=""
+                      [width]="480"
+                      [height]="320"
+                      [avif]="false"
+                      (failed)="$any($event.target).hidden = true"
+                    />
+                  } @else if (cat.coverImageUrl) {
                     <img
                       class="featured__image"
                       [src]="imageUrl(cat.coverImageUrl)"

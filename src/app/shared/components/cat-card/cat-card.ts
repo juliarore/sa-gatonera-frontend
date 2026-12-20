@@ -15,19 +15,17 @@ import {
 import { RouterLink } from '@angular/router';
 import { GENDER_LABELS, JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../cats/cat.constants';
 import { catTags } from '../../cats/cat-tags';
+import { CatPhoto } from '../../cats/cat-photo';
 import { CatCharacteristic, CatGender, Compatibility } from '../../cats/cat.models';
+import { ResponsiveImage } from '../responsive-image/responsive-image';
+import { CAT_CARD_IMAGE_SIZES } from '../responsive-image/sizes';
 import { fitTags } from './fit-tags';
-
-export interface CatCardImage {
-  src: string;
-  alt: string;
-}
 
 const IMAGE_WIDTH = 822;
 const IMAGE_HEIGHT = 500;
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, ResponsiveImage, RouterLink],
   selector: 'app-cat-card',
   templateUrl: './cat-card.html',
   styleUrl: './cat-card.scss',
@@ -42,7 +40,7 @@ export class CatCard {
   readonly compatibleWithCats = input<Compatibility | null>(null);
   readonly compatibleWithDogs = input<Compatibility | null>(null);
   readonly compatibleWithChildren = input<Compatibility | null>(null);
-  readonly image = input<CatCardImage | null>(null);
+  readonly image = input<CatPhoto | null>(null);
   readonly tags = input<readonly string[] | null>(null);
   readonly tagRows = input<number | null>(null);
   readonly isUrgent = input(false, { transform: booleanAttribute });
@@ -56,6 +54,7 @@ export class CatCard {
   protected readonly jointAdoptionLabel = JOINT_ADOPTION_LABEL;
   protected readonly imageWidth = IMAGE_WIDTH;
   protected readonly imageHeight = IMAGE_HEIGHT;
+  protected readonly imageSizes = CAT_CARD_IMAGE_SIZES;
 
   protected readonly allTags = computed(
     () =>

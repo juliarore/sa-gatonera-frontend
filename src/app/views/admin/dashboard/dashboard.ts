@@ -18,7 +18,10 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { hasRole } from '../../../core/auth/auth.utils';
 import { toDisplayDateTime, toRelativeAge } from '../../../shared/cats/date';
 import { URGENT_LABEL } from '../../../shared/cats/cat.constants';
+import { THUMBNAIL_WIDTHS } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
+import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
+import { ADMIN_AVATAR_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
 import { CATS_LIST_TEXT, STATUS_LABELS } from '../cats/cat.constants';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { focusHeading } from '../../../shared/navigation/focus-heading';
@@ -43,7 +46,7 @@ import {
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({
-  imports: [BemModifierPipe, NgTemplateOutlet, RouterLink],
+  imports: [BemModifierPipe, NgTemplateOutlet, ResponsiveImage, RouterLink],
   selector: 'app-dashboard',
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
@@ -64,6 +67,8 @@ export class Dashboard {
   protected readonly pendingQuery = PENDING_REQUESTS_QUERY;
   protected readonly urgentQuery = URGENT_CATS_QUERY;
   protected readonly imageUrl = imageUrl;
+  protected readonly thumbnailWidths = THUMBNAIL_WIDTHS;
+  protected readonly avatarSizes = ADMIN_AVATAR_IMAGE_SIZES;
   protected readonly urgentLabel = URGENT_LABEL;
   protected readonly relativeAge = toRelativeAge;
   protected readonly exactDate = toDisplayDateTime;
