@@ -3,7 +3,7 @@
     <nav class="footer__nav" aria-label="Navegació del peu de pàgina">
       @for (column of columns; track column.key) {
         <div>
-          <h2 class="footer__title">{{ column.label }}</h2>
+          <p class="footer__title">{{ column.label }}</p>
           <ul class="footer__list">
             @for (link of column.links; track link.label) {
               <li>
