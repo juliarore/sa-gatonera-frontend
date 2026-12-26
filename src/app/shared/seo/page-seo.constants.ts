@@ -55,7 +55,7 @@ export const PAGE_SEO = {
   },
   catalog: {
     description:
-      'Descobreix els gats que busquen llar a Sa Gatonera, a Blanes: coneix la seva història, la seva personalitat i les seves necessitats i troba el teu company.',
+      'Descobreix els gats de Sa Gatonera que busquen una família i coneix la seva història i personalitat.',
     image: ogImage('og-gats-adopcio'),
   },
   findCompanion,
