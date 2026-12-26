@@ -39,6 +39,7 @@ import {
   FIND_COMPANION_RESULTS_PATH,
   HOME_PATH,
 } from '../../../../shared/navigation/routes';
+import { catOgImage } from '../../../../shared/seo/cat-og-image';
 import { catSeoDescription } from '../../../../shared/seo/cat-description';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
 import { AdoptionForm } from './adoption-form/adoption-form';
@@ -185,7 +186,7 @@ export class CatDetail {
     } else {
       this.title.setTitle(pageTitle(result.name));
       runInInjectionContext(this.injector, () =>
-        setPageSeo({ description: catSeoDescription(result) }),
+        setPageSeo({ description: catSeoDescription(result), image: catOgImage(result) }),
       );
     }
 

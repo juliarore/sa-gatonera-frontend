@@ -26,7 +26,7 @@ export interface CatPhoto {
   variants: CatPhotoVariants | null;
 }
 
-function variantWidths(width: number): number[] {
+export function variantWidths(width: number): number[] {
   const largest = Math.min(width, MAX_VARIANT_WIDTH);
   return [...VARIANT_WIDTHS.filter((item) => item < largest), largest];
 }

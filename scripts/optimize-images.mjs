@@ -1,4 +1,4 @@
-import { mkdir, stat } from 'node:fs/promises';
+import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
@@ -35,7 +35,17 @@ const PRESETS = {
     sizes: '100vw',
     quality: { avif: 60, webp: 80, jpg: 82 },
   },
+  og: {
+    width: 1200,
+    height: 630,
+    quality: 82,
+    maxBytes: 150 * 1024,
+    outputDir: 'public/images/og',
+  },
 };
+
+const MIN_OG_QUALITY = 60;
+const OG_QUALITY_STEP = 2;
 
 const ENCODERS = {
   avif: (image, quality) => image.avif({ quality, effort: 4 }),
@@ -43,7 +53,7 @@ const ENCODERS = {
   jpg: (image, quality) => image.jpeg({ quality, progressive: true, mozjpeg: true }),
 };
 
-const USAGE = `Usage: npm run images -- <original> [--preset hero|card|detail] [--name <name>] [--widths 960,1440] [--quality 60 | avif=60,webp=80,jpg=82] [--out <dir>]
+const USAGE = `Usage: npm run images -- <original> [--preset hero|card|detail|og] [--name <name>] [--widths 960,1440] [--quality 60 | avif=60,webp=80,jpg=82] [--out <dir>] [--focus 0.5,0.5]
 Output: <out>/<name>-<width>.<avif|webp|jpg>, e.g. --out public/images/home/about (default: public/images/<name>)`;
 
 function fail(message) {
@@ -88,6 +98,7 @@ const { values, positionals } = parseArgs({
     widths: { type: 'string' },
     quality: { type: 'string' },
     out: { type: 'string' },
+    focus: { type: 'string', default: '0.5,0.5' },
   },
 });
 
@@ -98,7 +109,48 @@ const preset = PRESETS[values.preset];
 if (!preset) fail(`Unknown preset "${values.preset}"`);
 
 const name = values.name ?? basename(input, extname(input));
-const outputDir = values.out ?? join('public/images', name);
+const outputDir = values.out ?? preset.outputDir ?? join('public/images', name);
+async function generateOg() {
+  const [focusX, focusY] = values.focus.split(',').map(Number);
+  if (![focusX, focusY].every((value) => value >= 0 && value <= 1)) {
+    fail(`Invalid --focus "${values.focus}"`);
+  }
+  const { width, height } = preset;
+  const source = sharp(input).rotate();
+  const { width: sourceWidth, height: sourceHeight } = await sharp(input).metadata();
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const scaledWidth = Math.max(width, Math.round(sourceWidth * scale));
+  const scaledHeight = Math.max(height, Math.round(sourceHeight * scale));
+  const left = Math.min(
+    Math.max(Math.round(focusX * scaledWidth - width / 2), 0),
+    scaledWidth - width,
+  );
+  const top = Math.min(
+    Math.max(Math.round(focusY * scaledHeight - height / 2), 0),
+    scaledHeight - height,
+  );
+  const cropped = await source
+    .resize({ width: scaledWidth, height: scaledHeight })
+    .extract({ left, top, width, height })
+    .toBuffer();
+
+  await mkdir(outputDir, { recursive: true });
+  const file = join(outputDir, `${name}.jpg`);
+  let quality = preset.quality;
+  let data = await ENCODERS.jpg(sharp(cropped), quality).toBuffer();
+  while (data.length > preset.maxBytes && quality > MIN_OG_QUALITY) {
+    quality -= OG_QUALITY_STEP;
+    data = await ENCODERS.jpg(sharp(cropped), quality).toBuffer();
+  }
+  await writeFile(file, data);
+  console.log(`${file}  q${quality}  ${(data.length / 1024).toFixed(1)} KB`);
+}
+
+if (values.preset === 'og') {
+  await generateOg();
+  process.exit(0);
+}
+
 const qualityOverride = values.quality ? parseQuality(values.quality) : {};
 const qualityTable = { ...preset.quality, ...qualityOverride };
 const requestedWidths = values.widths ? parseWidths(values.widths) : preset.widths;

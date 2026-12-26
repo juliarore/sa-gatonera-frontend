@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { DestroyRef, inject } from '@angular/core';
 import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
-import { PageSeo } from './page-seo.constants';
+import { DEFAULT_OG_IMAGE, PageSeo } from './page-seo.constants';
 import { SITE_URL } from './site';
 
 const SITE_NAME = 'Sa Gatonera Blanes';
@@ -21,6 +21,7 @@ const MANAGED_SELECTORS = [
 const CANONICAL_SELECTOR = "link[rel='canonical']";
 
 export function setPageSeo({ description, noindex = false, image }: PageSeo): void {
+  const ogImage = noindex ? image : (image ?? DEFAULT_OG_IMAGE);
   const meta = inject(Meta);
   const document = inject(DOCUMENT);
   const route = inject(ActivatedRoute).snapshot;
@@ -37,7 +38,14 @@ export function setPageSeo({ description, noindex = false, image }: PageSeo): vo
     { property: 'og:site_name', content: SITE_NAME },
     { property: 'og:locale', content: 'ca_ES' },
     { name: 'twitter:card', content: 'summary_large_image' },
-    ...(image ? [{ property: 'og:image', content: image }] : []),
+    ...(ogImage
+      ? [
+          {
+            property: 'og:image',
+            content: /^https?:\/\//.test(ogImage) ? ogImage : `${SITE_URL}${ogImage}`,
+          },
+        ]
+      : []),
     ...(noindex ? [{ name: 'robots', content: 'noindex' }] : []),
   ];
   tags.forEach((tag) => meta.updateTag(tag));

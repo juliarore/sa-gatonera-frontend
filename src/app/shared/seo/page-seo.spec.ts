@@ -4,7 +4,8 @@ import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { setPageSeo } from './page-seo';
-import { PAGE_SEO, PageSeo } from './page-seo.constants';
+import { DEFAULT_OG_IMAGE, PAGE_SEO, PageSeo } from './page-seo.constants';
+import { SITE_URL } from './site';
 
 let seo: PageSeo;
 
@@ -56,17 +57,35 @@ describe('setPageSeo', () => {
     expect(content("name='twitter:card'")).toBe('summary_large_image');
   });
 
-  it('omits og:image and robots by default', async () => {
+  it('falls back to the default image and omits robots', async () => {
     await open({ description: 'x' });
 
-    expect(meta.getTag("property='og:image'")).toBeNull();
+    expect(content("property='og:image'")).toBe(`${SITE_URL}${DEFAULT_OG_IMAGE}`);
     expect(meta.getTag("name='robots'")).toBeNull();
   });
 
-  it('sets og:image when an image is given', async () => {
+  it('gives the home page the default image', async () => {
+    await open(PAGE_SEO.home);
+
+    expect(content("property='og:image'")).toBe(`${SITE_URL}${DEFAULT_OG_IMAGE}`);
+  });
+
+  it('turns a relative image into an absolute URL', async () => {
+    await open(PAGE_SEO.about);
+
+    expect(content("property='og:image'")).toBe(`${SITE_URL}/images/og/og-sobre-nosaltres.jpg`);
+  });
+
+  it('keeps an absolute image as it is', async () => {
     await open({ description: 'x', image: 'https://example.com/a.jpg' });
 
     expect(content("property='og:image'")).toBe('https://example.com/a.jpg');
+  });
+
+  it('adds no default image to noindex pages', async () => {
+    await open({ description: 'x', noindex: true });
+
+    expect(meta.getTag("property='og:image'")).toBeNull();
   });
 
   it('sets robots noindex only when requested', async () => {
