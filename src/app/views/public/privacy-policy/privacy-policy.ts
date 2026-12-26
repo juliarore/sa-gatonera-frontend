@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LegalPage } from '../../../shared/components/legal-page/legal-page';
-import { setPageDescription } from '../../../shared/seo/page-description';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 
 @Component({
   selector: 'app-privacy-policy',
@@ -10,8 +11,6 @@ import { setPageDescription } from '../../../shared/seo/page-description';
 })
 export class PrivacyPolicy {
   constructor() {
-    setPageDescription(
-      "Consulta com l'Associació Sa Gatonera Blanes tracta les teves dades personals, durant quant de temps les conserva i quins drets pots exercir.",
-    );
+    setPageSeo(PAGE_SEO.privacyPolicy);
   }
 }

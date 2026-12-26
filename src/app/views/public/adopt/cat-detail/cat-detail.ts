@@ -10,6 +10,7 @@ import {
   Injector,
   makeStateKey,
   PLATFORM_ID,
+  runInInjectionContext,
   signal,
   TransferState,
 } from '@angular/core';
@@ -38,6 +39,8 @@ import {
   FIND_COMPANION_RESULTS_PATH,
   HOME_PATH,
 } from '../../../../shared/navigation/routes';
+import { catSeoDescription } from '../../../../shared/seo/cat-description';
+import { setPageSeo } from '../../../../shared/seo/page-seo';
 import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
@@ -45,7 +48,6 @@ import { PairedCat } from './paired-cat/paired-cat';
 type CatResult = PublicCatDetail | 'not-found' | 'error';
 
 const CATALOG_LABEL = 'Gats en adopció';
-const DESCRIPTION_WORDS = 25;
 const ADOPTION_COST_INFO =
   "El cost inclou les revisions veterinàries, les desparasitacions, les vacunes, els tests de leucèmia i immunodeficiència felina, el microxip i la cartilla sanitària, així com l'esterilització a partir dels 6 mesos.";
 const COST_FORMAT = new Intl.NumberFormat('es-ES', {
@@ -56,13 +58,6 @@ const COST_FORMAT = new Intl.NumberFormat('es-ES', {
 
 function pageTitle(prefix: string): string {
   return `${prefix} | ${CATALOG_LABEL} | Sa Gatonera Blanes`;
-}
-
-function summarize(text: string): string {
-  const words = text.trim().split(/\s+/);
-  return words.length > DESCRIPTION_WORDS
-    ? `${words.slice(0, DESCRIPTION_WORDS).join(' ')}…`
-    : words.join(' ');
 }
 
 @Component({
@@ -143,8 +138,6 @@ export class CatDetail {
         takeUntilDestroyed(),
       )
       .subscribe((result) => this.show(result));
-
-    this.destroyRef.onDestroy(() => this.meta.removeTag("name='description'"));
   }
 
   private cameFromResults(): boolean {
@@ -191,7 +184,9 @@ export class CatDetail {
       this.meta.removeTag("name='description'");
     } else {
       this.title.setTitle(pageTitle(result.name));
-      this.meta.updateTag({ name: 'description', content: summarize(result.story) });
+      runInInjectionContext(this.injector, () =>
+        setPageSeo({ description: catSeoDescription(result) }),
+      );
     }
 
     if (focusHeading) {

@@ -3,6 +3,7 @@ import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { legalPageSpecs } from '../../../shared/components/legal-page/legal-page.testing';
 import { PrivacyPolicy } from './privacy-policy';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 
 describe('PrivacyPolicy', () => {
   async function create() {
@@ -61,6 +62,8 @@ describe('PrivacyPolicy', () => {
 
   it('sets the meta description', async () => {
     await create();
-    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toContain('dades personals');
+    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
+      PAGE_SEO.privacyPolicy.description,
+    );
   });
 });

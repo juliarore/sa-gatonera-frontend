@@ -7,8 +7,6 @@ import {
 
 export const CONTACT_PAGE_TEXT = {
   title: 'Contacta amb nosaltres',
-  description:
-    'Escriu a Sa Gatonera per resoldre dubtes sobre adopció, acollida, voluntariat, fer-te soci o sòcia, col·laboracions o qualsevol altra consulta.',
   intro:
     "Escriu-nos si tens dubtes sobre l'adopció o l'acollida d'un gat, si vols col·laborar amb nosaltres o per a qualsevol altra consulta.",
   channelsIntro: 'També ens pots contactar a través de:',

@@ -8,6 +8,7 @@ import { CollaboratePage } from './collaborate';
 function text(node: Element): string {
   return node.textContent!.replace(/\s+/g, ' ').trim();
 }
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 
 describe('CollaboratePage', () => {
   async function create() {
@@ -116,8 +117,8 @@ describe('CollaboratePage', () => {
   it('sets the meta description', async () => {
     await create();
 
-    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toContain(
-      'Descobreix com col·laborar amb Sa Gatonera',
+    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
+      PAGE_SEO.collaborate.description,
     );
   });
 });

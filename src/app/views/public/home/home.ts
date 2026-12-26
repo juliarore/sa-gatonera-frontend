@@ -4,10 +4,8 @@ import { HomeCollaborate } from './home-collaborate/home-collaborate';
 import { FeaturedCats } from '../../../shared/components/featured-cats/featured-cats';
 import { FindCompanion } from './find-companion/find-companion';
 import { Hero } from './hero/hero';
-import { setPageDescription } from '../../../shared/seo/page-description';
-
-const HOME_META_DESCRIPTION =
-  "Sa Gatonera és una associació de voluntaris de Blanes dedicada a protegir els gats, cuidar les colònies felines i promoure l'adopció responsable.";
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 
 @Component({
   imports: [Hero, FeaturedCats, FindCompanion, HomeAbout, HomeCollaborate],
@@ -16,6 +14,6 @@ const HOME_META_DESCRIPTION =
 })
 export class Home {
   constructor() {
-    setPageDescription(HOME_META_DESCRIPTION);
+    setPageSeo(PAGE_SEO.home);
   }
 }

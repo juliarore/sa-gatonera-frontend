@@ -7,15 +7,13 @@ import { ABOUT_IMAGES, ABOUT_LINKS } from './about.constants';
 import { CareAreas } from './care-areas/care-areas';
 import { ColonyStats } from './colony-stats/colony-stats';
 import { DocumentaryVideo } from './documentary-video/documentary-video';
-import { setPageDescription } from '../../../shared/seo/page-description';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
   { label: 'Sobre nosaltres' },
 ];
-
-const DESCRIPTION =
-  'Coneix Sa Gatonera, una associació de Blanes dedicada a la protecció dels gats, la gestió de colònies felines i les adopcions responsables.';
 
 @Component({
   selector: 'app-about-page',
@@ -30,6 +28,6 @@ export class AboutPage {
   protected readonly links = ABOUT_LINKS;
 
   constructor() {
-    setPageDescription(DESCRIPTION);
+    setPageSeo(PAGE_SEO.about);
   }
 }

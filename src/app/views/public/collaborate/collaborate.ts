@@ -7,15 +7,13 @@ import { ResponsiveImage } from '../../../shared/components/responsive-image/res
 import { CONTACT_FORM_ANCHOR, CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { FadeIn } from '../../../shared/motion/fade-in';
 import { COLLABORATE_CONTACT_PARAMS, COLLABORATE_IMAGES } from './collaborate.constants';
-import { setPageDescription } from '../../../shared/seo/page-description';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
   { label: 'Col·labora' },
 ];
-
-const DESCRIPTION =
-  'Descobreix com col·laborar amb Sa Gatonera: donacions econòmiques i materials, voluntariat i com fer-te soci o sòcia.';
 
 @Component({
   selector: 'app-collaborate-page',
@@ -34,7 +32,7 @@ export class CollaboratePage {
   protected readonly contactFragment = CONTACT_FORM_ANCHOR;
 
   constructor() {
-    setPageDescription(DESCRIPTION);
+    setPageSeo(PAGE_SEO.collaborate);
 
     inject(Router)
       .events.pipe(

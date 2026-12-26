@@ -7,15 +7,13 @@ import { FadeIn } from '../../../../shared/motion/fade-in';
 import { HOME_PATH } from '../../../../shared/navigation/routes';
 import { CONTACT_EMAIL } from '../../../../shared/navigation/social-links';
 import { PROCESS_IMAGES, PROCESS_LINKS } from './process.constants';
-import { setPageDescription } from '../../../../shared/seo/page-description';
+import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
   { label: "Procés d'adopció" },
 ];
-
-const DESCRIPTION =
-  "Com funciona el procés d'adopció de Sa Gatonera, des del primer contacte fins a la formalització de l'adopció.";
 
 @Component({
   selector: 'app-adoption-process-page',
@@ -31,6 +29,6 @@ export class AdoptionProcessPage {
   protected readonly email = CONTACT_EMAIL;
 
   constructor() {
-    setPageDescription(DESCRIPTION);
+    setPageSeo(PAGE_SEO.process);
   }
 }

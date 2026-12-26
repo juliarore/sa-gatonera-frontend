@@ -3,6 +3,7 @@ import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { legalPageSpecs } from '../../../shared/components/legal-page/legal-page.testing';
 import { LegalNotice } from './legal-notice';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 
 describe('LegalNotice', () => {
   async function create() {
@@ -55,8 +56,8 @@ describe('LegalNotice', () => {
 
   it('sets the meta description', async () => {
     await create();
-    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toContain(
-      'Informació legal',
+    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
+      PAGE_SEO.legalNotice.description,
     );
   });
 });

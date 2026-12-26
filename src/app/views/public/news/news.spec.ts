@@ -1,9 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { Meta } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
 import { NewsPage } from './news';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 
 describe('NewsPage', () => {
   async function create() {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(NewsPage);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
@@ -22,7 +25,7 @@ describe('NewsPage', () => {
     await create();
 
     expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
-      "Novetats i notícies de Sa Gatonera, l'associació de gats de Blanes.",
+      PAGE_SEO.news.description,
     );
   });
 });

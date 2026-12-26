@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LegalPage } from '../../../shared/components/legal-page/legal-page';
-import { setPageDescription } from '../../../shared/seo/page-description';
-
-const WEBSITE_HOST = 'sagatonerablanes.netlify.app';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
+import { SITE_HOST, SITE_URL } from '../../../shared/seo/site';
 
 @Component({
   selector: 'app-legal-notice',
@@ -11,12 +11,10 @@ const WEBSITE_HOST = 'sagatonerablanes.netlify.app';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LegalNotice {
-  protected readonly websiteHost = WEBSITE_HOST;
-  protected readonly websiteUrl = `https://${WEBSITE_HOST}`;
+  protected readonly websiteHost = SITE_HOST;
+  protected readonly websiteUrl = SITE_URL;
 
   constructor() {
-    setPageDescription(
-      "Informació legal del lloc web de l'Associació Sa Gatonera Blanes: titularitat, condicions d'ús, propietat intel·lectual i responsabilitat.",
-    );
+    setPageSeo(PAGE_SEO.legalNotice);
   }
 }

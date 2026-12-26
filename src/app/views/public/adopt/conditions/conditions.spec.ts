@@ -6,6 +6,7 @@ import { AdoptionConditionsPage } from './conditions';
 function text(node: Element): string {
   return node.textContent!.replace(/\s+/g, ' ').trim();
 }
+import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 
 describe('AdoptionConditionsPage', () => {
   async function create() {
@@ -169,8 +170,8 @@ describe('AdoptionConditionsPage', () => {
   it('sets the meta description', async () => {
     await create();
 
-    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toContain(
-      'Condicions per adoptar un gat de Sa Gatonera',
+    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
+      PAGE_SEO.conditions.description,
     );
   });
 });

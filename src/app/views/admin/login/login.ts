@@ -8,13 +8,11 @@ import {
   ElementRef,
   inject,
   Injector,
-  OnDestroy,
   signal,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { merge } from 'rxjs';
 import { EXPIRED_PARAM, RETURN_URL_PARAM } from '../../../core/auth/auth.constants';
@@ -28,6 +26,8 @@ import {
   requiredText,
 } from '../../../shared/forms/validators';
 import { ADMIN_PATH, HOME_PATH } from '../../../shared/navigation/routes';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 import { httpStatus } from '../shared/http-status';
 import {
   LOGIN_FORM_ERRORS,
@@ -37,7 +37,6 @@ import {
 } from './login.constants';
 
 const ID_PREFIX = 'login-';
-const ROBOTS_SELECTOR = "name='robots'";
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -45,12 +44,11 @@ const ROBOTS_SELECTOR = "name='robots'";
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
-export class Login implements OnDestroy {
+export class Login {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly meta = inject(Meta);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
@@ -88,11 +86,7 @@ export class Login implements OnDestroy {
   });
 
   constructor() {
-    this.meta.updateTag({ name: 'robots', content: 'noindex, nofollow' });
-  }
-
-  ngOnDestroy(): void {
-    this.meta.removeTag(ROBOTS_SELECTOR);
+    setPageSeo(PAGE_SEO.login);
   }
 
   protected fieldId(name: string): string {

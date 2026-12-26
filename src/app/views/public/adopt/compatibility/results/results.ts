@@ -21,6 +21,8 @@ import { BELOW_TABLET_QUERY } from '../../../../../shared/navigation/breakpoints
 import { focusHeading } from '../../../../../shared/navigation/focus-heading';
 import { FROM_RESULTS_STATE } from '../../../../../shared/navigation/results-origin';
 import { CATALOG_PATH, FIND_COMPANION_PATH } from '../../../../../shared/navigation/routes';
+import { PAGE_SEO } from '../../../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { PairedCat } from '../../cat-detail/paired-cat/paired-cat';
 import {
   CompatibilityResult,
@@ -97,6 +99,7 @@ export class Results {
   });
 
   constructor() {
+    setPageSeo(PAGE_SEO.results);
     focusHeading(this.injector, this.heading);
     afterNextRender(() => this.watchLayout());
 

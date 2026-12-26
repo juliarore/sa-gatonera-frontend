@@ -9,15 +9,13 @@ import {
   CONDITIONS_LINKS,
   CONDITIONS_PHOTO_SIZES,
 } from './conditions.constants';
-import { setPageDescription } from '../../../../shared/seo/page-description';
+import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
   { label: "Condicions d'adopció" },
 ];
-
-const DESCRIPTION =
-  "Condicions per adoptar un gat de Sa Gatonera: què cal tenir en compte, què inclou l'adopció, el cost i el seguiment posterior.";
 
 @Component({
   selector: 'app-adoption-conditions-page',
@@ -33,6 +31,6 @@ export class AdoptionConditionsPage {
   protected readonly photoSizes = CONDITIONS_PHOTO_SIZES;
 
   constructor() {
-    setPageDescription(DESCRIPTION);
+    setPageSeo(PAGE_SEO.conditions);
   }
 }

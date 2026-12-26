@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { setPageDescription } from '../../../shared/seo/page-description';
-
-const DESCRIPTION = "Novetats i notícies de Sa Gatonera, l'associació de gats de Blanes.";
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 
 @Component({
   selector: 'app-news-page',
@@ -11,6 +10,6 @@ const DESCRIPTION = "Novetats i notícies de Sa Gatonera, l'associació de gats 
 })
 export class NewsPage {
   constructor() {
-    setPageDescription(DESCRIPTION);
+    setPageSeo(PAGE_SEO.news);
   }
 }

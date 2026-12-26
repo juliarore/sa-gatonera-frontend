@@ -6,7 +6,8 @@ import { HOME_PATH } from '../../../shared/navigation/routes';
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../../shared/navigation/social-links';
 import { CONTACT_PAGE_TEXT } from './contact.constants';
 import { ContactForm } from './contact-form/contact-form';
-import { setPageDescription } from '../../../shared/seo/page-description';
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
@@ -28,6 +29,6 @@ export class ContactPage {
   protected readonly asideImageSizes = ASIDE_IMAGE_SIZES;
 
   constructor() {
-    setPageDescription(CONTACT_PAGE_TEXT.description);
+    setPageSeo(PAGE_SEO.contact);
   }
 }

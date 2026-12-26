@@ -17,6 +17,8 @@ import { Breadcrumb, BreadcrumbItem } from '../../../../../shared/components/bre
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
 import { focusHeading } from '../../../../../shared/navigation/focus-heading';
 import { FIND_COMPANION_RESULTS_PATH, HOME_PATH } from '../../../../../shared/navigation/routes';
+import { PAGE_SEO } from '../../../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { CompatibilityResultsService } from '../compatibility-results.service';
 import { ANY, Answers, EMPTY_ANSWERS } from '../recommendation-request';
 import { Option, QUESTIONS } from './questions';
@@ -60,6 +62,7 @@ export class Questionnaire {
   protected readonly isLast = computed(() => this.step() === this.total - 1);
 
   constructor() {
+    setPageSeo(PAGE_SEO.findCompanion);
     afterNextRender(() => this.loadCharacteristics());
   }
 

@@ -6,6 +6,7 @@ import { AboutPage } from './about';
 function text(node: Element): string {
   return node.textContent!.replace(/\s+/g, ' ').trim();
 }
+import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 
 describe('AboutPage', () => {
   async function create() {
@@ -94,8 +95,8 @@ describe('AboutPage', () => {
   it('sets the meta description', async () => {
     await create();
 
-    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toContain(
-      'Coneix Sa Gatonera, una associació de Blanes',
+    expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
+      PAGE_SEO.about.description,
     );
   });
 

@@ -37,6 +37,7 @@ const FEATURED = [
   featuredCat('nit', 'Nit'),
   featuredCat('lluna', 'Lluna'),
 ];
+import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 
 describe('AdoptionProcessPage', () => {
   async function create(featured: Observable<PublicCat[]> = of(FEATURED)) {
@@ -193,7 +194,7 @@ describe('AdoptionProcessPage', () => {
     await create();
 
     expect(TestBed.inject(Meta).getTag("name='description'")?.content).toBe(
-      "Com funciona el procés d'adopció de Sa Gatonera, des del primer contacte fins a la formalització de l'adopció.",
+      PAGE_SEO.process.description,
     );
   });
 });

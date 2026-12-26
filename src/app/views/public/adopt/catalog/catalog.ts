@@ -46,6 +46,8 @@ import {
 } from '../../../../shared/cats/public-cats.service';
 import { BELOW_TABLET_QUERY } from '../../../../shared/navigation/breakpoints';
 import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
+import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
+import { setPageSeo } from '../../../../shared/seo/page-seo';
 
 interface CatalogQuery {
   page: number;
@@ -149,6 +151,7 @@ export class Catalog {
   );
 
   constructor() {
+    setPageSeo(PAGE_SEO.catalog);
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const sort = params.get('sort');
       if (sort !== null && toSort(sort) === DEFAULT_SORT) {
