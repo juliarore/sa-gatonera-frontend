@@ -1,5 +1,5 @@
 <main [id]="mainId" class="login" tabindex="-1">
-  <section class="login__card card" aria-labelledby="login-title">
+  <div class="login__card card">
     <img
       class="login__logo"
       src="images/logos/logo-sa-gatonera-horizontal.png"
@@ -7,7 +7,7 @@
       width="680"
       height="268"
     />
-    <h1 class="login__title" id="login-title">{{ text.title }}</h1>
+    <h1 class="login__title">{{ text.title }}</h1>
 
     @if (expired) {
       <p class="notice notice--info" role="status">
@@ -76,5 +76,5 @@
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span class="back-link__text">{{ text.backToPublic }}</span>
     </a>
-  </section>
+  </div>
 </main>

@@ -1,4 +1,5 @@
-@let title = 'Sa Gatonera: "Entre sombras y ronroneos"';
+@let brand = 'Sa Gatonera: ';
+@let work = '"Entre sombras y ronroneos"';
 <div class="documentary__frame">
   @if (playing()) {
     <iframe
@@ -6,7 +7,7 @@
       allow="autoplay"
       allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"
-      [title]="title"
+      [title]="brand + work"
       [src]="url"
     ></iframe>
   } @else {
@@ -27,6 +28,8 @@
     >
       <i class="fa-solid fa-play" aria-hidden="true"></i>
     </button>
-    <p class="documentary__title">{{ title }}</p>
+    <p class="documentary__title">
+      {{ brand }}<span lang="es">{{ work }}</span>
+    </p>
   }
 </div>

@@ -7,6 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { GENDER_LABELS } from '../../../../../shared/cats/cat.constants';
 import { toCoverPhoto } from '../../../../../shared/cats/cat-card-image';
 import { PublicPairedCat } from '../../../../../shared/cats/public-cats.service';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
@@ -26,6 +27,7 @@ export class PairedCat {
   readonly compact = input(false, { transform: booleanAttribute });
 
   protected readonly catalogPath = CATALOG_PATH;
+  protected readonly genderLabels = GENDER_LABELS;
   protected readonly imageSizes = PAIRED_CAT_IMAGE_SIZES;
   protected readonly image = computed(() => toCoverPhoto(this.cat(), ''));
 }

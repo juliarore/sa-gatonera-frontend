@@ -42,7 +42,7 @@
               <div class="message" role="alert">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 <p>No s'han pogut carregar les característiques.</p>
-                <button type="button" class="link-button" (click)="loadCharacteristics()">
+                <button type="button" class="link-button" (click)="retryCharacteristics()">
                   Reintentar
                 </button>
               </div>
@@ -71,7 +71,7 @@
         <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
         <div class="form-alert__content">
           <p>No s'han pogut obtenir els resultats. Torna-ho a provar.</p>
-          <button type="button" class="link-button" (click)="next()">Reintentar</button>
+          <button type="button" class="link-button" (click)="retrySend()">Reintentar</button>
         </div>
       </div>
     }

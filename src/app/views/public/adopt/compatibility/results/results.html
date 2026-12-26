@@ -4,7 +4,7 @@
   @if (failed()) {
     <div class="state" role="alert">
       <p>No s'han pogut carregar els gats.</p>
-      <button type="button" class="btn btn--secondary" (click)="load()">Torna-ho a provar</button>
+      <button type="button" class="btn btn--secondary" (click)="retry()">Torna-ho a provar</button>
     </div>
   } @else if (!cards()) {
     <p class="state" role="status">Carregant…</p>

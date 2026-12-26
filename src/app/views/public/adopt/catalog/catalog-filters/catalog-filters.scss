@@ -28,7 +28,6 @@
     min-width: 8rem;
 
     @include bp.desktop {
-      order: 1;
       flex: 1 0 240px;
     }
 

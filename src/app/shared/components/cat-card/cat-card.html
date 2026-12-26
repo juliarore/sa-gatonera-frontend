@@ -65,7 +65,7 @@
         <ul #tagList class="cat-card__tags" [style.--tag-rows]="tagRows()" aria-hidden="true">
           <ng-container *ngTemplateOutlet="tagItems; context: { $implicit: shownCount() }" />
         </ul>
-        <ul class="visually-hidden" role="list">
+        <ul class="visually-hidden">
           <ng-container *ngTemplateOutlet="tagItems; context: { $implicit: allTags().length }" />
         </ul>
       }

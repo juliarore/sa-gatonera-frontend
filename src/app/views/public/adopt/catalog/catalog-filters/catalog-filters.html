@@ -1,36 +1,4 @@
 <div class="filters">
-  <div class="filters__search">
-    <label class="visually-hidden" for="catalog-search">Buscar per nom</label>
-    <i class="fa-solid fa-magnifying-glass filters__search-icon" aria-hidden="true"></i>
-    <input
-      id="catalog-search"
-      class="filters__search-input"
-      type="search"
-      placeholder="Buscar per nom"
-      autocomplete="off"
-      maxlength="50"
-      [value]="searchDraft()"
-      (input)="onSearchInput($event)"
-    />
-  </div>
-
-  <button
-    #openButton
-    type="button"
-    class="filters__open"
-    aria-haspopup="dialog"
-    (click)="openDialog()"
-  >
-    <i class="fa-solid fa-sliders filters__open-icon" aria-hidden="true"></i>
-    <span class="filters__open-label">Filtres</span>
-    @if (activeCount()) {
-      <span class="filters__badge">
-        {{ activeCount() }}
-        <span class="visually-hidden">actius</span>
-      </span>
-    }
-  </button>
-
   <div class="filters__bar">
     <app-filter-dropdown
       name="gender"
@@ -77,6 +45,38 @@
       }
     </div>
   </div>
+
+  <div class="filters__search">
+    <label class="visually-hidden" for="catalog-search">Buscar per nom</label>
+    <i class="fa-solid fa-magnifying-glass filters__search-icon" aria-hidden="true"></i>
+    <input
+      id="catalog-search"
+      class="filters__search-input"
+      type="search"
+      placeholder="Buscar per nom"
+      autocomplete="off"
+      maxlength="50"
+      [value]="searchDraft()"
+      (input)="onSearchInput($event)"
+    />
+  </div>
+
+  <button
+    #openButton
+    type="button"
+    class="filters__open"
+    aria-haspopup="dialog"
+    (click)="openDialog()"
+  >
+    <i class="fa-solid fa-sliders filters__open-icon" aria-hidden="true"></i>
+    <span class="filters__open-label">Filtres</span>
+    @if (activeCount()) {
+      <span class="filters__badge">
+        {{ activeCount() }}
+        <span class="visually-hidden">actius</span>
+      </span>
+    }
+  </button>
 </div>
 
 <dialog

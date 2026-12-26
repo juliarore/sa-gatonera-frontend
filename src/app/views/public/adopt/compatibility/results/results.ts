@@ -126,6 +126,11 @@ export class Results {
       });
   }
 
+  protected retry(): void {
+    this.load();
+    focusHeading(this.injector, this.heading);
+  }
+
   protected restart(): void {
     this.results.clear();
   }

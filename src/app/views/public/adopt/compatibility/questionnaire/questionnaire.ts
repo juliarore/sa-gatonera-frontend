@@ -78,6 +78,16 @@ export class Questionnaire {
       });
   }
 
+  protected retryCharacteristics(): void {
+    this.loadCharacteristics();
+    focusHeading(this.injector, this.heading);
+  }
+
+  protected retrySend(): void {
+    this.next();
+    focusHeading(this.injector, this.heading);
+  }
+
   protected select(value: string, checked: boolean): void {
     const { key, multiple } = this.question();
     let values: readonly string[] = [value];

@@ -4,13 +4,14 @@ import {
   PERSON_FIELD_ERRORS,
   PUBLIC_FORM_TEXT,
 } from '../../../shared/forms/public-form';
+import { NEW_TAB_NOTICE } from '../../../shared/navigation/new-tab';
 
 export const CONTACT_PAGE_TEXT = {
   title: 'Contacta amb nosaltres',
   intro:
     "Escriu-nos si tens dubtes sobre l'adopció o l'acollida d'un gat, si vols col·laborar amb nosaltres o per a qualsevol altra consulta.",
   channelsIntro: 'També ens pots contactar a través de:',
-  socialName: (label: string, handle: string) => `${label} (${handle})`,
+  socialName: (label: string, handle: string) => `${label} (${handle})${NEW_TAB_NOTICE}`,
   photoAlt: 'Dos gatets, un de negre i un de tigrat, tombats sobre una manta rosa.',
 } as const;
 

@@ -45,6 +45,7 @@ import {
   PublicCharacteristic,
 } from '../../../../shared/cats/public-cats.service';
 import { BELOW_TABLET_QUERY } from '../../../../shared/navigation/breakpoints';
+import { focusHeading } from '../../../../shared/navigation/focus-heading';
 import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
@@ -212,6 +213,7 @@ export class Catalog {
 
   protected retry(): void {
     this.reload.next();
+    focusHeading(this.injector, this.resultsTitle);
   }
 
   private watchPageSize(): void {
