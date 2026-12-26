@@ -1,6 +1,7 @@
 import { afterNextRender, Injector, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroup } from '@angular/forms';
+import { NEW_TAB_NOTICE } from '../navigation/new-tab';
 
 export type FieldErrorMessages = Record<string, Record<string, string>>;
 
@@ -17,7 +18,7 @@ export const PUBLIC_FORM_TEXT = {
 export const PRIVACY_CONSENT_TEXT = {
   before: 'He llegit i accepto la ',
   link: 'política de privacitat',
-  newTab: " (s'obre en una pestanya nova)",
+  newTab: NEW_TAB_NOTICE,
 } as const;
 
 export const PERSON_FIELD_ERRORS = {

@@ -22,7 +22,10 @@ const HOVER_POINTER_QUERY = '(hover: hover)';
   selector: 'app-public-header',
   templateUrl: './public-header.html',
   styleUrl: './public-header.scss',
-  host: { '(document:click)': 'closeAllMenusOnOutsideClick($event)' },
+  host: {
+    '(document:click)': 'closeAllMenusOnOutsideClick($event)',
+    '(document:keydown.escape)': 'closeOpenMenuOnEscape()',
+  },
 })
 export class PublicHeader {
   private readonly router = inject(Router);
@@ -125,8 +128,9 @@ export class PublicHeader {
     this.hoverOpenedGroupKey = groupKey;
   }
 
-  protected closeDropdownOnHoverEnd(groupKey: string): void {
-    if (this.hoverOpenedGroupKey !== groupKey) {
+  protected closeDropdownOnHoverEnd(event: MouseEvent, groupKey: string): void {
+    const dropdown = (event.currentTarget as HTMLElement).querySelector('.dropdown');
+    if (this.hoverOpenedGroupKey !== groupKey || dropdown?.contains(document.activeElement)) {
       return;
     }
     this.closeDropdown();
@@ -156,8 +160,11 @@ export class PublicHeader {
     }
     const groupKey = this.openGroupKey();
     if (groupKey) {
+      const hadFocus = this.host.nativeElement.contains(document.activeElement);
       this.closeDropdown();
-      this.focusElement(`#${this.getButtonId(groupKey)}`);
+      if (hadFocus) {
+        this.focusElement(`#${this.getButtonId(groupKey)}`);
+      }
     }
   }
 

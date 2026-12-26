@@ -1,4 +1,4 @@
-<header class="header" (keydown.escape)="closeOpenMenuOnEscape()">
+<header class="header">
   <div class="header__bar">
     <a class="header__brand" [routerLink]="homePath" [info]="topNavigation">
       <img
@@ -34,7 +34,7 @@
             <li
               class="nav__item"
               (mouseenter)="openDropdownOnHover(item.key)"
-              (mouseleave)="closeDropdownOnHoverEnd(item.key)"
+              (mouseleave)="closeDropdownOnHoverEnd($event, item.key)"
               (focusout)="closeDropdownOnFocusLeave($event, item.key)"
             >
               <button

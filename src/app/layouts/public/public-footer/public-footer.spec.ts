@@ -91,8 +91,8 @@ describe('Legal links and social icons', () => {
     ]);
 
     expect(labels).toEqual([
-      [true, 'Instagram'],
-      [true, 'X'],
+      [true, "Instagram (s'obre en una pestanya nova)"],
+      [true, "X (s'obre en una pestanya nova)"],
     ]);
     expect(root.querySelectorAll('.footer__main .footer__social')).toHaveLength(0);
   });

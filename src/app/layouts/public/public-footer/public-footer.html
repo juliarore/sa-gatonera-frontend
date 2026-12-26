@@ -36,7 +36,7 @@
       />
     </a>
     <p>© {{ year }} Sa Gatonera. Tots els drets reservats.</p>
-    <ul class="footer__list footer__list--social">
+    <ul class="footer__list footer__list--social" role="list">
       @for (social of socialLinks; track social.url) {
         <li>
           <a
@@ -44,7 +44,7 @@
             [href]="social.url"
             target="_blank"
             rel="noopener noreferrer"
-            [attr.aria-label]="social.label"
+            [attr.aria-label]="social.label + newTabNotice"
           >
             <i class="fa-brands" [class]="social.icon" aria-hidden="true"></i>
           </a>
