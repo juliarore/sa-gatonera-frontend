@@ -94,8 +94,8 @@
                         <button
                           type="button"
                           class="btn-icon btn-icon--danger"
-                          [attr.aria-label]="deactivateLabel(user.name)"
-                          [title]="deactivateLabel(user.name)"
+                          [attr.aria-label]="actionLabels.deactivate(user.name)"
+                          [title]="actionLabels.deactivate(user.name)"
                           (click)="pending.set({ user, action: 'deactivate' })"
                         >
                           <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
@@ -104,8 +104,8 @@
                         <button
                           type="button"
                           class="btn-icon btn-icon--danger"
-                          [attr.aria-label]="deleteLabel(user.name)"
-                          [title]="deleteLabel(user.name)"
+                          [attr.aria-label]="actionLabels.delete(user.name)"
+                          [title]="actionLabels.delete(user.name)"
                           (click)="pending.set({ user, action: 'delete' })"
                         >
                           <i class="fa-solid fa-trash" aria-hidden="true"></i>

@@ -2,6 +2,7 @@
 @use '../../../../styles/abstracts/breakpoints' as bp;
 
 @include admin.list;
+@include admin.plain-row-header;
 
 .cat {
   @include admin.identity-cell;

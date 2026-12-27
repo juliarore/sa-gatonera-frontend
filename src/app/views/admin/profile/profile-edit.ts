@@ -130,7 +130,7 @@ export class ProfileEdit {
   } | null>(null);
   private readonly passwordFieldError = signal<PasswordFieldServerError | null>(null);
 
-  private readonly wantsPassword = computed(() => {
+  protected readonly wantsPassword = computed(() => {
     this.formChange();
     return Object.values(this.passwordGroup.getRawValue()).some((value) => value !== '');
   });

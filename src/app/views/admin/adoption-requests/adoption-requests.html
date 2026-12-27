@@ -76,7 +76,7 @@
 
 <section class="card card--table" aria-labelledby="adoption-requests-title">
   <div class="card__header">
-    <h2 class="card__title" id="adoption-requests-title">{{ text.tableTitle }}</h2>
+    <h2 class="card__title" id="adoption-requests-title" tabindex="-1">{{ text.tableTitle }}</h2>
     <p class="card__meta" aria-live="polite">
       @if (results(); as result) {
         {{ listText.records(result.total) }} · {{ sortSummary() }}

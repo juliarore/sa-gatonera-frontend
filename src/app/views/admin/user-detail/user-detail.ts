@@ -24,6 +24,7 @@ import { AdminUsersService } from '../users/admin-users.service';
 import { UserActionDialog } from '../user-action-dialog/user-action-dialog';
 import {
   NEVER_LOGGED_IN,
+  USER_ACTION_LABELS,
   USER_ACTION_NOTICES,
   USER_ACTIONS_TEXT,
   USER_DETAIL_TEXT,
@@ -51,6 +52,7 @@ export class UserDetail {
   protected readonly labels = USER_FIELD_LABELS;
   protected readonly adminText = ADMIN_TEXT;
   protected readonly actionsText = USER_ACTIONS_TEXT;
+  protected readonly actionLabels = USER_ACTION_LABELS;
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly rolePills = ROLE_PILL_MODIFIERS;
   protected readonly never = NEVER_LOGGED_IN;

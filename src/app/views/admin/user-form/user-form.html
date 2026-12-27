@@ -129,6 +129,7 @@
               >
                 <i class="fa-solid fa-key" aria-hidden="true"></i>
               </button>
+              <app-announcer [message]="announcement()" />
             </div>
             <p class="form-row__help" [id]="fieldId('password') + '-help'">
               {{ text.passwordHelp }}

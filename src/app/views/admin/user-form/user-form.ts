@@ -18,6 +18,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { merge, Observable, of } from 'rxjs';
 import { ROLE_LABELS } from '../../../core/auth/auth.constants';
 import { UserRole } from '../../../core/auth/auth.models';
+import { Announcer } from '../../../shared/components/announcer/announcer';
 import { collectFieldErrors } from '../../../shared/forms/field-errors';
 import {
   email,
@@ -49,7 +50,7 @@ type UserFormMode = 'create' | 'edit';
 
 const ID_PREFIX = 'user-';
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Announcer],
   selector: 'app-user-form',
   templateUrl: './user-form.html',
   styleUrl: './user-form.scss',
@@ -104,6 +105,7 @@ export class UserForm {
   private readonly emailTaken = signal(false);
 
   protected readonly saving = signal(false);
+  protected readonly announcement = signal('');
   protected readonly alertMessage = signal<{ error: string; dataSaved: boolean } | null>(null);
 
   protected readonly wantsPassword = computed(() => {
@@ -183,6 +185,10 @@ export class UserForm {
 
   protected generate(): void {
     this.form.controls.password.setValue(generatePassword());
+    this.announcement.set('');
+    afterNextRender(() => this.announcement.set(USER_FORM_TEXT.generated), {
+      injector: this.injector,
+    });
   }
 
   protected save(): void {

@@ -176,7 +176,7 @@ export class CatGallery {
   private upload(catId: string, files: File[]): void {
     const uploaded: CatImage[] = [];
     this.busy.set(true);
-    this.progress.set({ done: 1, total: files.length });
+    this.showProgress(1, files.length);
     from(files)
       .pipe(
         concatMap((file) => this.adminCats.uploadImage(catId, file)),
@@ -194,10 +194,9 @@ export class CatGallery {
       .subscribe({
         next: (image) => {
           uploaded.push(image);
-          this.progress.set({
-            done: Math.min(uploaded.length + 1, files.length),
-            total: files.length,
-          });
+          if (uploaded.length < files.length) {
+            this.showProgress(uploaded.length + 1, files.length);
+          }
         },
         complete: () => {
           this.announce(IMAGE_TEXT.uploaded);
@@ -209,10 +208,16 @@ export class CatGallery {
       });
   }
 
+  private showProgress(done: number, total: number): void {
+    this.progress.set({ done, total });
+    this.announce(IMAGE_TEXT.progress(done, total));
+  }
+
   private saveAlt(catId: string, image: CatImage): void {
     const value = this.altDraft().trim();
     if (value.length < ALT_TEXT_MIN || value.length > ALT_TEXT_MAX) {
       this.error.set(IMAGE_TEXT.errors.altLength);
+      this.focusById(`gallery-alt-${image.id}`);
       return;
     }
     this.busy.set(true);
@@ -228,6 +233,7 @@ export class CatGallery {
       error: () => {
         this.busy.set(false);
         this.error.set(IMAGE_TEXT.errors.request);
+        this.focusById(`gallery-alt-${image.id}`);
       },
     });
   }

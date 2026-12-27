@@ -37,7 +37,7 @@ import { AdminPageLabel } from '../../../shared/navigation/admin-page-label';
 export class AdminLayout {
   private readonly router = inject(Router);
   private readonly pageLabel = inject(AdminPageLabel).current;
-  private readonly sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
+  private readonly menuPanel = viewChild.required<ElementRef<HTMLElement>>('menuPanel');
   private readonly menuToggle = viewChild.required(MenuToggle);
   private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
@@ -89,7 +89,7 @@ export class AdminLayout {
 
   constructor() {
     this.menu.connect(
-      () => this.sidebar().nativeElement,
+      () => this.menuPanel().nativeElement,
       () => this.menuToggle(),
     );
   }

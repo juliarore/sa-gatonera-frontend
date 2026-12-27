@@ -39,6 +39,7 @@ import {
 } from './admin-list';
 import { ADMIN_TEXT } from './admin-text';
 import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { listFocus } from './list-focus';
 import { ariaSort, nextSort, SortColumn, SortDirection, sortDescription } from './list-sort';
 import { DELETE_REQUEST_TEXT } from './request.constants';
 import { AriaSort } from './sort-header';
@@ -84,6 +85,7 @@ export abstract class RequestList<T extends RequestListItem, S extends string, F
   private readonly injector = inject(Injector);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
   private readonly searchInput$ = new Subject<string>();
+  private readonly focus = listFocus();
 
   protected readonly listText = ADMIN_LIST_TEXT;
   protected readonly adminText = ADMIN_TEXT;
@@ -137,6 +139,7 @@ export abstract class RequestList<T extends RequestListItem, S extends string, F
             tap((results) => {
               this.results.set(results);
               this.loading.set(false);
+              this.focus.restore();
             }),
             catchError(() => {
               this.error.set(true);
@@ -164,9 +167,11 @@ export abstract class RequestList<T extends RequestListItem, S extends string, F
 
   protected clearFilters(): void {
     this.updateUrl({ search: '', filters: this.emptyFilters() });
+    this.focus.moveToSearch();
   }
 
   protected sortBy(sort: S): void {
+    this.focus.keepSortButton();
     this.updateUrl(
       nextSort(this.state(), sort, {
         sort: this.config.defaultSort,
@@ -181,6 +186,7 @@ export abstract class RequestList<T extends RequestListItem, S extends string, F
 
   protected goToPage(page: number): void {
     if (isNavigablePage(page, this.results())) {
+      this.focus.moveToTableTitle();
       this.updateUrl({ page });
     }
   }

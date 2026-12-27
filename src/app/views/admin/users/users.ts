@@ -25,8 +25,8 @@ import { UserActionDialog } from '../user-action-dialog/user-action-dialog';
 import {
   NEVER_LOGGED_IN,
   USER_ACTION_NOTICES,
-  USER_ACTIONS_TEXT,
   USER_FIELD_LABELS,
+  USER_ACTION_LABELS,
   USERS_LIST_TEXT,
   userStatus,
 } from './user.constants';
@@ -62,9 +62,7 @@ export class Users {
   protected readonly status = userStatus;
   protected readonly dateTime = toDisplayDateTime;
   protected readonly editLabel = (name: string) => `${ADMIN_TEXT.edit} ${name}`;
-  protected readonly deactivateLabel = (name: string) =>
-    `${USER_ACTIONS_TEXT.deactivate} de ${name}`;
-  protected readonly deleteLabel = (name: string) => `${USER_ACTIONS_TEXT.delete} de ${name}`;
+  protected readonly actionLabels = USER_ACTION_LABELS;
 
   protected readonly users = signal<AdminUser[] | null>(null);
   protected readonly loading = signal(true);

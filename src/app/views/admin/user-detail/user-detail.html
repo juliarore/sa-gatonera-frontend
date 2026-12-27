@@ -57,6 +57,7 @@
       <button
         type="button"
         class="btn btn--secondary btn--danger btn--auto-width"
+        [attr.aria-label]="actionLabels.deactivate(data.name)"
         (click)="action.set('deactivate')"
       >
         <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
@@ -66,6 +67,7 @@
       <button
         type="button"
         class="btn btn--secondary btn--auto-width"
+        [attr.aria-label]="actionLabels.reactivate(data.name)"
         (click)="action.set('reactivate')"
       >
         <i class="fa-solid fa-user-check" aria-hidden="true"></i>
@@ -74,6 +76,7 @@
       <button
         type="button"
         class="btn btn--secondary btn--danger btn--auto-width"
+        [attr.aria-label]="actionLabels.delete(data.name)"
         (click)="action.set('delete')"
       >
         <i class="fa-solid fa-trash" aria-hidden="true"></i>

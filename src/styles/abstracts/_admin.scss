@@ -358,6 +358,12 @@
   }
 }
 
+@mixin plain-row-header {
+  .table tbody th {
+    font-weight: inherit;
+  }
+}
+
 @mixin data-table {
   .table {
     th,

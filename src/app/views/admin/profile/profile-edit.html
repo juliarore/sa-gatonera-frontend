@@ -69,6 +69,7 @@
                   type="password"
                   [formControlName]="field.name"
                   [autocomplete]="field.autocomplete"
+                  [attr.aria-required]="wantsPassword() ? 'true' : null"
                   [id]="fieldId(field.name)"
                   [attr.aria-invalid]="fieldErrs[field.name] ? 'true' : null"
                   [attr.aria-describedby]="describedBy(fieldErrs, field.name)"

@@ -42,7 +42,7 @@
       {{ announcement() }}
     </div>
     @if (progress(); as current) {
-      <p role="status">{{ t.progress(current.done, current.total) }}</p>
+      <p>{{ t.progress(current.done, current.total) }}</p>
     }
     @if (!editing() && error(); as message) {
       <p class="message" role="alert">
@@ -105,7 +105,9 @@
           @if (editable()) {
             @if (editMode(image.id) === 'remove') {
               <div class="photo__panel">
-                <p class="photo__question">{{ t.confirmText }}</p>
+                <p class="photo__question" [id]="'gallery-question-' + image.id">
+                  {{ t.confirmText }}
+                </p>
                 @if (error(); as message) {
                   <p class="message" role="alert">
                     <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
@@ -125,6 +127,7 @@
                     type="button"
                     class="btn btn--secondary btn--small"
                     [id]="'gallery-cancel-' + image.id"
+                    [attr.aria-describedby]="'gallery-question-' + image.id"
                     (click)="cancelEdit()"
                   >
                     {{ t.cancel }}

@@ -1,4 +1,4 @@
-import { Component, effect, input, output } from '@angular/core';
+import { afterNextRender, Component, effect, input, output, signal } from '@angular/core';
 import { ADMIN_TEXT } from '../shared/admin-text';
 
 const NOTICE_VISIBLE_MS = 8000;
@@ -18,8 +18,10 @@ export class StatusNotice {
   readonly expired = output<void>();
 
   protected readonly closeLabel = ADMIN_TEXT.closeMessage;
+  protected readonly rendered = signal(false);
 
   constructor() {
+    afterNextRender(() => this.rendered.set(true));
     effect((onCleanup) => {
       if (!this.notice()) {
         return;

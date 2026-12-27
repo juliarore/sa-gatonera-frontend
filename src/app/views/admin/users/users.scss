@@ -2,14 +2,11 @@
 
 @include admin.list-page;
 @include admin.data-table;
+@include admin.plain-row-header;
 
 .table {
   thead th {
     height: var(--size-touch);
-  }
-
-  tbody th {
-    font-weight: inherit;
   }
 
   &__email {

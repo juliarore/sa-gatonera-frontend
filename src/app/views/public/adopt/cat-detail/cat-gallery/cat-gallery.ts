@@ -11,6 +11,7 @@ import {
 import { JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../../../../shared/cats/cat.constants';
 import { CatPhoto, toCatPhoto } from '../../../../../shared/cats/cat-photo';
 import { PublicCatImage } from '../../../../../shared/cats/public-cats.service';
+import { Announcer } from '../../../../../shared/components/announcer/announcer';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
 import {
   CAT_PHOTO_IMAGE_SIZES,
@@ -26,7 +27,7 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 type GalleryDirection = 'next' | 'prev';
 
 @Component({
-  imports: [ResponsiveImage],
+  imports: [Announcer, ResponsiveImage],
   selector: 'app-cat-gallery',
   templateUrl: './cat-gallery.html',
   styleUrl: './cat-gallery.scss',
@@ -56,6 +57,7 @@ export class CatGallery {
     computation: () => undefined,
   });
   protected readonly loaded = linkedSignal({ source: this.photos, computation: () => true });
+  protected readonly announcement = linkedSignal({ source: this.photos, computation: () => '' });
   protected readonly direction = signal<GalleryDirection>('next');
   protected readonly shown = computed(() =>
     [this.leaving(), this.current()].filter((photo): photo is CatPhoto => !!photo),
@@ -72,6 +74,7 @@ export class CatGallery {
       this.direction.set(direction ?? (next > this.active() ? 'next' : 'prev'));
     }
     this.active.set(next);
+    this.announcement.set(direction ? `Foto ${next + 1} de ${count}` : '');
     this.thumbs()[next]?.nativeElement.scrollIntoView({
       inline: 'nearest',
       block: 'nearest',

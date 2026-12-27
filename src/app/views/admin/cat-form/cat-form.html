@@ -276,13 +276,8 @@
       </section>
 
       <section class="card">
-        <fieldset
-          class="fieldset"
-          [attr.aria-invalid]="error('characteristicIds') ? 'true' : null"
-          [attr.aria-describedby]="
-            error('characteristicIds') ? 'cat-form-characteristicIds-error' : null
-          "
-        >
+        @let characteristicsError = error('characteristicIds');
+        <fieldset class="fieldset">
           <legend class="fieldset__legend card__title">
             {{ text.character.title }} <span aria-hidden="true">*</span>
           </legend>
@@ -296,6 +291,10 @@
                 <input
                   type="checkbox"
                   [attr.id]="first ? 'cat-form-characteristicIds' : null"
+                  [attr.aria-invalid]="characteristicsError ? 'true' : null"
+                  [attr.aria-describedby]="
+                    characteristicsError ? 'cat-form-characteristicIds-error' : null
+                  "
                   [checked]="isCharacteristicChecked(characteristic.id)"
                   (change)="toggleCharacteristic(characteristic.id, $event)"
                 />
@@ -303,10 +302,10 @@
               </label>
             }
           </div>
-          @if (error('characteristicIds'); as message) {
+          @if (characteristicsError) {
             <p class="field__error" id="cat-form-characteristicIds-error">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-              {{ message }}
+              {{ characteristicsError }}
             </p>
           }
         </fieldset>

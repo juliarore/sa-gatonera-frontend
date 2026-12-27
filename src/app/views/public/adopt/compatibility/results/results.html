@@ -33,7 +33,7 @@
           type="button"
           class="results__arrow results__arrow--left"
           aria-label="Gat anterior"
-          (click)="rotate('left')"
+          (click)="step('left')"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
@@ -94,7 +94,7 @@
           type="button"
           class="results__arrow results__arrow--right"
           aria-label="Gat següent"
-          (click)="rotate('right')"
+          (click)="step('right')"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
@@ -104,6 +104,7 @@
     <a class="btn btn--primary" [routerLink]="catalogPath">Veure tots els gats en adopció</a>
     <ng-container *ngTemplateOutlet="repeatLink" />
   }
+  <app-announcer [message]="announcement()" />
 </div>
 
 <ng-template #repeatLink>

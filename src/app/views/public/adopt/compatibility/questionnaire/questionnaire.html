@@ -32,8 +32,12 @@
         [disabled]="sending()"
       >
         <legend class="questionnaire__legend">
-          <span class="questionnaire__count">PREGUNTA {{ step() + 1 }}/{{ total }}</span>
-          <h2 #heading class="questionnaire__title">{{ question().title }}</h2>
+          <span class="questionnaire__count" id="questionnaire-count"
+            >PREGUNTA {{ step() + 1 }}/{{ total }}</span
+          >
+          <h2 #heading class="questionnaire__title" aria-describedby="questionnaire-count">
+            {{ question().title }}
+          </h2>
         </legend>
 
         <div class="questionnaire__options">

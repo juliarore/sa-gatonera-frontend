@@ -52,6 +52,7 @@ import {
   CatStatus,
   FeaturedSummary,
 } from './cat.models';
+import { listFocus } from '../shared/list-focus';
 import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { THUMBNAIL_WIDTHS } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
@@ -129,6 +130,7 @@ export class Cats {
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly focus = listFocus();
 
   private readonly searchInput$ = new Subject<string>();
 
@@ -220,6 +222,7 @@ export class Cats {
               tap((catsPage) => {
                 this.catsPage.set(catsPage);
                 this.loading.set(false);
+                this.focus.restore();
               }),
               catchError(() => {
                 this.error.set(true);
@@ -257,9 +260,11 @@ export class Cats {
 
   protected clearFilters(): void {
     this.updateUrl({ search: '', status: '', ageGroup: '', urgent: false, featured: false });
+    this.focus.moveToSearch();
   }
 
   protected sortBy(sort: AdminCatsSort): void {
+    this.focus.keepSortButton();
     this.updateUrl(
       nextSort(this.state(), sort, { sort: DEFAULT_SORT, dir: DEFAULT_SORT_DIRECTION }),
     );
@@ -271,6 +276,7 @@ export class Cats {
 
   protected goToPage(page: number): void {
     if (isNavigablePage(page, this.catsPage())) {
+      this.focus.moveToTableTitle();
       this.updateUrl({ page });
     }
   }

@@ -16,6 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { of, switchMap, tap } from 'rxjs';
 import { PublicCat } from '../../../../../shared/cats/public-cats.service';
+import { Announcer } from '../../../../../shared/components/announcer/announcer';
 import { CatCard } from '../../../../../shared/components/cat-card/cat-card';
 import { BELOW_TABLET_QUERY } from '../../../../../shared/navigation/breakpoints';
 import { focusHeading } from '../../../../../shared/navigation/focus-heading';
@@ -42,7 +43,7 @@ function isScored(answers: Answers): boolean {
 
 @Component({
   selector: 'app-compatibility-results',
-  imports: [CatCard, NgTemplateOutlet, PairedCat, RouterLink, ScoreBar],
+  imports: [Announcer, CatCard, NgTemplateOutlet, PairedCat, RouterLink, ScoreBar],
   templateUrl: './results.html',
   styleUrl: './results.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,6 +65,7 @@ export class Results {
   private readonly catalogCats = signal<PublicCat[] | null>(null);
   protected readonly failed = signal(false);
   protected readonly stacked = signal(false);
+  protected readonly announcement = signal('');
 
   protected readonly cards = computed(() => {
     const result = this.result();
@@ -147,6 +149,7 @@ export class Results {
   }
 
   protected select(index: number): void {
+    this.announcement.set('');
     this.rotate(this.position(index) === 'left' ? 'left' : 'right');
     afterNextRender(
       () =>
@@ -157,7 +160,12 @@ export class Results {
     );
   }
 
-  protected rotate(side: 'left' | 'right'): void {
+  protected step(side: 'left' | 'right'): void {
+    this.rotate(side);
+    this.announcement.set(`Gat destacat: ${this.cards()![this.order()[0]].cat.name}`);
+  }
+
+  private rotate(side: 'left' | 'right'): void {
     this.order.update((order) => rotateCards(order, side));
   }
 

@@ -74,6 +74,7 @@ export const USER_FORM_TEXT = {
   password: 'Contrasenya',
   newPassword: 'Contrasenya nova',
   generate: 'Generar una contrasenya',
+  generated: 'Contrasenya generada',
   passwordHelp: 'Copia-la abans de desar: no es tornarà a mostrar.',
   passwordFailed: "No s'ha pogut canviar la contrasenya. Torna-ho a provar.",
   dataSaved: 'Les dades sí que s’han desat.',
@@ -101,6 +102,12 @@ export const USER_ACTIONS_TEXT = {
     `Vols eliminar definitivament el compte de ${name}? Aquesta acció no es pot desfer.`,
   deleteError: "No s'ha pogut eliminar el compte. Torna-ho a provar.",
 } as const;
+
+export const USER_ACTION_LABELS: Record<UserAction, (name: string) => string> = {
+  deactivate: (name) => `${USER_ACTIONS_TEXT.deactivate} de ${name}`,
+  reactivate: (name) => `${USER_ACTIONS_TEXT.reactivate} de ${name}`,
+  delete: (name) => `${USER_ACTIONS_TEXT.delete} de ${name}`,
+};
 
 export const USER_FORM_ERRORS: Record<string, Record<string, string>> = {
   name: {

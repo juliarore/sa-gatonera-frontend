@@ -1,5 +1,5 @@
 <div class="admin" (keydown.escape)="menu.closeAndFocusToggle()">
-  <aside #sidebar id="admin-sidebar" class="sidebar" [class.sidebar--open]="menu.isOpen()">
+  <aside id="admin-sidebar" class="sidebar" [class.sidebar--open]="menu.isOpen()">
     <a class="sidebar__brand" [routerLink]="adminPath" [info]="topNavigation">
       <img
         class="sidebar__logo"
@@ -10,9 +10,9 @@
       />
     </a>
 
-    <nav class="sidebar__nav" [attr.aria-label]="layoutText.mainMenu">
+    <nav #menuPanel class="sidebar__nav" [attr.aria-label]="layoutText.mainMenu">
       <p class="sidebar__label" id="menu-principal">{{ layoutText.mainMenu }}</p>
-      <ul class="menu" aria-labelledby="menu-principal">
+      <ul class="menu">
         @for (item of menuItems(); track item.path) {
           <li>
             <a
