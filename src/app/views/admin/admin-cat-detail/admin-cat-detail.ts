@@ -38,7 +38,7 @@ import {
   ACTIVITY_LEVEL_NAMES,
 } from '../../../shared/cats/cat.constants';
 import {
-  AdminCatDetail,
+  AdminCatDetail as AdminCatDetailModel,
   AdoptionGroupMate,
   CatFieldError,
   CatImage,
@@ -49,7 +49,7 @@ import { toInputDate } from '../../../shared/dates/date-format';
 import { focusHeading } from '../../../core/focus-heading';
 import { parseSaveError } from '../cats/cat-save-error.utils';
 import { CatForm } from '../cats/cat-form/cat-form';
-import { CatGallery } from '../cats/cat-gallery/cat-gallery';
+import { AdminCatGallery } from '../cats/admin-cat-gallery/admin-cat-gallery';
 import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
@@ -57,7 +57,7 @@ import { httpStatus } from '../shared/http.utils';
 import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
-function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
+function toFormValue(cat: AdminCatDetailModel): UpdateCatRequest {
   return {
     name: cat.name,
     status: cat.status,
@@ -82,12 +82,12 @@ function toFormValue(cat: AdminCatDetail): UpdateCatRequest {
 }
 
 @Component({
-  selector: 'app-cat-detail',
-  imports: [BemModifierPipe, RouterLink, CatForm, CatGallery, DeleteDialog, StatusNotice],
-  templateUrl: './cat-detail.html',
-  styleUrl: './cat-detail.scss',
+  selector: 'app-admin-cat-detail',
+  imports: [BemModifierPipe, RouterLink, CatForm, AdminCatGallery, DeleteDialog, StatusNotice],
+  templateUrl: './admin-cat-detail.html',
+  styleUrl: './admin-cat-detail.scss',
 })
-export class CatDetail {
+export class AdminCatDetail {
   private readonly adminCats = inject(AdminCatsService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -107,7 +107,7 @@ export class CatDetail {
   protected readonly visibilityLabels = VISIBILITY_LABELS;
   protected readonly urgentLabel = URGENT_LABEL;
 
-  protected readonly cat = signal<AdminCatDetail | null>(null);
+  protected readonly cat = signal<AdminCatDetailModel | null>(null);
   protected readonly images = signal<CatImage[]>([]);
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);

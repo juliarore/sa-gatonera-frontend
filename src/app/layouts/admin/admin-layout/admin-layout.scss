@@ -45,7 +45,7 @@ ol {
 
   &__logo {
     display: block;
-    width: 100%;
+    width: 90%;
     height: auto;
   }
 
@@ -74,7 +74,7 @@ ol {
   }
 
   &__public-link {
-    @include admin.soft-link;
+    @include admin.tinted-action-link;
 
     justify-content: space-between;
   }

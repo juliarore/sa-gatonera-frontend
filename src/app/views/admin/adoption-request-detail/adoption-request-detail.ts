@@ -28,10 +28,10 @@ import {
 } from '../adoption-requests/admin-adoption-request.models';
 import { CatStatus } from '../cats/admin-cat.models';
 import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
-import { REQUEST_DETAIL, RequestDetail, RequestUpdate } from '../request-detail/request-detail';
-import { RequestDeleteButton } from '../request-detail/request-delete-button';
-import { RequestEditButton } from '../request-detail/request-edit-button';
-import { RequestEditForm } from '../request-detail/request-edit-form';
+import { REQUEST_DETAIL, RequestDetail, RequestUpdate } from '../shared/requests/request-detail';
+import { RequestDeleteButton } from '../shared/requests/request-delete-button';
+import { RequestEditButton } from '../shared/requests/request-edit-button';
+import { RequestEditForm } from '../shared/requests/request-edit-form';
 import { StatusNotice } from '../shared/status-notice/status-notice';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 

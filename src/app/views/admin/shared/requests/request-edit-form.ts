@@ -1,8 +1,8 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { CAT_FORM_TEXT } from '../cats/admin-cat.constants';
-import { DELETE_DIALOG_TEXT } from '../shared/delete-dialog/delete-dialog';
-import { LabelOption, REQUEST_DETAIL_TEXT } from '../shared/request.constants';
+import { CAT_FORM_TEXT } from '../../cats/admin-cat.constants';
+import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
+import { LabelOption, REQUEST_DETAIL_TEXT } from './request.constants';
 
 type RequestForm = FormGroup<{
   status: FormControl<string>;

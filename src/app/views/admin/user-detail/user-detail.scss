@@ -2,8 +2,8 @@
 
 @include admin.detail-page;
 @include admin.detail-header;
-@include admin.sections;
-@include admin.details;
+@include admin.detail-sections;
+@include admin.detail-list;
 
 .actions {
   @include admin.action-row;

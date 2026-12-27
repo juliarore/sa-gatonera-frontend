@@ -37,7 +37,7 @@ p {
   gap: var(--space-4);
 }
 
-@include admin.sections;
+@include admin.detail-sections;
 
 @include admin.form-controls;
 

@@ -4,7 +4,7 @@ import { NEW_PHOTO_BASE, variantSrcset } from '../../../../shared/cats/cat-photo
 import { imageUrl } from '../../../../shared/cats/image-url';
 import { AdminCatsService } from '../admin-cats.service';
 import { CatImage } from '../admin-cat.models';
-import { CatGallery } from './cat-gallery';
+import { AdminCatGallery } from './admin-cat-gallery';
 
 const NEW_IMAGE: CatImage = {
   id: '1',
@@ -26,12 +26,12 @@ const OLD_IMAGE: CatImage = {
   displayOrder: 2,
 };
 
-describe('admin CatGallery', () => {
+describe('AdminCatGallery', () => {
   async function render(images: CatImage[]) {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), { provide: AdminCatsService, useValue: {} }],
     });
-    const fixture = TestBed.createComponent(CatGallery);
+    const fixture = TestBed.createComponent(AdminCatGallery);
     fixture.componentRef.setInput('images', images);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;

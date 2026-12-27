@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { DELETE_REQUEST_TEXT } from '../shared/request.constants';
+import { DELETE_REQUEST_TEXT } from './request.constants';
 
 @Component({
   selector: 'app-request-delete-button',

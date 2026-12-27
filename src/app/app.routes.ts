@@ -171,7 +171,9 @@ export const routes: Routes = [
             title: 'Fitxa del gat | Sa Gatonera Blanes',
             data: { breadcrumb: 'Fitxa del gat' },
             loadComponent: () =>
-              import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
+              import('./views/admin/admin-cat-detail/admin-cat-detail').then(
+                (m) => m.AdminCatDetail,
+              ),
           },
         ],
       },
@@ -272,7 +274,7 @@ export const routes: Routes = [
         title: 'Publicacions | Sa Gatonera Blanes',
         data: { breadcrumb: ADMIN_LABELS.news, roles: ADMIN_SECTION_ROLES.news },
         canActivate: [roleGuard],
-        loadComponent: () => import('./views/admin/news/news').then((m) => m.News),
+        loadComponent: () => import('./views/admin/news/news').then((m) => m.AdminNews),
       },
     ],
   },

@@ -22,7 +22,7 @@ export const CONTACT_FORM_TEXT = {
   subjectPlaceholder: 'Tria un motiu',
   submit: 'Envia el missatge',
   successTitle: 'Missatge enviat correctament.',
-  successText: 'Hem rebut el teu missatge i et respondrem el més aviat possible. Moltes gràcies.',
+  successText: 'Ens posarem en contacte amb tu el més aviat possible. Moltes gràcies.',
   invalid: "Hi ha camps que no s'han pogut validar. Revisa'ls i torna-ho a provar.",
   tooMany:
     'Has enviat massa missatges en poc temps. Espera una estona abans de tornar-ho a provar. El que has escrit es conserva.',

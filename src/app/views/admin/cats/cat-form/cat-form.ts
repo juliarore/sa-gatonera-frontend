@@ -18,7 +18,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { CatGallery } from '../cat-gallery/cat-gallery';
+import { AdminCatGallery } from '../admin-cat-gallery/admin-cat-gallery';
 import { CAT_DETAIL_TEXT, CAT_FORM_TEXT, STATUS_OPTIONS } from '../admin-cat.constants';
 import {
   ACTIVITY_LEVEL_NAMES,
@@ -51,7 +51,7 @@ function toOptions<T extends string>(labels: Record<T, string>): { value: T; lab
 
 @Component({
   selector: 'app-cat-form',
-  imports: [ReactiveFormsModule, CatGallery],
+  imports: [ReactiveFormsModule, AdminCatGallery],
   templateUrl: './cat-form.html',
   styleUrl: './cat-form.scss',
 })

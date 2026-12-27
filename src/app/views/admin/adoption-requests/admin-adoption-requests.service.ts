@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { AdminRequestsApi } from '../shared/admin-requests-api';
+import { AdminRequestsApi } from '../shared/requests/admin-requests-api';
 import {
   AdminAdoptionRequest,
   AdminAdoptionRequestDetail,

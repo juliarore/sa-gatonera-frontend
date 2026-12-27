@@ -144,7 +144,7 @@ ul {
   }
 
   &__action {
-    @include admin.soft-link;
+    @include admin.tinted-action-link;
 
     justify-content: center;
     margin-top: auto;
@@ -198,7 +198,7 @@ ul {
   }
 
   &__link {
-    @include admin.quiet-link;
+    @include admin.underline-on-hover-link;
 
     display: inline-flex;
     align-items: center;

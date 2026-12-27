@@ -12,7 +12,7 @@ import {
   REQUEST_LIST_TEXT,
   STATUS_LABEL,
   labelOptions,
-} from '../shared/request.constants';
+} from '../shared/requests/request.constants';
 import { AdminAdoptionRequestsSort, AdoptionRequestStatus } from './admin-adoption-request.models';
 
 export const CAT_LABEL = 'Gat';

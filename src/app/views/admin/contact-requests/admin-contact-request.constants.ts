@@ -12,7 +12,7 @@ import {
   REQUEST_DETAIL_TEXT,
   REQUEST_LIST_TEXT,
   STATUS_LABEL,
-} from '../shared/request.constants';
+} from '../shared/requests/request.constants';
 import { AdminContactRequestsSort, ContactRequestStatus } from './admin-contact-request.models';
 
 export const DEFAULT_SORT: AdminContactRequestsSort = 'createdAt';

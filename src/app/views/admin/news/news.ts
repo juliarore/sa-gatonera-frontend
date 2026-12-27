@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-news',
+  selector: 'app-admin-news',
   templateUrl: './news.html',
 })
-export class News {}
+export class AdminNews {}

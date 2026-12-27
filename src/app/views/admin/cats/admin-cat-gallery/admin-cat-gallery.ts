@@ -30,12 +30,12 @@ import { ADMIN_PHOTO_IMAGE_SIZES } from '../../../../shared/components/responsiv
 type EditMode = 'alt' | 'remove';
 
 @Component({
-  selector: 'app-cat-gallery',
+  selector: 'app-admin-cat-gallery',
   imports: [ResponsiveImage, RouterLink],
-  templateUrl: './cat-gallery.html',
-  styleUrl: './cat-gallery.scss',
+  templateUrl: './admin-cat-gallery.html',
+  styleUrl: './admin-cat-gallery.scss',
 })
-export class CatGallery {
+export class AdminCatGallery {
   private readonly adminCats = inject(AdminCatsService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);

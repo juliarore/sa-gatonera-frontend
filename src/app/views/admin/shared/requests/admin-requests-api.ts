@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { toDisplayDateTime } from '../../../shared/dates/date-format';
-import { toHttpParams } from './http.utils';
-import { AdminPage } from './admin-list.utils';
+import { toDisplayDateTime } from '../../../../shared/dates/date-format';
+import { toHttpParams } from '../http.utils';
+import { AdminPage } from '../admin-list.utils';
 
 interface Dated {
   createdAt: string;

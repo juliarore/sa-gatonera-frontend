@@ -9,8 +9,8 @@
   background-color: var(--color-primary);
 }
 
-@include admin.sections;
-@include admin.details;
+@include admin.detail-sections;
+@include admin.detail-list;
 
 .tags {
   display: flex;

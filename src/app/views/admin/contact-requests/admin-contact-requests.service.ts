@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
-import { AdminRequestsApi } from '../shared/admin-requests-api';
+import { AdminRequestsApi } from '../shared/requests/admin-requests-api';
 import {
   AdminContactRequest,
   AdminContactRequestDetail,
