@@ -29,7 +29,7 @@ import {
   PERSON_NAME_MAX_LENGTH,
   requiredText,
 } from '../../../shared/forms/validators';
-import { focusAfterRender, focusHeading } from '../../../core/focus-heading';
+import { focusAfterRender, focusFieldAfterRender, focusHeading } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { errorCode, httpStatus } from '../shared/http.utils';
@@ -279,7 +279,7 @@ export class ProfileEdit {
   }
 
   private focusField(name: string): void {
-    focusAfterRender(this.injector, () => {
+    focusFieldAfterRender(this.injector, () => {
       const field = this.document.getElementById(this.ids.fieldId(name));
       field?.blur();
       return field;

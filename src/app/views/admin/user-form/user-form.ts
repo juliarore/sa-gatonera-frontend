@@ -30,7 +30,7 @@ import {
   requiredText,
 } from '../../../shared/forms/validators';
 import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
-import { focusAfterRender, focusHeading } from '../../../core/focus-heading';
+import { focusAfterRender, focusFieldAfterRender, focusHeading } from '../../../core/focus-heading';
 import { ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { httpStatus } from '../shared/http.utils';
@@ -319,7 +319,7 @@ export class UserForm {
   }
 
   private focusField(name: string): void {
-    focusAfterRender(this.injector, () => {
+    focusFieldAfterRender(this.injector, () => {
       const field = this.document.getElementById(this.ids.fieldId(name));
       field?.blur();
       return field;

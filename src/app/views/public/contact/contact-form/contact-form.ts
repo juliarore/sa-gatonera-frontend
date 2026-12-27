@@ -41,7 +41,7 @@ import { CONTACT_FORM_ERRORS, CONTACT_FORM_TEXT } from '../contact.constants';
 import { ContactRequestsService } from './contact-requests.service';
 import { controlChanges } from '../../../../shared/forms/control-changes';
 import { fieldIds } from '../../../../shared/forms/field-ids';
-import { focusAfterRender } from '../../../../core/focus-heading';
+import { focusAfterRender, focusFieldAfterRender } from '../../../../core/focus-heading';
 
 type SubmitError = 'invalid' | 'tooMany' | 'failed';
 
@@ -185,7 +185,7 @@ export class ContactForm {
 
   private focusFirstInvalid(): void {
     const [firstError] = Object.keys(this.errors());
-    focusAfterRender(this.injector, () =>
+    focusFieldAfterRender(this.injector, () =>
       this.host.nativeElement.querySelector<HTMLElement>(`#${this.ids.fieldId(firstError)}`),
     );
   }

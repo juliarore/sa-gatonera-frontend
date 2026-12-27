@@ -55,7 +55,7 @@ import {
 import { AdoptionRequestsService } from './adoption-requests.service';
 import { controlChanges } from '../../../../../shared/forms/control-changes';
 import { fieldIds } from '../../../../../shared/forms/field-ids';
-import { focusAfterRender } from '../../../../../core/focus-heading';
+import { focusFieldAfterRender } from '../../../../../core/focus-heading';
 
 type SubmitError = 'unavailable' | 'failed';
 
@@ -161,7 +161,7 @@ export class AdoptionForm {
 
     if (this.form.invalid) {
       const [firstError] = Object.keys(this.errors());
-      focusAfterRender(this.injector, () =>
+      focusFieldAfterRender(this.injector, () =>
         this.document.getElementById(this.ids.fieldId(firstError)),
       );
       return;

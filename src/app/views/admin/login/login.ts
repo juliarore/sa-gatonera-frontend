@@ -36,7 +36,7 @@ import {
 } from './login.constants';
 import { controlChanges } from '../../../shared/forms/control-changes';
 import { fieldIds } from '../../../shared/forms/field-ids';
-import { focusAfterRender } from '../../../core/focus-heading';
+import { focusAfterRender, focusFieldAfterRender } from '../../../core/focus-heading';
 import { visibleFieldErrors } from '../../../shared/forms/public-form';
 
 @Component({
@@ -93,7 +93,7 @@ export class Login {
 
     if (this.form.invalid) {
       const [firstError] = Object.keys(this.errors());
-      focusAfterRender(this.injector, () =>
+      focusFieldAfterRender(this.injector, () =>
         this.document.getElementById(this.ids.fieldId(firstError)),
       );
       return;
