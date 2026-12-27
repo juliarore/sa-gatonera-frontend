@@ -117,11 +117,11 @@
   <div class="cat-detail cat-detail--message">
     <h1 tabindex="-1">No s'ha pogut carregar el gat</h1>
     <p>Torna-ho a provar d'aquí a una estona.</p>
-    <button type="button" class="btn btn--secondary" (click)="retry()">Reintentar</button>
+    <button type="button" class="btn btn--secondary" (click)="retry()">{{ retryLabel }}</button>
   </div>
 } @else {
   <div class="cat-detail" aria-busy="true">
-    <h1 class="visually-hidden" tabindex="-1">Carregant el gat…</h1>
+    <h1 class="visually-hidden" tabindex="-1">Carregant el gat...</h1>
     <div class="cat-detail__loading">
       <span class="cat-detail__placeholder"></span>
       <span class="cat-detail__placeholder"></span>

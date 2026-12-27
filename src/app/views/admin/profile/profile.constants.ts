@@ -1,13 +1,14 @@
 import { PASSWORD_LENGTH_ERROR, PERSON_NAME_MAX_LENGTH } from '../../../shared/forms/validators';
 import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
+import { ADMIN_TEXT } from '../shared/admin-text';
 
 export const PROFILE_TEXT = {
   title: ADMIN_LABELS.profile,
   editTitle: 'Editar el perfil',
   edit: 'Editar',
-  saved: 'Els canvis s’han desat.',
+  saved: ADMIN_TEXT.saved,
   loading: 'Carregant el perfil...',
-  error: "No s'ha pogut carregar el perfil.",
+  error: "No s'ha pogut carregar el perfil. Torna-ho a provar.",
   account: {
     title: 'Dades del compte',
     name: 'Nom',
@@ -20,7 +21,7 @@ export const PROFILE_TEXT = {
     submit: 'Desar els canvis',
     sending: 'Desant...',
     cancel: 'Cancel·lar',
-    passwordChanged: 'La contrasenya sí que s’ha canviat.',
+    passwordChanged: "La contrasenya sí que s'ha canviat.",
   },
   password: {
     title: 'Canviar la contrasenya',
@@ -40,7 +41,7 @@ export type ProfileServerError = keyof typeof PROFILE_SERVER_ERRORS;
 
 export const PASSWORD_FIELD_SERVER_ERRORS = {
   currentPassword: 'La contrasenya actual no és correcta.',
-  newPassword: 'La contrasenya nova ha de ser diferent de l’actual.',
+  newPassword: "La contrasenya nova ha de ser diferent de l'actual.",
 } as const;
 
 export type PasswordFieldServerError = keyof typeof PASSWORD_FIELD_SERVER_ERRORS;

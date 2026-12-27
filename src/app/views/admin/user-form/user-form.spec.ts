@@ -307,7 +307,7 @@ describe('UserForm', () => {
       await submit();
       const alert = root.querySelector('.form-alert')!.textContent!;
       expect(alert).toContain("No s'ha pogut canviar la contrasenya.");
-      expect(alert.includes('Les dades sí que s’han desat.')).toBe(withData);
+      expect(alert.includes("Les dades sí que s'han desat.")).toBe(withData);
       expect(navigate).not.toHaveBeenCalled();
     },
   );

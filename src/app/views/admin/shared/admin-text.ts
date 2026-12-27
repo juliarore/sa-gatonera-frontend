@@ -1,8 +1,10 @@
+import { RETRY_LABEL } from '../../../shared/text/retry-label';
+
 export const ADMIN_TEXT = {
   yes: 'Sí',
   no: 'No',
   edit: 'Editar',
-  retry: 'Reintentar',
+  retry: RETRY_LABEL,
   newTab: (label: string) => `${label} (s'obre en una pestanya nova)`,
   saved: 'Canvis desats',
   closeMessage: 'Tancar el missatge',

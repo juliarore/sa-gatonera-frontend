@@ -33,7 +33,7 @@
       >
         <legend class="questionnaire__legend">
           <span class="questionnaire__count" id="questionnaire-count"
-            >PREGUNTA {{ step() + 1 }}/{{ total }}</span
+            >Pregunta {{ step() + 1 }}/{{ total }}</span
           >
           <h2 #heading class="questionnaire__title" aria-describedby="questionnaire-count">
             {{ question().title }}
@@ -47,11 +47,11 @@
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 <p>No s'han pogut carregar les característiques.</p>
                 <button type="button" class="link-button" (click)="retryCharacteristics()">
-                  Reintentar
+                  {{ retryLabel }}
                 </button>
               </div>
             } @else {
-              <p role="status">Carregant característiques…</p>
+              <p role="status">Carregant característiques...</p>
             }
           }
           @for (option of options(); track option.value) {
@@ -75,7 +75,7 @@
         <i class="form-alert__icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
         <div class="form-alert__content">
           <p>No s'han pogut obtenir els resultats. Torna-ho a provar.</p>
-          <button type="button" class="link-button" (click)="retrySend()">Reintentar</button>
+          <button type="button" class="link-button" (click)="retrySend()">{{ retryLabel }}</button>
         </div>
       </div>
     }

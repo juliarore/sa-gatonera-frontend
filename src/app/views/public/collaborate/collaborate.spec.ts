@@ -34,7 +34,7 @@ describe('CollaboratePage', () => {
       'H3 Rescats i atenció dels gats',
       "H3 Cases d'acollida",
       'H3 Alletament de cadells',
-      'H2 Fes-te soci/a',
+      'H2 Fes-te soci/sòcia',
       'H3 Una petita aportació, una gran ajuda',
     ]);
   });
@@ -66,7 +66,7 @@ describe('CollaboratePage', () => {
     expect(links).toEqual([
       ['Fer una donació', '/contacte?reason=collaboration#formulari'],
       ['Fer-me voluntari/ària', '/contacte?reason=volunteering#formulari'],
-      ['Fer-me soci/a', '/contacte?reason=membership#formulari'],
+      ['Fer-me soci/sòcia', '/contacte?reason=membership#formulari'],
     ]);
     expect(
       element

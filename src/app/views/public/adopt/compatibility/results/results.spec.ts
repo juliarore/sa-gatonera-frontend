@@ -91,7 +91,7 @@ describe('Results', () => {
 
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Podria ser');
     expect(fixture.nativeElement.querySelectorAll('app-cat-card')).toHaveLength(2);
-    expect(text(fixture)).toContain('90%');
+    expect(text(fixture)).toContain('90 %');
   });
 
   describe('rows of tags', () => {
@@ -149,7 +149,7 @@ describe('Results', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('esperen una família');
     expect(text(fixture)).not.toContain('Cap gat encaixa');
     expect(fixture.nativeElement.querySelectorAll('app-score-bar')).toHaveLength(3);
-    expect(text(fixture)).toContain('100%');
+    expect(text(fixture)).toContain('100 %');
   });
 
   it('does not ask the catalog when the filler comes back empty', () => {

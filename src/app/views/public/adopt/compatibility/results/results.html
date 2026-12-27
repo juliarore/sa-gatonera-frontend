@@ -4,10 +4,10 @@
   @if (failed()) {
     <div class="state" role="alert">
       <p>No s'han pogut carregar els gats.</p>
-      <button type="button" class="btn btn--secondary" (click)="retry()">Torna-ho a provar</button>
+      <button type="button" class="btn btn--secondary" (click)="retry()">{{ retryLabel }}</button>
     </div>
   } @else if (!cards()) {
-    <p class="state" role="status">Carregant…</p>
+    <p class="state" role="status">Carregant...</p>
   } @else if (cards()!.length === 0) {
     <p class="results__text">
       Cap gat coincideix amb les teves preferències, però molts altres esperen una família.
@@ -80,7 +80,7 @@
                 [attr.aria-label]="
                   'Destaca ' +
                   card.cat.name +
-                  (card.score === null ? '' : ', ' + card.score + '% de coincidència')
+                  (card.score === null ? '' : ', ' + card.score + ' % de coincidència')
                 "
                 (click)="select(index)"
               ></button>

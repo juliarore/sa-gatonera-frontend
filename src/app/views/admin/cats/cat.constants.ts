@@ -161,7 +161,7 @@ export const CAT_API_FIELD_ERRORS: Partial<Record<string, CatFieldError>> = {
   },
   PAIRED_CAT_ADOPTED: {
     field: 'pairedCatId',
-    message: 'No es pot emparellar amb un gat adoptat.',
+    message: 'No es pot fer una adopció conjunta amb un gat adoptat.',
   },
   UNKNOWN_CHARACTERISTICS: {
     field: 'characteristicIds',

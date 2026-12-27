@@ -22,6 +22,7 @@ import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { CompatibilityResultsService } from '../compatibility-results.service';
 import { ANY, Answers, EMPTY_ANSWERS } from '../recommendation-request';
 import { Option, QUESTIONS } from './questions';
+import { RETRY_LABEL } from '../../../../../shared/text/retry-label';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },
@@ -44,6 +45,7 @@ export class Questionnaire {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
   protected readonly breadcrumb = BREADCRUMB;
+  protected readonly retryLabel = RETRY_LABEL;
   protected readonly total = QUESTIONS.length;
   protected readonly step = signal(0);
   protected readonly direction = signal<'forward' | 'back' | null>(null);

@@ -30,7 +30,7 @@ describe('Contact links without a reason', () => {
 });
 
 describe('Collaborate links', () => {
-  it('send Donacions to the top of the page and keep the section fragments of the others', async () => {
+  it('send the donation link to the top of the page and keep the section fragments of the others', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(PublicFooter);
     await fixture.whenStable();
@@ -40,8 +40,8 @@ describe('Collaborate links', () => {
     );
 
     expect(links).toEqual([
-      ['Donacions', COLLABORATE_PATH],
-      ['Voluntariat', `${COLLABORATE_PATH}#voluntariat`],
+      ['Fes una donació', COLLABORATE_PATH],
+      ['Fes-te voluntari/ària', `${COLLABORATE_PATH}#voluntariat`],
       ['Fes-te soci/sòcia', `${COLLABORATE_PATH}#socis`],
     ]);
   });

@@ -128,7 +128,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Panell de control | Sa Gatonera Blanes',
+        title: `${ADMIN_LABELS.dashboard} | Sa Gatonera Blanes`,
         loadComponent: () => import('./views/admin/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
@@ -168,7 +168,7 @@ export const routes: Routes = [
           },
           {
             path: ':id',
-            title: 'Detall del gat | Sa Gatonera Blanes',
+            title: 'Fitxa del gat | Sa Gatonera Blanes',
             data: { breadcrumb: 'Fitxa del gat' },
             loadComponent: () =>
               import('./views/admin/cat-detail/cat-detail').then((m) => m.CatDetail),
@@ -251,7 +251,7 @@ export const routes: Routes = [
             children: [
               {
                 path: '',
-                title: "Detall de l'usuari | Sa Gatonera Blanes",
+                title: "Fitxa de l'usuari | Sa Gatonera Blanes",
                 canActivate: [ownAccountGuard(ADMIN_PROFILE_PATH)],
                 loadComponent: () =>
                   import('./views/admin/user-detail/user-detail').then((m) => m.UserDetail),

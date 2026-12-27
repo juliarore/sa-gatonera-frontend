@@ -20,6 +20,7 @@ import { CatCharacteristic, CatGender, Compatibility } from '../../cats/cat.mode
 import { ResponsiveImage } from '../responsive-image/responsive-image';
 import { CAT_CARD_IMAGE_SIZES } from '../responsive-image/sizes';
 import { fitTags } from './fit-tags';
+import { ofName } from '../../text/of-name';
 
 const IMAGE_WIDTH = 822;
 const IMAGE_HEIGHT = 500;
@@ -50,6 +51,7 @@ export class CatCard {
   readonly linkOnly = input(false, { transform: booleanAttribute });
 
   protected readonly genderLabels = GENDER_LABELS;
+  protected readonly detailsLabel = computed(() => `Veure detalls ${ofName(this.name())}`);
   protected readonly urgentLabel = URGENT_LABEL;
   protected readonly jointAdoptionLabel = JOINT_ADOPTION_LABEL;
   protected readonly imageWidth = IMAGE_WIDTH;

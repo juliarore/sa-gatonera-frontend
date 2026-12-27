@@ -67,7 +67,7 @@ describe('UserDetail', () => {
     expect(root.querySelector('dialog')).toBeNull();
     expect(actions()).toEqual(['Editar', 'Reactivar compte', 'Eliminar compte']);
     expect(root.querySelector('.details .pill--adopted')!.textContent).toBe('Inactiu');
-    expect(root.textContent).toContain('Compte desactivat.');
+    expect(root.textContent).toContain('Compte desactivat');
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -81,7 +81,7 @@ describe('UserDetail', () => {
     await click('Reactivar', 'dialog');
     expect(service.setStatus).toHaveBeenCalledWith('2', true);
     expect(actions()).toEqual(['Editar', 'Desactivar compte']);
-    expect(root.textContent).toContain('Compte reactivat.');
+    expect(root.textContent).toContain('Compte reactivat');
   });
 
   it('deletes after confirmation and returns to the list', async () => {

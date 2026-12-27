@@ -14,14 +14,14 @@
     <h1>Col·labora amb nosaltres</h1>
     <p>
       Hi ha moltes maneres d'ajudar els gats de Blanes. Pots fer una donació, col·laborar com a
-      voluntari/ària, oferir casa d'acollida o fer-te soci/a.
+      voluntari o voluntària, oferir casa d'acollida o fer-te soci o sòcia.
     </p>
   </div>
 </section>
 
 <section class="donations" id="donacions" aria-labelledby="donacions-title">
   <div class="heading">
-    <h2 id="donacions-title" tabindex="-1">Fes una donació</h2>
+    <h2 id="donacions-title" tabindex="-1">{{ labels.donate }}</h2>
     <p>
       Les aportacions ens ajuden a cobrir les despeses veterinàries, alimentar les colònies i
       atendre els gats que necessiten ajuda.
@@ -72,7 +72,7 @@
 
 <section class="volunteer" id="voluntariat" aria-labelledby="voluntariat-title">
   <div class="heading">
-    <h2 id="voluntariat-title" tabindex="-1">Fes-te voluntari/ària</h2>
+    <h2 id="voluntariat-title" tabindex="-1">{{ labels.volunteer }}</h2>
     <div class="volunteer__intro">
       <p>
         Pots col·laborar amb nosaltres de diferents maneres, segons la teva disponibilitat i les
@@ -160,7 +160,7 @@
 
 <section class="membership" id="socis" aria-labelledby="socis-title">
   <div class="membership__content">
-    <h2 id="socis-title" tabindex="-1">Fes-te soci/a</h2>
+    <h2 id="socis-title" tabindex="-1">{{ labels.member }}</h2>
     <p>
       Fent-te soci o sòcia, contribueixes de manera continuada a la
       <strong>protecció dels gats de Blanes</strong> i ens ajudes a mantenir l'activitat de
@@ -189,7 +189,7 @@
       [routerLink]="contactPath"
       [queryParams]="contactParams.membership"
       [fragment]="contactFragment"
-      >Fer-me soci/a</a
+      >{{ labels.memberRequest }}</a
     >
   </div>
 </section>

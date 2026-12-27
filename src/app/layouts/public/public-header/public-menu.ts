@@ -1,3 +1,4 @@
+import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options';
 import { MenuLink } from '../../../shared/navigation/menu-link';
 import {
   ABOUT_PATH,
@@ -42,9 +43,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     key: 'collaborate',
     label: 'Col·labora',
     links: [
-      { label: 'Donacions', path: COLLABORATE_PATH },
-      { label: 'Voluntariat', path: COLLABORATE_PATH, fragment: 'voluntariat' },
-      { label: 'Fes-te soci/sòcia', path: COLLABORATE_PATH, fragment: 'socis' },
+      { label: COLLABORATE_LABELS.donate, path: COLLABORATE_PATH },
+      { label: COLLABORATE_LABELS.volunteer, path: COLLABORATE_PATH, fragment: 'voluntariat' },
+      { label: COLLABORATE_LABELS.member, path: COLLABORATE_PATH, fragment: 'socis' },
     ],
   },
   { kind: 'link', label: 'Actualitat', path: NEWS_PATH },

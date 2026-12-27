@@ -36,5 +36,5 @@ export const SAFETY_QUESTIONS = {
   windowProtections:
     "L'habitatge disposa d'elements de protecció a finestres, balcons, terrasses o zones exteriors per evitar accidents o fugides? (xarxes de seguretat, mosquiteres reforçades, tancaments, etc.)",
   willingToInstall:
-    "Estaries disposat/da a instal·lar les proteccions abans de formalitzar l'arribada del gat?",
+    "Estaries disposat/ada a instal·lar les proteccions abans de formalitzar l'arribada del gat?",
 } as const;

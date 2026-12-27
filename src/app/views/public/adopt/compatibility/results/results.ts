@@ -33,6 +33,7 @@ import {
 import { Answers, hasScoringPreferences, toRecommendationRequest } from '../recommendation-request';
 import { rotateCards, toCatalogCards, toRecommendationCards } from './result-cards';
 import { ScoreBar } from './score-bar';
+import { RETRY_LABEL } from '../../../../../shared/text/retry-label';
 
 const TAG_ROWS = 2;
 const POSITIONS = ['center', 'left', 'right'] as const;
@@ -60,6 +61,7 @@ export class Results {
   protected readonly fromResultsState = FROM_RESULTS_STATE;
   protected readonly tagRows = TAG_ROWS;
   protected readonly catalogPath = CATALOG_PATH;
+  protected readonly retryLabel = RETRY_LABEL;
   protected readonly questionnairePath = FIND_COMPANION_PATH;
 
   private readonly catalogCats = signal<PublicCat[] | null>(null);
@@ -96,7 +98,7 @@ export class Results {
       return 'No hem trobat cap coincidència';
     }
     return isScored(result.answers)
-      ? 'Podria ser el teu company de vida…'
+      ? 'Podria ser el teu company de vida...'
       : 'Aquests gats esperen una família';
   });
 

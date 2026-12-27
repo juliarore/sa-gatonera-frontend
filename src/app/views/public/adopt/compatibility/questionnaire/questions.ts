@@ -1,5 +1,6 @@
 import {
   ACTIVITY_LEVEL_NAMES,
+  AGE_GROUP_OPTIONS,
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
 } from '../../../../../shared/cats/cat.constants';
@@ -34,12 +35,7 @@ export const QUESTIONS: readonly Question[] = [
   {
     key: 'age',
     title: 'Quina edat prefereixes que tingui el gat?',
-    options: toOptions({
-      kitten: "Cadell (menys d'1 any)",
-      young: "Jove (d'1 a 2 anys)",
-      adult: 'Adult (de 2 a 7 anys)',
-      senior: 'Sènior (7 anys o més)',
-    }),
+    options: [...AGE_GROUP_OPTIONS, ANY_OPTION],
   },
   { key: 'gender', title: 'Quin sexe prefereixes?', options: toOptions(GENDER_LABELS) },
   compatibility('cats', 'altres gats'),

@@ -1,3 +1,5 @@
+import { COLLABORATE_LABELS } from '../collaborate/collaborate-options';
+
 export type ContactSubject =
   'adoption' | 'foster' | 'volunteering' | 'membership' | 'collaboration' | 'other';
 
@@ -7,7 +9,7 @@ export const CONTACT_SUBJECT_LABELS: Record<ContactSubject, string> = {
   adoption: 'Adopció',
   foster: 'Acollida',
   volunteering: 'Voluntariat',
-  membership: 'Fer-me soci o sòcia',
+  membership: COLLABORATE_LABELS.memberRequest,
   collaboration: 'Col·laboració o donació',
   other: 'Altres',
 };

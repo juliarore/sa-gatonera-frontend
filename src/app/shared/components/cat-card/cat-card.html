@@ -79,7 +79,7 @@
         [class.cat-card__link--contained]="linkOnly()"
         [routerLink]="link()"
         [state]="linkState() ?? undefined"
-        [attr.aria-label]="'Veure detalls de ' + name()"
+        [attr.aria-label]="detailsLabel()"
       >
         Veure detalls
       </a>

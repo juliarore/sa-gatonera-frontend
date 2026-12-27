@@ -26,7 +26,7 @@ export const WILLINGNESS_OPTIONS: readonly { value: ProtectionsWillingness; labe
 
 export const ADOPTION_FORM_TEXT = {
   ...PUBLIC_FORM_TEXT,
-  title: "Qüestionari d'adopció",
+  title: "Formulari d'adopció",
   intro: 'Omple aquest formulari i ens posarem en contacte amb tu.',
   personalTitle: 'Les teves dades',
   phone: 'Telèfon',
@@ -45,7 +45,7 @@ export const ADOPTION_FORM_TEXT = {
   unavailable: "Aquest gat ja no està disponible per a l'adopció.",
   unavailableLink: 'Veure els gats en adopció',
   failed:
-    "No s'ha pogut enviar la sol·licitud. Les dades que has escrit es conserven: torna-ho a provar d'aquí a una estona.",
+    "No s'ha pogut enviar la sol·licitud. El que has escrit es conserva: torna-ho a provar d'aquí a una estona.",
 } as const;
 
 export const ADOPTION_FORM_ERRORS: FieldErrorMessages = {
@@ -80,7 +80,7 @@ export const ADOPTION_FORM_ERRORS: FieldErrorMessages = {
   hasCatExperience: { required: 'Indica si tens experiència prèvia amb gats.' },
   hasWindowProtections: { required: "Indica si l'habitatge disposa de proteccions." },
   willingToInstallProtections: {
-    required: 'Indica si estaries disposat/da a instal·lar les proteccions.',
+    required: 'Indica si estaries disposat o disposada a instal·lar les proteccions.',
   },
   message: { maxlength: MESSAGE_MAX_LENGTH_ERROR },
   privacyAccepted: {

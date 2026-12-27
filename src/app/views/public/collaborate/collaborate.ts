@@ -4,6 +4,7 @@ import { Router, RouterLink, Scroll } from '@angular/router';
 import { filter } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
+import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options';
 import { CONTACT_FORM_ANCHOR, CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { FadeIn } from '../../../shared/motion/fade-in';
 import { COLLABORATE_CONTACT_PARAMS, COLLABORATE_IMAGES } from './collaborate.constants';
@@ -27,6 +28,7 @@ export class CollaboratePage {
 
   protected readonly breadcrumb = BREADCRUMB;
   protected readonly images = COLLABORATE_IMAGES;
+  protected readonly labels = COLLABORATE_LABELS;
   protected readonly contactPath = CONTACT_PATH;
   protected readonly contactParams = COLLABORATE_CONTACT_PARAMS;
   protected readonly contactFragment = CONTACT_FORM_ANCHOR;

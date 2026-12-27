@@ -18,11 +18,11 @@ const findCompanion: PageSeo = {
 export const PAGE_SEO = {
   home: {
     description:
-      "Sa Gatonera és una associació de voluntaris de Blanes dedicada a protegir els gats, cuidar les colònies felines i promoure l'adopció responsable.",
+      "Sa Gatonera és una associació de voluntariat de Blanes dedicada a protegir els gats, cuidar les colònies felines i promoure l'adopció responsable.",
   },
   about: {
     description:
-      'Associació de voluntariat de Blanes fundada el 2016 per protegir els gats del carrer: cuidem colònies, fem rescats, oferim acollida i busquem família.',
+      'Associació de voluntariat de Blanes fundada el 2016 per protegir els gats del carrer: cuidem colònies, fem rescats, oferim acollida i busquem famílies.',
     image: ogImage('og-sobre-nosaltres'),
   },
   process: {

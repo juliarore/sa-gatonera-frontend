@@ -72,6 +72,6 @@ describe('Profile (read)', () => {
   it('shows an alert with retry when loading fails', async () => {
     const root = await render(() => throwError(() => new Error()));
     expect(root.querySelector('[role="alert"]')!.textContent).toContain(PROFILE_TEXT.error);
-    expect(root.querySelector('button')!.textContent).toContain('Reintentar');
+    expect(root.querySelector('button')!.textContent).toContain('Torna-ho a provar');
   });
 });

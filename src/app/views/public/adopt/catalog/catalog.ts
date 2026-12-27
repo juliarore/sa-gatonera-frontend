@@ -49,6 +49,7 @@ import { focusHeading } from '../../../../shared/navigation/focus-heading';
 import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
+import { RETRY_LABEL } from '../../../../shared/text/retry-label';
 
 interface CatalogQuery {
   page: number;
@@ -115,6 +116,7 @@ export class Catalog {
   private pageSize: number = PAGE_SIZES.default;
 
   protected readonly breadcrumb = BREADCRUMB;
+  protected readonly retryLabel = RETRY_LABEL;
   protected readonly catalogPath = CATALOG_PATH;
   protected readonly eagerImages = EAGER_IMAGES;
   protected readonly sortOptions = SORT_OPTIONS;

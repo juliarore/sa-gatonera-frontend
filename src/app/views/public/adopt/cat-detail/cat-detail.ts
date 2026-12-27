@@ -45,6 +45,7 @@ import { setPageSeo } from '../../../../shared/seo/page-seo';
 import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
+import { RETRY_LABEL } from '../../../../shared/text/retry-label';
 
 type CatResult = PublicCatDetail | 'not-found' | 'error';
 
@@ -84,6 +85,7 @@ export class CatDetail {
   private restored = false;
 
   protected readonly catalogPath = CATALOG_PATH;
+  protected readonly retryLabel = RETRY_LABEL;
   protected readonly resultsPath = FIND_COMPANION_RESULTS_PATH;
   protected readonly resultsState = FROM_RESULTS_STATE;
   protected readonly fromResults = signal(

@@ -34,7 +34,7 @@ export const PERSON_FIELD_ERRORS = {
   },
   email: {
     required: 'Introdueix el teu correu electrònic.',
-    email: 'Introdueix un correu electrònic vàlid (p. e. nom@exemple.com).',
+    email: 'Introdueix un correu electrònic vàlid (p. ex. nom@exemple.com).',
     maxlength: 'El correu electrònic no pot tenir més de 254 caràcters.',
   },
 } as const;

@@ -7,9 +7,9 @@ export const GENDER_LABELS: Record<CatGender, string> = {
 
 export const AGE_GROUPS: Record<AgeGroup, { label: string; range: string }> = {
   kitten: { label: 'Cadell', range: "menys d'1 any" },
-  young: { label: 'Jove', range: '1 a 2 anys' },
-  adult: { label: 'Adult', range: '2 a 7 anys' },
-  senior: { label: 'Sènior', range: 'més de 7 anys' },
+  young: { label: 'Jove', range: "d'1 a 2 anys" },
+  adult: { label: 'Adult', range: 'de 2 a 7 anys' },
+  senior: { label: 'Sènior', range: '7 anys o més' },
 };
 
 export const AGE_GROUP_OPTIONS = (

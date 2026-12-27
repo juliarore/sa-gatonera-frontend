@@ -5,6 +5,8 @@ import {
   PERSON_NAME_MAX_LENGTH,
 } from '../../../shared/forms/validators';
 import { UserAction } from './user.models';
+import { ofName } from '../../../shared/text/of-name';
+import { ADMIN_TEXT } from '../shared/admin-text';
 
 export const USER_SERVER_ERRORS: Record<string, { message: string; field?: 'email' }> = {
   EMAIL_TAKEN: { message: 'Ja hi ha un usuari amb aquest correu.', field: 'email' },
@@ -38,9 +40,9 @@ export const USER_FIELD_LABELS = {
 export const NEVER_LOGGED_IN = 'Mai';
 
 export const USER_ACTION_NOTICES: Record<UserAction, string> = {
-  deactivate: 'Compte desactivat.',
-  reactivate: 'Compte reactivat.',
-  delete: 'Usuari eliminat.',
+  deactivate: 'Compte desactivat',
+  reactivate: 'Compte reactivat',
+  delete: 'Usuari eliminat',
 };
 
 export const USERS_LIST_TEXT = {
@@ -50,7 +52,7 @@ export const USERS_LIST_TEXT = {
   tableTitle: "Comptes d'usuari",
   caption: "Comptes d'usuari amb el rol, l'estat i l'últim accés",
   loading: 'Carregant els usuaris...',
-  error: "No s'han pogut carregar els usuaris.",
+  error: "No s'han pogut carregar els usuaris. Torna-ho a provar.",
   empty: 'Encara no hi ha cap usuari.',
   deleted: USER_ACTION_NOTICES.delete,
   gone: 'Aquest usuari ja no existeix.',
@@ -58,10 +60,10 @@ export const USERS_LIST_TEXT = {
 
 export const USER_DETAIL_TEXT = {
   loading: "Carregant l'usuari...",
-  error: "No s'ha pogut carregar l'usuari.",
+  error: "No s'ha pogut carregar l'usuari. Torna-ho a provar.",
   accountTitle: 'Dades del compte',
-  created: 'Usuari creat.',
-  saved: 'Els canvis s’han desat.',
+  created: 'Usuari creat',
+  saved: ADMIN_TEXT.saved,
 } as const;
 
 export const USER_FORM_TEXT = {
@@ -77,7 +79,7 @@ export const USER_FORM_TEXT = {
   generated: 'Contrasenya generada',
   passwordHelp: 'Copia-la abans de desar: no es tornarà a mostrar.',
   passwordFailed: "No s'ha pogut canviar la contrasenya. Torna-ho a provar.",
-  dataSaved: 'Les dades sí que s’han desat.',
+  dataSaved: "Les dades sí que s'han desat.",
   rolePlaceholder: 'Tria un rol',
   submit: 'Desar els canvis',
   sending: 'Desant...',
@@ -91,22 +93,22 @@ export const USER_ACTIONS_TEXT = {
   deactivateConfirm: 'Desactivar',
   deactivating: 'Desactivant...',
   deactivateQuestion: (name: string) =>
-    `Vols desactivar el compte de ${name}? No podrà iniciar sessió fins que el reactivis.`,
+    `Vols desactivar el compte ${ofName(name)}? No podrà iniciar sessió fins que el reactivis.`,
   deactivateError: "No s'ha pogut desactivar el compte. Torna-ho a provar.",
   reactivateConfirm: 'Reactivar',
   reactivating: 'Reactivant...',
   reactivateQuestion: (name: string) =>
-    `Vols reactivar el compte de ${name}? Podrà tornar a iniciar sessió.`,
+    `Vols reactivar el compte ${ofName(name)}? Podrà tornar a iniciar sessió.`,
   reactivateError: "No s'ha pogut reactivar el compte. Torna-ho a provar.",
   deleteQuestion: (name: string) =>
-    `Vols eliminar definitivament el compte de ${name}? Aquesta acció no es pot desfer.`,
+    `Vols eliminar definitivament el compte ${ofName(name)}? Aquesta acció no es pot desfer.`,
   deleteError: "No s'ha pogut eliminar el compte. Torna-ho a provar.",
 } as const;
 
 export const USER_ACTION_LABELS: Record<UserAction, (name: string) => string> = {
-  deactivate: (name) => `${USER_ACTIONS_TEXT.deactivate} de ${name}`,
-  reactivate: (name) => `${USER_ACTIONS_TEXT.reactivate} de ${name}`,
-  delete: (name) => `${USER_ACTIONS_TEXT.delete} de ${name}`,
+  deactivate: (name) => `${USER_ACTIONS_TEXT.deactivate} ${ofName(name)}`,
+  reactivate: (name) => `${USER_ACTIONS_TEXT.reactivate} ${ofName(name)}`,
+  delete: (name) => `${USER_ACTIONS_TEXT.delete} ${ofName(name)}`,
 };
 
 export const USER_FORM_ERRORS: Record<string, Record<string, string>> = {

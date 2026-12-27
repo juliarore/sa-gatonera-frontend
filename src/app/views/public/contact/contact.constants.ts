@@ -23,14 +23,14 @@ export const CONTACT_FORM_TEXT = {
   submit: 'Envia el missatge',
   successTitle: 'Missatge enviat correctament.',
   successText: 'Hem rebut el teu missatge i et respondrem el més aviat possible. Moltes gràcies.',
-  invalid: "Hi ha camps que el servidor no ha acceptat. Revisa'ls i torna-ho a provar.",
+  invalid: "Hi ha camps que no s'han pogut validar. Revisa'ls i torna-ho a provar.",
   tooMany:
     'Has enviat massa missatges en poc temps. Espera una estona abans de tornar-ho a provar. El que has escrit es conserva.',
   failed:
     "No s'ha pogut enviar el missatge per un problema de connexió o del servidor. El que has escrit es conserva: torna-ho a provar.",
 } as const;
 
-const SERVER_FIELD_ERROR = "Revisa aquest camp: el servidor no l'ha acceptat.";
+const SERVER_FIELD_ERROR = "Revisa aquest camp: no s'ha pogut validar.";
 
 export const CONTACT_FORM_ERRORS: FieldErrorMessages = {
   firstName: { ...PERSON_FIELD_ERRORS.firstName, server: SERVER_FIELD_ERROR },

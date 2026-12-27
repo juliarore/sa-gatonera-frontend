@@ -122,13 +122,13 @@ describe('Users list', () => {
   it('confirms the deactivation, reloads and reports it', async () => {
     const { root, service } = await confirmRowAction(0, 'Desactivar');
     expect(service.setStatus).toHaveBeenCalledWith('2', false);
-    expect(root.textContent).toContain('Compte desactivat.');
+    expect(root.textContent).toContain('Compte desactivat');
   });
 
   it('confirms the deletion, reloads and reports it', async () => {
     const { root, service } = await confirmRowAction(1, 'Eliminar');
     expect(service.delete).toHaveBeenCalledWith('3');
-    expect(root.textContent).toContain('Usuari eliminat.');
+    expect(root.textContent).toContain('Usuari eliminat');
   });
 
   it('sends the own row to the profile screens', async () => {
