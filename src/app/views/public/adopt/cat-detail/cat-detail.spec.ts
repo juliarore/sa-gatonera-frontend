@@ -148,6 +148,24 @@ describe('CatDetail back to results', () => {
     expect(meta.getTag("name='robots'")).toBeNull();
   });
 
+  it('does not show the 404 page when the server fails, and lets the visitor retry', async () => {
+    const fixture = await open(`${CATALOG_PATH}/mia`);
+    http
+      .expectOne(({ url }) => url.endsWith('/cats/mia'))
+      .flush(null, { status: 500, statusText: 'Server Error' });
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('app-not-found-page')).toBeNull();
+    expect(responseInit.status).not.toBe(404);
+
+    element.querySelector<HTMLButtonElement>('button.btn--secondary')!.click();
+    flushCat('mia', detail('mia', 'Mia'));
+    await settle(fixture);
+
+    expect(element.querySelector('h1')?.textContent).toContain('Mia');
+  });
+
   it('stays indexable when the cat exists', async () => {
     const fixture = await open(`${CATALOG_PATH}/mia`);
     flushCat('mia', detail('mia', 'Mia'));
