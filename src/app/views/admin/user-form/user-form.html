@@ -32,7 +32,7 @@
         <h2 class="card__title" id="data-title">{{ text.dataTitle }}</h2>
         <div class="form-rows">
           <div class="form-row">
-            <label class="form-row__label" [for]="fieldId('name')">{{ labels.name }}</label>
+            <label class="form-row__label" [for]="ids.fieldId('name')">{{ labels.name }}</label>
             <div class="form-row__control">
               <input
                 class="control"
@@ -40,13 +40,13 @@
                 formControlName="name"
                 autocomplete="off"
                 aria-required="true"
-                [id]="fieldId('name')"
+                [id]="ids.fieldId('name')"
                 [attr.aria-invalid]="errors()['name'] ? 'true' : null"
-                [attr.aria-describedby]="describedBy('name')"
+                [attr.aria-describedby]="ids.describedBy(errors(), 'name')"
               />
             </div>
             @if (errors()['name']; as error) {
-              <p class="form-row__message" [id]="errorId('name')">
+              <p class="form-row__message" [id]="ids.errorId('name')">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 {{ error }}
               </p>
@@ -54,7 +54,7 @@
           </div>
 
           <div class="form-row">
-            <label class="form-row__label" [for]="fieldId('email')">{{ labels.email }}</label>
+            <label class="form-row__label" [for]="ids.fieldId('email')">{{ labels.email }}</label>
             <div class="form-row__control">
               <input
                 class="control"
@@ -62,13 +62,13 @@
                 formControlName="email"
                 autocomplete="off"
                 aria-required="true"
-                [id]="fieldId('email')"
+                [id]="ids.fieldId('email')"
                 [attr.aria-invalid]="errors()['email'] ? 'true' : null"
-                [attr.aria-describedby]="describedBy('email')"
+                [attr.aria-describedby]="ids.describedBy(errors(), 'email')"
               />
             </div>
             @if (errors()['email']; as error) {
-              <p class="form-row__message" [id]="errorId('email')">
+              <p class="form-row__message" [id]="ids.errorId('email')">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 {{ error }}
               </p>
@@ -76,15 +76,15 @@
           </div>
 
           <div class="form-row">
-            <label class="form-row__label" [for]="fieldId('role')">{{ labels.role }}</label>
+            <label class="form-row__label" [for]="ids.fieldId('role')">{{ labels.role }}</label>
             <div class="form-row__control">
               <select
                 class="control"
                 formControlName="role"
                 aria-required="true"
-                [id]="fieldId('role')"
+                [id]="ids.fieldId('role')"
                 [attr.aria-invalid]="errors()['role'] ? 'true' : null"
-                [attr.aria-describedby]="describedBy('role')"
+                [attr.aria-describedby]="ids.describedBy(errors(), 'role')"
               >
                 <option value="" disabled>{{ text.rolePlaceholder }}</option>
                 @for (option of roleOptions; track option[0]) {
@@ -93,7 +93,7 @@
               </select>
             </div>
             @if (errors()['role']; as error) {
-              <p class="form-row__message" [id]="errorId('role')">
+              <p class="form-row__message" [id]="ids.errorId('role')">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 {{ error }}
               </p>
@@ -106,7 +106,9 @@
         <h2 class="card__title" id="password-title">{{ text.password }}</h2>
         <div class="form-rows">
           <div class="form-row">
-            <label class="form-row__label" [for]="fieldId('password')">{{ passwordLabel }}</label>
+            <label class="form-row__label" [for]="ids.fieldId('password')">{{
+              passwordLabel
+            }}</label>
             <div class="form-row__control password">
               <input
                 class="control"
@@ -116,7 +118,7 @@
                 autocapitalize="off"
                 spellcheck="false"
                 [attr.aria-required]="mode === 'create' || wantsPassword() ? 'true' : null"
-                [id]="fieldId('password')"
+                [id]="ids.fieldId('password')"
                 [attr.aria-invalid]="errors()['password'] ? 'true' : null"
                 [attr.aria-describedby]="passwordDescribedBy()"
               />
@@ -131,11 +133,11 @@
               </button>
               <app-announcer [message]="announcement()" />
             </div>
-            <p class="form-row__help" [id]="fieldId('password') + '-help'">
+            <p class="form-row__help" [id]="ids.fieldId('password') + '-help'">
               {{ text.passwordHelp }}
             </p>
             @if (errors()['password']; as error) {
-              <p class="form-row__message" [id]="errorId('password')">
+              <p class="form-row__message" [id]="ids.errorId('password')">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 {{ error }}
               </p>

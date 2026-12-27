@@ -61,7 +61,7 @@ export class PublicHeader {
       startWith(this.router.url),
       map((url) => url.split(/[?#]/)[0]),
     ),
-    { initialValue: '' },
+    { requireSync: true },
   );
 
   constructor() {
@@ -164,7 +164,9 @@ export class PublicHeader {
       const hadFocus = this.host.nativeElement.contains(document.activeElement);
       this.closeDropdown();
       if (hadFocus) {
-        this.focusElement(`#${this.getButtonId(groupKey)}`);
+        this.host.nativeElement
+          .querySelector<HTMLElement>(`#${this.getButtonId(groupKey)}`)
+          ?.focus();
       }
     }
   }
@@ -181,9 +183,5 @@ export class PublicHeader {
 
   private canOpenOnHover(): boolean {
     return !this.menu.isCompact() && window.matchMedia(HOVER_POINTER_QUERY).matches;
-  }
-
-  private focusElement(selector: string): void {
-    this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus();
   }
 }

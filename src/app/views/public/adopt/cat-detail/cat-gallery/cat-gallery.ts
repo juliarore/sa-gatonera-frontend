@@ -9,8 +9,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { JOINT_ADOPTION_LABEL, URGENT_LABEL } from '../../../../../shared/cats/cat.constants';
-import { CatPhoto, toCatPhoto } from '../../../../../shared/cats/cat-photo';
-import { PublicCatImage } from '../../../../../shared/cats/public-cats.service';
+import { CatPhoto, toCatPhoto, CatPhotoSource } from '../../../../../shared/cats/cat-photo';
 import { Announcer } from '../../../../../shared/components/announcer/announcer';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
 import {
@@ -34,7 +33,7 @@ type GalleryDirection = 'next' | 'prev';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatGallery {
-  readonly images = input.required<readonly PublicCatImage[]>();
+  readonly images = input.required<readonly CatPhotoSource[]>();
   readonly isUrgent = input(false);
   readonly isJointAdoption = input(false);
 

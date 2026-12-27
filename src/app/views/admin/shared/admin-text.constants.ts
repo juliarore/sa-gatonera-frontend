@@ -5,6 +5,7 @@ export const ADMIN_TEXT = {
   no: 'No',
   edit: 'Editar',
   save: 'Desar els canvis',
+  saving: 'Desant...',
   cancel: 'Cancel·lar',
   retry: RETRY_LABEL,
   newTab: (label: string) => `${label}${NEW_TAB_NOTICE}`,

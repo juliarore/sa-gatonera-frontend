@@ -1,8 +1,10 @@
-import { afterNextRender, Injector, WritableSignal } from '@angular/core';
+import { Injector, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { NEW_TAB_NOTICE } from '../text/ui-text.constants';
 import { REQUIRED_NOTE, EMAIL_LABEL, FORM_ERRORS } from './form-messages.constants';
+import { PERSON_NAME_MAX_LENGTH } from './validators';
+import { focusAfterRender } from '../../core/focus-heading';
 
 export type FieldErrorMessages = Record<string, Record<string, string>>;
 
@@ -31,7 +33,7 @@ export const PERSON_FIELD_ERRORS = {
   lastName: {
     required: 'Introdueix els teus cognoms.',
     personName: 'Els cognoms només poden contenir lletres, espais, guions, apòstrofs i punts.',
-    maxlength: 'Els cognoms no poden tenir més de 100 caràcters.',
+    maxlength: `Els cognoms no poden tenir més de ${PERSON_NAME_MAX_LENGTH} caràcters.`,
   },
   email: {
     required: 'Introdueix el teu correu electrònic.',
@@ -83,5 +85,5 @@ export function completeSubmission<T extends FormGroup>(
   state.attempted.set(false);
   form.reset(resetValue);
   state.succeeded.set(true);
-  afterNextRender(() => successAlert()?.focus(), { injector });
+  focusAfterRender(injector, successAlert);
 }

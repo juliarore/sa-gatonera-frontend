@@ -1,10 +1,14 @@
-import { ActivityLevel } from '../../../shared/cats/cat.models';
-import { CatCharacteristic, CatGender, Compatibility } from '../../../shared/cats/cat.models';
+import {
+  ActivityLevel,
+  AgeGroup,
+  CatCharacteristic,
+  CatGender,
+  Compatibility,
+} from '../../../shared/cats/cat.models';
 import { AdminPage } from '../shared/admin-list.utils';
 import { SortDirection } from '../shared/list-sort';
 
 export type CatStatus = 'available' | 'in_foster' | 'reserved' | 'adopted';
-export type AgeGroup = 'kitten' | 'young' | 'adult' | 'senior';
 export type AdminCatsSort = 'name' | 'status' | 'age' | 'entryDate' | 'visibility';
 
 export interface AdminCat {

@@ -4,6 +4,7 @@ import { UserAction } from './admin-user.models';
 import { withPreposition } from '../../../shared/text/catalan-preposition';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
+import { FieldErrorMessages } from '../../../shared/forms/public-form';
 
 export const USER_SERVER_ERRORS: Record<string, { message: string; field?: 'email' }> = {
   EMAIL_TAKEN: { message: 'Ja hi ha un usuari amb aquest correu.', field: 'email' },
@@ -108,7 +109,7 @@ export const USER_ACTION_LABELS: Record<UserAction, (name: string) => string> = 
   delete: (name) => `${USER_ACTIONS_TEXT.delete} ${withPreposition(name)}`,
 };
 
-export const USER_FORM_ERRORS: Record<string, Record<string, string>> = {
+export const USER_FORM_ERRORS: FieldErrorMessages = {
   name: {
     required: 'Introdueix el nom.',
     maxlength: FORM_ERRORS.nameMaxLength,

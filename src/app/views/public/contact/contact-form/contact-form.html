@@ -7,7 +7,7 @@
   <form class="contact-form__form" novalidate [formGroup]="form" (ngSubmit)="submit()">
     <div class="form-grid">
       <div class="form-field">
-        <label class="form-field__label" [for]="fieldId('firstName')"
+        <label class="form-field__label" [for]="ids.fieldId('firstName')"
           >{{ text.firstName }} <span aria-hidden="true">*</span></label
         >
         <input
@@ -16,37 +16,37 @@
           formControlName="firstName"
           autocomplete="given-name"
           aria-required="true"
-          [id]="fieldId('firstName')"
+          [id]="ids.fieldId('firstName')"
           [attr.aria-invalid]="errors()['firstName'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('firstName')"
+          [attr.aria-describedby]="ids.describedBy(errors(), 'firstName')"
         />
         @if (errors()['firstName']; as error) {
-          <p class="form-field__error" [id]="errorId('firstName')">
+          <p class="form-field__error" [id]="ids.errorId('firstName')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }
       </div>
 
       <div class="form-field">
-        <label class="form-field__label" [for]="fieldId('lastName')">{{ text.lastName }}</label>
+        <label class="form-field__label" [for]="ids.fieldId('lastName')">{{ text.lastName }}</label>
         <input
           class="form-field__control"
           type="text"
           formControlName="lastName"
           autocomplete="family-name"
-          [id]="fieldId('lastName')"
+          [id]="ids.fieldId('lastName')"
           [attr.aria-invalid]="errors()['lastName'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('lastName')"
+          [attr.aria-describedby]="ids.describedBy(errors(), 'lastName')"
         />
         @if (errors()['lastName']; as error) {
-          <p class="form-field__error" [id]="errorId('lastName')">
+          <p class="form-field__error" [id]="ids.errorId('lastName')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }
       </div>
 
       <div class="form-field">
-        <label class="form-field__label" [for]="fieldId('email')"
+        <label class="form-field__label" [for]="ids.fieldId('email')"
           >{{ text.email }} <span aria-hidden="true">*</span></label
         >
         <input
@@ -56,19 +56,19 @@
           autocomplete="email"
           spellcheck="false"
           aria-required="true"
-          [id]="fieldId('email')"
+          [id]="ids.fieldId('email')"
           [attr.aria-invalid]="errors()['email'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('email')"
+          [attr.aria-describedby]="ids.describedBy(errors(), 'email')"
         />
         @if (errors()['email']; as error) {
-          <p class="form-field__error" [id]="errorId('email')">
+          <p class="form-field__error" [id]="ids.errorId('email')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }
       </div>
 
       <div class="form-field">
-        <label class="form-field__label" [for]="fieldId('subject')"
+        <label class="form-field__label" [for]="ids.fieldId('subject')"
           >{{ text.subject }} <span aria-hidden="true">*</span></label
         >
         <select
@@ -76,9 +76,9 @@
           class="form-field__control form-field__control--select"
           formControlName="subject"
           aria-required="true"
-          [id]="fieldId('subject')"
+          [id]="ids.fieldId('subject')"
           [attr.aria-invalid]="errors()['subject'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('subject')"
+          [attr.aria-describedby]="ids.describedBy(errors(), 'subject')"
           (change)="updateReasonParam(reasonSelect.value)"
         >
           <option value="" disabled>{{ text.subjectPlaceholder }}</option>
@@ -87,7 +87,7 @@
           }
         </select>
         @if (errors()['subject']; as error) {
-          <p class="form-field__error" [id]="errorId('subject')">
+          <p class="form-field__error" [id]="ids.errorId('subject')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }
@@ -95,7 +95,7 @@
     </div>
 
     <div class="form-field">
-      <label class="form-field__label" [for]="fieldId('message')"
+      <label class="form-field__label" [for]="ids.fieldId('message')"
         >{{ text.message }} <span aria-hidden="true">*</span></label
       >
       <textarea
@@ -103,20 +103,20 @@
         rows="6"
         formControlName="message"
         aria-required="true"
-        [id]="fieldId('message')"
+        [id]="ids.fieldId('message')"
         [attr.aria-invalid]="errors()['message'] ? 'true' : null"
-        [attr.aria-describedby]="describedBy('message')"
+        [attr.aria-describedby]="ids.describedBy(errors(), 'message')"
       ></textarea>
       @if (errors()['message']; as error) {
-        <p class="form-field__error" [id]="errorId('message')">
+        <p class="form-field__error" [id]="ids.errorId('message')">
           <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
         </p>
       }
     </div>
 
     <app-privacy-consent
-      [controlId]="fieldId('privacyAccepted')"
-      [errorId]="errorId('privacyAccepted')"
+      [controlId]="ids.fieldId('privacyAccepted')"
+      [errorId]="ids.errorId('privacyAccepted')"
       [error]="errors()['privacyAccepted']"
     />
 

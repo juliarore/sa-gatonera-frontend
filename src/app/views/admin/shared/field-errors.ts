@@ -1,9 +1,10 @@
 import { AbstractControl } from '@angular/forms';
+import { FieldErrorMessages } from '../../../shared/forms/public-form';
 
 export function collectFieldErrors(
   controls: Record<string, AbstractControl>,
   attempted: boolean,
-  messages: Record<string, Record<string, string>>,
+  messages: FieldErrorMessages,
   group?: AbstractControl,
   groupErrorFields: Record<string, string> = {},
 ): Partial<Record<string, string>> {

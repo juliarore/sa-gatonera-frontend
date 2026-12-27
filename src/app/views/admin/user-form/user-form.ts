@@ -12,10 +12,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { merge, Observable, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ROLE_LABELS } from '../../../core/auth/auth.constants';
 import { UserRole } from '../../../core/auth/auth.models';
 import { Announcer } from '../../../shared/components/announcer/announcer';
@@ -30,7 +30,7 @@ import {
   requiredText,
 } from '../../../shared/forms/validators';
 import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
-import { focusHeading } from '../../../core/focus-heading';
+import { focusAfterRender, focusHeading } from '../../../core/focus-heading';
 import { ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { httpStatus } from '../shared/http.utils';
@@ -45,10 +45,11 @@ import {
   USER_SERVER_ERRORS,
 } from '../users/admin-user.constants';
 import { AdminUser, UserChanges } from '../users/admin-user.models';
+import { controlChanges } from '../../../shared/forms/control-changes';
+import { fieldIds } from '../../../shared/forms/field-ids';
 
 type UserFormMode = 'create' | 'edit';
 
-const ID_PREFIX = 'user-';
 @Component({
   imports: [ReactiveFormsModule, Announcer],
   selector: 'app-user-form',
@@ -84,6 +85,7 @@ export class UserForm {
     const user = this.user();
     return user ? USER_FORM_TEXT.editHeading(user.name) : USER_FORM_TEXT.headings[this.mode];
   });
+  protected readonly ids = fieldIds('user');
   protected readonly form = this.fb.group({
     name: ['', [requiredText, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
     email: ['', [requiredText, email, maxTrimmedLength(EMAIL_MAX_LENGTH)]],
@@ -98,9 +100,7 @@ export class UserForm {
     ],
   });
 
-  private readonly formChange = toSignal(
-    merge(this.form.events, ...Object.values(this.form.controls).map((c) => c.events)),
-  );
+  private readonly formChange = controlChanges(this.form);
   private readonly attempted = signal(false);
   private readonly emailTaken = signal(false);
 
@@ -136,21 +136,9 @@ export class UserForm {
     }
   }
 
-  protected fieldId(name: string): string {
-    return `${ID_PREFIX}${name}`;
-  }
-
-  protected errorId(name: string): string {
-    return `${ID_PREFIX}${name}-error`;
-  }
-
-  protected describedBy(name: string): string | null {
-    return this.errors()[name] ? this.errorId(name) : null;
-  }
-
   protected passwordDescribedBy(): string {
-    const help = `${this.fieldId('password')}-help`;
-    return [help, this.describedBy('password')].filter(Boolean).join(' ');
+    const help = `${this.ids.fieldId('password')}-help`;
+    return [help, this.ids.describedBy(this.errors(), 'password')].filter(Boolean).join(' ');
   }
 
   protected load(): void {
@@ -323,7 +311,7 @@ export class UserForm {
 
   private showAlert(error: string, dataSaved: boolean): void {
     this.alertMessage.set({ error, dataSaved });
-    afterNextRender(() => this.alert()?.nativeElement.focus(), { injector: this.injector });
+    focusAfterRender(this.injector, () => this.alert()?.nativeElement);
   }
 
   private leaveGone(): void {
@@ -331,13 +319,10 @@ export class UserForm {
   }
 
   private focusField(name: string): void {
-    afterNextRender(
-      () => {
-        const field = this.document.getElementById(this.fieldId(name));
-        field?.blur();
-        field?.focus();
-      },
-      { injector: this.injector },
-    );
+    focusAfterRender(this.injector, () => {
+      const field = this.document.getElementById(this.ids.fieldId(name));
+      field?.blur();
+      return field;
+    });
   }
 }

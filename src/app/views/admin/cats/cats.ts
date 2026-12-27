@@ -5,7 +5,6 @@ import {
   DestroyRef,
   ElementRef,
   inject,
-  Injector,
   linkedSignal,
   PLATFORM_ID,
   signal,
@@ -48,12 +47,11 @@ import {
   AdminCat,
   AdminCatsPage,
   AdminCatsSort,
-  AgeGroup,
   CatStatus,
   FeaturedSummary,
 } from './admin-cat.models';
 import { listFocus } from '../shared/list-focus';
-import { focusHeading } from '../../../core/focus-heading';
+import { headingFocus } from '../../../core/focus-heading';
 import { THUMBNAIL_WIDTHS } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
@@ -74,6 +72,7 @@ import {
 } from '../shared/admin-list.utils';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
+import { AgeGroup } from '../../../shared/cats/cat.models';
 
 interface CatsUrlState {
   search: string;
@@ -127,9 +126,9 @@ export class Cats {
   private readonly route = inject(ActivatedRoute);
   private readonly retry$ = new BehaviorSubject<void>(undefined);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly focusHeading = headingFocus(this.heading);
   private readonly focus = listFocus();
 
   private readonly searchInput$ = new Subject<string>();
@@ -281,7 +280,7 @@ export class Cats {
     }
   }
 
-  protected load(): void {
+  protected retry(): void {
     this.retry$.next();
   }
 
@@ -306,7 +305,7 @@ export class Cats {
     if (previousPage) {
       this.updateUrl({ page: previousPage });
     } else {
-      this.load();
+      this.retry();
     }
   }
 
@@ -323,10 +322,6 @@ export class Cats {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((summary: FeaturedSummary) => this.featuredCount.set(summary.count));
-  }
-
-  private focusHeading(): void {
-    focusHeading(this.injector, this.heading);
   }
 
   private updateUrl(changes: Partial<CatsUrlState>): void {

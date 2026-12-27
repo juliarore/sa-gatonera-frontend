@@ -18,38 +18,38 @@
 
     <form class="login__form" novalidate [formGroup]="form" (ngSubmit)="submit()">
       <div class="form-field">
-        <label class="form-field__label" [for]="fieldId('email')">{{ text.email }}</label>
+        <label class="form-field__label" [for]="ids.fieldId('email')">{{ text.email }}</label>
         <input
           class="form-field__control"
           type="email"
           formControlName="email"
           autocomplete="username"
           aria-required="true"
-          [id]="fieldId('email')"
+          [id]="ids.fieldId('email')"
           [attr.aria-invalid]="errors()['email'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('email')"
+          [attr.aria-describedby]="ids.describedBy(errors(), 'email')"
         />
         @if (errors()['email']; as error) {
-          <p class="form-field__error" [id]="errorId('email')">
+          <p class="form-field__error" [id]="ids.errorId('email')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }
       </div>
 
       <div class="form-field">
-        <label class="form-field__label" [for]="fieldId('password')">{{ text.password }}</label>
+        <label class="form-field__label" [for]="ids.fieldId('password')">{{ text.password }}</label>
         <input
           class="form-field__control"
           type="password"
           formControlName="password"
           autocomplete="current-password"
           aria-required="true"
-          [id]="fieldId('password')"
+          [id]="ids.fieldId('password')"
           [attr.aria-invalid]="errors()['password'] ? 'true' : null"
-          [attr.aria-describedby]="describedBy('password')"
+          [attr.aria-describedby]="ids.describedBy(errors(), 'password')"
         />
         @if (errors()['password']; as error) {
-          <p class="form-field__error" [id]="errorId('password')">
+          <p class="form-field__error" [id]="ids.errorId('password')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }

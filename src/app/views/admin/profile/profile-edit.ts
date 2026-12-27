@@ -1,7 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import {
-  afterNextRender,
   Component,
   computed,
   DestroyRef,
@@ -12,7 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
   NonNullableFormBuilder,
@@ -21,7 +20,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { merge, Observable, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { collectFieldErrors } from '../shared/field-errors';
 import {
   maxTrimmedLength,
@@ -30,7 +29,7 @@ import {
   PERSON_NAME_MAX_LENGTH,
   requiredText,
 } from '../../../shared/forms/validators';
-import { focusHeading } from '../../../core/focus-heading';
+import { focusAfterRender, focusHeading } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { errorCode, httpStatus } from '../shared/http.utils';
@@ -45,8 +44,8 @@ import {
   SERVER_ERROR_CODES,
 } from './profile.constants';
 import { ProfileService } from './profile.service';
-
-const ID_PREFIX = 'profile-';
+import { controlChanges } from '../../../shared/forms/control-changes';
+import { fieldIds } from '../../../shared/forms/field-ids';
 
 const GROUP_ERROR_FIELDS: Record<string, string> = {
   newPassword: 'unchanged',
@@ -95,6 +94,7 @@ export class ProfileEdit {
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
 
+  protected readonly ids = fieldIds('profile');
   protected readonly form = this.fb.group({
     name: ['', [requiredText, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
     password: this.fb.group(
@@ -115,12 +115,7 @@ export class ProfileEdit {
   });
   private readonly passwordGroup = this.form.controls.password;
 
-  private readonly formChange = toSignal(
-    merge(
-      this.form.events,
-      ...Object.values(this.form.controls.password.controls).map((c) => c.events),
-    ),
-  );
+  private readonly formChange = controlChanges(this.form);
   private readonly attempted = signal(false);
 
   protected readonly saving = signal(false);
@@ -168,18 +163,6 @@ export class ProfileEdit {
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
       this.load();
     }
-  }
-
-  protected fieldId(name: string): string {
-    return `${ID_PREFIX}${name}`;
-  }
-
-  protected errorId(name: string): string {
-    return `${ID_PREFIX}${name}-error`;
-  }
-
-  protected describedBy(errors: Partial<Record<string, string>>, name: string): string | null {
-    return errors[name] ? this.errorId(name) : null;
   }
 
   protected load(): void {
@@ -280,7 +263,7 @@ export class ProfileEdit {
 
   private showAlert(status: number, passwordChanged: boolean): void {
     this.alertState.set({ error: this.serverErrorKey(status), passwordChanged });
-    afterNextRender(() => this.alert()?.nativeElement.focus(), { injector: this.injector });
+    focusAfterRender(this.injector, () => this.alert()?.nativeElement);
   }
 
   private serverFieldError(error: unknown): PasswordFieldServerError | null {
@@ -296,13 +279,10 @@ export class ProfileEdit {
   }
 
   private focusField(name: string): void {
-    afterNextRender(
-      () => {
-        const field = this.document.getElementById(this.fieldId(name));
-        field?.blur();
-        field?.focus();
-      },
-      { injector: this.injector },
-    );
+    focusAfterRender(this.injector, () => {
+      const field = this.document.getElementById(this.ids.fieldId(name));
+      field?.blur();
+      return field;
+    });
   }
 }

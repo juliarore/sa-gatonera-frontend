@@ -1,4 +1,11 @@
-import { afterNextRender, ElementRef, Injector, Signal } from '@angular/core';
+import { afterNextRender, ElementRef, inject, Injector, Signal } from '@angular/core';
+
+export function focusAfterRender(
+  injector: Injector,
+  target: () => HTMLElement | null | undefined,
+): void {
+  afterNextRender(() => target()?.focus(), { injector });
+}
 
 export function focusHeading(
   injector: Injector,
@@ -15,4 +22,9 @@ export function focusHeading(
     },
     { injector },
   );
+}
+
+export function headingFocus(heading: Signal<ElementRef<HTMLElement> | undefined>): () => void {
+  const injector = inject(Injector);
+  return () => focusHeading(injector, heading);
 }

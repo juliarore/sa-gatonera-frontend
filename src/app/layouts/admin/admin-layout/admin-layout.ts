@@ -74,7 +74,7 @@ export class AdminLayout {
         return items;
       }),
     ),
-    { initialValue: [] },
+    { requireSync: true },
   );
 
   protected readonly breadcrumb = computed<BreadcrumbItem[]>(() => {

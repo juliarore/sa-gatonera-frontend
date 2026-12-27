@@ -191,7 +191,7 @@ export abstract class RequestList<T extends RequestListItem, S extends string, F
     }
   }
 
-  protected load(): void {
+  protected retry(): void {
     this.retry$.next();
   }
 
@@ -202,7 +202,7 @@ export abstract class RequestList<T extends RequestListItem, S extends string, F
     if (previousPage) {
       this.updateUrl({ page: previousPage });
     } else {
-      this.load();
+      this.retry();
     }
   }
 

@@ -33,7 +33,7 @@
         @let nameErrs = nameErrors();
         <div class="form-rows">
           <div class="form-row">
-            <label class="form-row__label" [for]="fieldId('name')">{{ text.form.name }}</label>
+            <label class="form-row__label" [for]="ids.fieldId('name')">{{ text.form.name }}</label>
             <div class="form-row__control">
               <input
                 class="control"
@@ -41,13 +41,13 @@
                 formControlName="name"
                 autocomplete="name"
                 aria-required="true"
-                [id]="fieldId('name')"
+                [id]="ids.fieldId('name')"
                 [attr.aria-invalid]="nameErrs['name'] ? 'true' : null"
-                [attr.aria-describedby]="describedBy(nameErrs, 'name')"
+                [attr.aria-describedby]="ids.describedBy(nameErrs, 'name')"
               />
             </div>
             @if (nameErrs['name']; as error) {
-              <p class="form-row__message" [id]="errorId('name')">
+              <p class="form-row__message" [id]="ids.errorId('name')">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                 {{ error }}
               </p>
@@ -62,7 +62,9 @@
         <div class="form-rows">
           @for (field of passwordFields; track field.name) {
             <div class="form-row">
-              <label class="form-row__label" [for]="fieldId(field.name)">{{ field.label }}</label>
+              <label class="form-row__label" [for]="ids.fieldId(field.name)">{{
+                field.label
+              }}</label>
               <div class="form-row__control">
                 <input
                   class="control"
@@ -70,13 +72,13 @@
                   [formControlName]="field.name"
                   [autocomplete]="field.autocomplete"
                   [attr.aria-required]="wantsPassword() ? 'true' : null"
-                  [id]="fieldId(field.name)"
+                  [id]="ids.fieldId(field.name)"
                   [attr.aria-invalid]="fieldErrs[field.name] ? 'true' : null"
-                  [attr.aria-describedby]="describedBy(fieldErrs, field.name)"
+                  [attr.aria-describedby]="ids.describedBy(fieldErrs, field.name)"
                 />
               </div>
               @if (fieldErrs[field.name]; as error) {
-                <p class="form-row__message" [id]="errorId(field.name)">
+                <p class="form-row__message" [id]="ids.errorId(field.name)">
                   <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                   {{ error }}
                 </p>

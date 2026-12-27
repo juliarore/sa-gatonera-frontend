@@ -2,6 +2,7 @@ import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
 import { SortDirection } from '../list-sort';
 import { ADMIN_TEXT } from '../admin-text.constants';
 import { EMAIL_LABEL } from '../../../../shared/forms/form-messages.constants';
+import { pageTitle } from '../../../../shared/seo/page-title';
 
 const CHRONOLOGICAL_REQUESTS: Record<SortDirection, string> = {
   asc: 'més antigues primer',
@@ -13,14 +14,8 @@ export const ALPHABETICAL: Record<SortDirection, string> = {
   desc: 'Z-A',
 };
 
-export type LabelOption<S extends string> = { value: S; label: string };
-
 export const PENDING_STATUS_LABEL = 'Pendent';
 export const IN_PROGRESS_STATUS_LABEL = 'En curs';
-
-export function labelOptions<S extends string>(labels: Record<S, string>): LabelOption<S>[] {
-  return (Object.entries(labels) as [S, string][]).map(([value, label]) => ({ value, label }));
-}
 
 export const STATUS_LABEL = 'Estat';
 const CREATED_AT_LABEL = 'Data i hora de la sol·licitud';
@@ -43,7 +38,7 @@ export const CREATED_AT_COLUMN = {
 } as const;
 
 export const requestTitle = (reference: string) => `Sol·licitud ${reference}`;
-const requestPageTitle = (reference: string) => `${requestTitle(reference)} | Sa Gatonera Blanes`;
+const requestPageTitle = (reference: string) => pageTitle(requestTitle(reference));
 
 export const REQUEST_LIST_TEXT = {
   searchLabel: 'Cerca per referència, nom o correu',

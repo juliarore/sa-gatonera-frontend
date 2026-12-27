@@ -20,6 +20,7 @@ import {
   IMAGE_MAX_COUNT,
   IMAGE_TEXT,
   IMAGE_TYPES,
+  PHOTOS_ANCHOR,
 } from '../admin-cat.constants';
 import { CatImage } from '../admin-cat.models';
 import { toCatPhoto } from '../../../../shared/cats/cat-photo';
@@ -47,7 +48,8 @@ export class AdminCatGallery {
   readonly imagesChange = output<CatImage[]>();
   readonly uploadFinished = output<string | null>();
 
-  protected readonly t = IMAGE_TEXT;
+  protected readonly text = IMAGE_TEXT;
+  protected readonly photosAnchor = PHOTOS_ANCHOR;
   protected readonly accept = IMAGE_ACCEPT;
   protected readonly imageUrl = imageUrl;
   protected readonly photoSizes = ADMIN_PHOTO_IMAGE_SIZES;
@@ -75,7 +77,7 @@ export class AdminCatGallery {
   protected readonly busy = signal(false);
 
   constructor() {
-    if (inject(ActivatedRoute).snapshot.fragment === 'fotos') {
+    if (inject(ActivatedRoute).snapshot.fragment === PHOTOS_ANCHOR) {
       afterNextRender(() => {
         if (this.editable()) {
           this.focusById('photos-title');
@@ -163,7 +165,7 @@ export class AdminCatGallery {
         this.imagesChange.emit(images);
         this.announce(IMAGE_TEXT.moved(position));
         const atEdge = offset === -1 ? position === 1 : position === images.length;
-        const next = (offset === -1) !== atEdge ? 'before' : 'after';
+        const next = atEdge === (offset === -1) ? 'after' : 'before';
         this.focusById(`gallery-move-${next}-${image.id}`);
       },
       error: () => {

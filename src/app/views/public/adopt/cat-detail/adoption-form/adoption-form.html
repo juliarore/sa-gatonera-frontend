@@ -15,7 +15,7 @@
       <legend class="form-fieldset__legend">{{ text.personalTitle }}</legend>
       <div class="form-grid">
         <div class="form-field">
-          <label class="form-field__label" [for]="fieldId('firstName')"
+          <label class="form-field__label" [for]="ids.fieldId('firstName')"
             >{{ text.firstName }} <span aria-hidden="true">*</span></label
           >
           <input
@@ -24,19 +24,19 @@
             formControlName="firstName"
             autocomplete="given-name"
             aria-required="true"
-            [id]="fieldId('firstName')"
+            [id]="ids.fieldId('firstName')"
             [attr.aria-invalid]="errors()['firstName'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('firstName')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'firstName')"
           />
           @if (errors()['firstName']; as error) {
-            <p class="form-field__error" [id]="errorId('firstName')">
+            <p class="form-field__error" [id]="ids.errorId('firstName')">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
         </div>
 
         <div class="form-field">
-          <label class="form-field__label" [for]="fieldId('lastName')"
+          <label class="form-field__label" [for]="ids.fieldId('lastName')"
             >{{ text.lastName }} <span aria-hidden="true">*</span></label
           >
           <input
@@ -45,19 +45,19 @@
             formControlName="lastName"
             autocomplete="family-name"
             aria-required="true"
-            [id]="fieldId('lastName')"
+            [id]="ids.fieldId('lastName')"
             [attr.aria-invalid]="errors()['lastName'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('lastName')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'lastName')"
           />
           @if (errors()['lastName']; as error) {
-            <p class="form-field__error" [id]="errorId('lastName')">
+            <p class="form-field__error" [id]="ids.errorId('lastName')">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
         </div>
 
         <div class="form-field">
-          <label class="form-field__label" [for]="fieldId('email')"
+          <label class="form-field__label" [for]="ids.fieldId('email')"
             >{{ text.email }} <span aria-hidden="true">*</span></label
           >
           <input
@@ -67,19 +67,19 @@
             autocomplete="email"
             spellcheck="false"
             aria-required="true"
-            [id]="fieldId('email')"
+            [id]="ids.fieldId('email')"
             [attr.aria-invalid]="errors()['email'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('email')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'email')"
           />
           @if (errors()['email']; as error) {
-            <p class="form-field__error" [id]="errorId('email')">
+            <p class="form-field__error" [id]="ids.errorId('email')">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
         </div>
 
         <div class="form-field">
-          <label class="form-field__label" [for]="fieldId('phone')"
+          <label class="form-field__label" [for]="ids.fieldId('phone')"
             >{{ text.phone }} <span aria-hidden="true">*</span></label
           >
           <input
@@ -89,18 +89,18 @@
             formControlName="phone"
             autocomplete="tel"
             aria-required="true"
-            [id]="fieldId('phone')"
+            [id]="ids.fieldId('phone')"
             [attr.aria-invalid]="errors()['phone'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('phone')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'phone')"
           />
           @if (errors()['phone']; as error) {
-            <p class="form-field__error" [id]="errorId('phone')">
+            <p class="form-field__error" [id]="ids.errorId('phone')">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
         </div>
         <div class="form-field">
-          <label class="form-field__label" [for]="fieldId('postalCode')"
+          <label class="form-field__label" [for]="ids.fieldId('postalCode')"
             >{{ text.postalCode }} <span aria-hidden="true">*</span></label
           >
           <input
@@ -110,19 +110,19 @@
             formControlName="postalCode"
             autocomplete="postal-code"
             aria-required="true"
-            [id]="fieldId('postalCode')"
+            [id]="ids.fieldId('postalCode')"
             [attr.aria-invalid]="errors()['postalCode'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('postalCode')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'postalCode')"
           />
           @if (errors()['postalCode']; as error) {
-            <p class="form-field__error" [id]="errorId('postalCode')">
+            <p class="form-field__error" [id]="ids.errorId('postalCode')">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
         </div>
 
         <div class="form-field">
-          <label class="form-field__label" [for]="fieldId('town')"
+          <label class="form-field__label" [for]="ids.fieldId('town')"
             >{{ text.town }} <span aria-hidden="true">*</span></label
           >
           <input
@@ -131,12 +131,12 @@
             formControlName="town"
             autocomplete="address-level2"
             aria-required="true"
-            [id]="fieldId('town')"
+            [id]="ids.fieldId('town')"
             [attr.aria-invalid]="errors()['town'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('town')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'town')"
           />
           @if (errors()['town']; as error) {
-            <p class="form-field__error" [id]="errorId('town')">
+            <p class="form-field__error" [id]="ids.errorId('town')">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
@@ -153,7 +153,7 @@
           role="radiogroup"
           aria-required="true"
           [attr.aria-invalid]="errors()[question.name] ? 'true' : null"
-          [attr.aria-describedby]="describedBy(question.name)"
+          [attr.aria-describedby]="ids.describedBy(errors(), question.name)"
         >
           <legend class="form-field__label">
             {{ question.legend }} <span aria-hidden="true">*</span>
@@ -167,7 +167,9 @@
                   [formControlName]="question.name"
                   [value]="option.value"
                   [id]="
-                    first ? fieldId(question.name) : fieldId(question.name) + '-' + option.suffix
+                    first
+                      ? ids.fieldId(question.name)
+                      : ids.fieldId(question.name) + '-' + option.suffix
                   "
                 />
                 {{ option.label }}
@@ -175,7 +177,7 @@
             }
           </div>
           @if (errors()[question.name]; as error) {
-            <p class="form-field__error" [id]="errorId(question.name)">
+            <p class="form-field__error" [id]="ids.errorId(question.name)">
               <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
             </p>
           }
@@ -184,7 +186,7 @@
         @if (question.details; as details) {
           @if (showDetails()[details.name]) {
             <div class="form-field adoption-form__details">
-              <label class="form-field__label" [for]="fieldId(details.name)"
+              <label class="form-field__label" [for]="ids.fieldId(details.name)"
                 >{{ details.label }} <span aria-hidden="true">*</span></label
               >
               <textarea
@@ -192,12 +194,12 @@
                 rows="3"
                 [formControlName]="details.name"
                 aria-required="true"
-                [id]="fieldId(details.name)"
+                [id]="ids.fieldId(details.name)"
                 [attr.aria-invalid]="errors()[details.name] ? 'true' : null"
-                [attr.aria-describedby]="describedBy(details.name)"
+                [attr.aria-describedby]="ids.describedBy(errors(), details.name)"
               ></textarea>
               @if (errors()[details.name]; as error) {
-                <p class="form-field__error" [id]="errorId(details.name)">
+                <p class="form-field__error" [id]="ids.errorId(details.name)">
                   <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
                 </p>
               }
@@ -219,7 +221,7 @@
         role="radiogroup"
         aria-required="true"
         [attr.aria-invalid]="errors()['hasWindowProtections'] ? 'true' : null"
-        [attr.aria-describedby]="describedBy('hasWindowProtections')"
+        [attr.aria-describedby]="ids.describedBy(errors(), 'hasWindowProtections')"
       >
         <legend class="form-field__label">
           {{ text.windowProtections }} <span aria-hidden="true">*</span>
@@ -234,8 +236,8 @@
                 [value]="option.value"
                 [id]="
                   first
-                    ? fieldId('hasWindowProtections')
-                    : fieldId('hasWindowProtections') + '-' + option.suffix
+                    ? ids.fieldId('hasWindowProtections')
+                    : ids.fieldId('hasWindowProtections') + '-' + option.suffix
                 "
               />
               {{ option.label }}
@@ -243,7 +245,7 @@
           }
         </div>
         @if (errors()['hasWindowProtections']; as error) {
-          <p class="form-field__error" [id]="errorId('hasWindowProtections')">
+          <p class="form-field__error" [id]="ids.errorId('hasWindowProtections')">
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
           </p>
         }
@@ -256,7 +258,7 @@
             role="radiogroup"
             aria-required="true"
             [attr.aria-invalid]="errors()['willingToInstallProtections'] ? 'true' : null"
-            [attr.aria-describedby]="describedBy('willingToInstallProtections')"
+            [attr.aria-describedby]="ids.describedBy(errors(), 'willingToInstallProtections')"
           >
             <legend class="form-field__label">
               {{ text.willingToInstall }} <span aria-hidden="true">*</span>
@@ -271,8 +273,8 @@
                     [value]="option.value"
                     [id]="
                       first
-                        ? fieldId('willingToInstallProtections')
-                        : fieldId('willingToInstallProtections') + '-' + option.value
+                        ? ids.fieldId('willingToInstallProtections')
+                        : ids.fieldId('willingToInstallProtections') + '-' + option.value
                     "
                   />
                   {{ option.label }}
@@ -280,7 +282,7 @@
               }
             </div>
             @if (errors()['willingToInstallProtections']; as error) {
-              <p class="form-field__error" [id]="errorId('willingToInstallProtections')">
+              <p class="form-field__error" [id]="ids.errorId('willingToInstallProtections')">
                 <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
               </p>
             }
@@ -290,25 +292,25 @@
     </fieldset>
 
     <div class="form-field">
-      <label class="form-field__label" [for]="fieldId('message')">{{ text.message }}</label>
+      <label class="form-field__label" [for]="ids.fieldId('message')">{{ text.message }}</label>
       <textarea
         class="form-field__control form-field__control--textarea"
         rows="5"
         formControlName="message"
-        [id]="fieldId('message')"
+        [id]="ids.fieldId('message')"
         [attr.aria-invalid]="errors()['message'] ? 'true' : null"
-        [attr.aria-describedby]="describedBy('message')"
+        [attr.aria-describedby]="ids.describedBy(errors(), 'message')"
       ></textarea>
       @if (errors()['message']; as error) {
-        <p class="form-field__error" [id]="errorId('message')">
+        <p class="form-field__error" [id]="ids.errorId('message')">
           <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}
         </p>
       }
     </div>
 
     <app-privacy-consent
-      [controlId]="fieldId('privacyAccepted')"
-      [errorId]="errorId('privacyAccepted')"
+      [controlId]="ids.fieldId('privacyAccepted')"
+      [errorId]="ids.errorId('privacyAccepted')"
       [error]="errors()['privacyAccepted']"
     />
 

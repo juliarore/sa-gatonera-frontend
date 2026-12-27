@@ -1,6 +1,5 @@
 import { toCatCardImage } from '../../../../../shared/cats/cat-cover-photo';
 import { activityTag } from '../../../../../shared/cats/cat.constants';
-import { ActivityLevel } from '../../../../../shared/cats/cat.models';
 import {
   CatRecommendation,
   PublicCat,
@@ -34,7 +33,7 @@ function toResultCard(cat: PublicCat, matched: MatchedTags = {}): ResultCard {
 
 function matchedTags({ cat, reasons }: CatRecommendation, answers: Answers): MatchedTags {
   const reason = (code: string) => reasons.find((item) => item.code === code);
-  const activity = toRecommendationRequest(answers).activityLevel as ActivityLevel | undefined;
+  const activity = toRecommendationRequest(answers).activityLevel;
   const activityLabel = reason('activity') && activity ? activityTag(activity, cat.gender) : null;
 
   return {

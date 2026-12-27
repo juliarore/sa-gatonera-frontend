@@ -35,17 +35,16 @@ import {
 import { SEARCH_DELAY_MS } from '../../../../../shared/forms/search-delay.constants';
 import { countSelected, DEFAULT_SORT, EMPTY_FILTERS } from './filter-params';
 import { CLEAR_FILTERS_LABEL } from '../../../../../shared/text/ui-text.constants';
+import { labelOptions } from '../../../../../shared/forms/label-options';
 
 const URGENT_FILTER_LABEL = 'Adopció urgent';
 const ALL_GENDERS_LABEL = 'Tots';
 
+type AdoptionFilter = 'urgent' | 'joint';
+
 export interface FiltersDraft {
   filters: PublicCatsFilters;
   sort: CatsSort;
-}
-
-function toOptions<T extends string>(labels: Record<T, string>) {
-  return (Object.entries(labels) as [T, string][]).map(([value, label]) => ({ value, label }));
 }
 
 @Component({
@@ -73,10 +72,10 @@ export class CatalogFilters {
   private readonly searchInput$ = new Subject<string>();
 
   protected readonly allGendersLabel = ALL_GENDERS_LABEL;
-  protected readonly genderOptions = toOptions(GENDER_LABELS);
+  protected readonly genderOptions = labelOptions(GENDER_LABELS);
   protected readonly ageGroupOptions = AGE_GROUP_OPTIONS;
-  protected readonly compatibleOptions = toOptions(COMPATIBLE_WITH_LABELS);
-  protected readonly adoptionOptions = toOptions({
+  protected readonly compatibleOptions = labelOptions(COMPATIBLE_WITH_LABELS);
+  protected readonly adoptionOptions = labelOptions({
     urgent: URGENT_FILTER_LABEL,
     joint: JOINT_ADOPTION_LABEL,
   });
@@ -117,7 +116,7 @@ export class CatalogFilters {
     this.searchInput$.next(search);
   }
 
-  protected toggleAdoption(value: 'urgent' | 'joint', event: Event): void {
+  protected toggleAdoption(value: AdoptionFilter, event: Event): void {
     this.update({ [value]: (event.target as HTMLInputElement).checked });
   }
 
@@ -125,7 +124,7 @@ export class CatalogFilters {
     this.filtersUpdate.emit(changes);
   }
 
-  protected adoptionSelected(filters: PublicCatsFilters): ('urgent' | 'joint')[] {
+  protected adoptionSelected(filters: PublicCatsFilters): AdoptionFilter[] {
     return this.adoptionOptions.filter(({ value }) => filters[value]).map(({ value }) => value);
   }
 

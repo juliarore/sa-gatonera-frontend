@@ -164,7 +164,7 @@ export class Results {
     );
   }
 
-  protected step(side: 'left' | 'right'): void {
+  protected showAdjacent(side: 'left' | 'right'): void {
     this.rotate(side);
     this.announcement.set(`Gat destacat: ${this.cards()![this.order()[0]].cat.name}`);
   }

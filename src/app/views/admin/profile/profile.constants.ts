@@ -2,6 +2,7 @@ import { PASSWORD_LENGTH_ERROR } from '../../../shared/forms/validators';
 import { ADMIN_LABELS } from '../../../layouts/admin/admin-menu.constants';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
+import { FieldErrorMessages } from '../../../shared/forms/public-form';
 
 export const PROFILE_TEXT = {
   title: ADMIN_LABELS.profile,
@@ -52,14 +53,14 @@ export const SERVER_ERROR_CODES: Record<string, PasswordFieldServerError> = {
   PASSWORD_UNCHANGED: 'newPassword',
 };
 
-export const NAME_FORM_ERRORS: Record<string, Record<string, string>> = {
+export const NAME_FORM_ERRORS: FieldErrorMessages = {
   name: {
     required: FORM_ERRORS.nameRequired,
     maxlength: FORM_ERRORS.nameMaxLength,
   },
 };
 
-export const PASSWORD_FORM_ERRORS: Record<string, Record<string, string>> = {
+export const PASSWORD_FORM_ERRORS: FieldErrorMessages = {
   currentPassword: { required: 'Introdueix la contrasenya actual.' },
   newPassword: {
     required: 'Introdueix la contrasenya nova.',

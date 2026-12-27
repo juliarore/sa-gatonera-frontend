@@ -1,6 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -11,10 +10,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { merge } from 'rxjs';
 import { PrivacyConsent } from '../../../../shared/components/privacy-consent/privacy-consent';
 import {
   CONTACT_REASON_PARAM,
@@ -41,10 +39,12 @@ import {
 import { CONTACT_FORM_ANCHOR } from '../../../../shared/navigation/routes';
 import { CONTACT_FORM_ERRORS, CONTACT_FORM_TEXT } from '../contact.constants';
 import { ContactRequestsService } from './contact-requests.service';
+import { controlChanges } from '../../../../shared/forms/control-changes';
+import { fieldIds } from '../../../../shared/forms/field-ids';
+import { focusAfterRender } from '../../../../core/focus-heading';
 
 type SubmitError = 'invalid' | 'tooMany' | 'failed';
 
-const ID_PREFIX = 'contact-';
 const BAD_REQUEST = 400;
 const TOO_MANY_REQUESTS = 429;
 
@@ -72,6 +72,7 @@ export class ContactForm {
     label: CONTACT_SUBJECT_LABELS[value],
   }));
 
+  protected readonly ids = fieldIds('contact');
   protected readonly form = this.fb.group({
     firstName: ['', [requiredText, personName, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
     lastName: ['', [personName, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
@@ -82,9 +83,7 @@ export class ContactForm {
     website: [''],
   });
 
-  private readonly formChange = toSignal(
-    merge(...Object.values(this.form.controls).map((control) => control.events)),
-  );
+  private readonly formChange = controlChanges(this.form);
   private readonly attempted = signal(false);
   private urlSubject: ContactSubject | '' = '';
 
@@ -109,18 +108,6 @@ export class ContactForm {
         }
       });
     clearSuccessOnChange(this.form, this.succeeded);
-  }
-
-  protected fieldId(name: string): string {
-    return `${ID_PREFIX}${name}`;
-  }
-
-  protected errorId(name: string): string {
-    return `${ID_PREFIX}${name}-error`;
-  }
-
-  protected describedBy(name: string): string | null {
-    return this.errors()[name] ? this.errorId(name) : null;
   }
 
   protected updateReasonParam(reason: string): void {
@@ -163,7 +150,7 @@ export class ContactForm {
         error: (error: unknown) => {
           this.sending.set(false);
           this.submitError.set(this.handleError(error));
-          this.focusAfterRender(() => this.errorAlert()?.nativeElement);
+          focusAfterRender(this.injector, () => this.errorAlert()?.nativeElement);
         },
       });
   }
@@ -198,13 +185,9 @@ export class ContactForm {
 
   private focusFirstInvalid(): void {
     const [firstError] = Object.keys(this.errors());
-    this.focusAfterRender(() =>
-      this.host.nativeElement.querySelector<HTMLElement>(`#${this.fieldId(firstError)}`),
+    focusAfterRender(this.injector, () =>
+      this.host.nativeElement.querySelector<HTMLElement>(`#${this.ids.fieldId(firstError)}`),
     );
-  }
-
-  private focusAfterRender(target: () => HTMLElement | null | undefined): void {
-    afterNextRender(() => target()?.focus(), { injector: this.injector });
   }
 
   private requestBody(): CreateContactRequest {

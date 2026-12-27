@@ -28,7 +28,6 @@ import { focusHeading } from '../../../core/focus-heading';
 import { AdminDashboardService } from './admin-dashboard.service';
 import {
   CAT_STATS,
-  CATS_LIST_PATH,
   DASHBOARD_TEXT,
   greeting,
   PENDING_LIST_SIZE,
@@ -42,6 +41,7 @@ import { SENDER_LABEL, SUBJECT_LABEL } from '../contact-requests/admin-contact-r
 import {
   ADMIN_ADOPTION_REQUESTS_PATH,
   ADMIN_CONTACT_REQUESTS_PATH,
+  ADMIN_CATS_PATH,
 } from '../../../shared/navigation/routes';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
@@ -63,7 +63,7 @@ export class Dashboard {
   protected readonly addCatLabel = CATS_LIST_TEXT.addCat;
   protected readonly statusLabels = STATUS_LABELS;
   protected readonly catStats = CAT_STATS;
-  protected readonly catsPath = CATS_LIST_PATH;
+  protected readonly catsPath = ADMIN_CATS_PATH;
   protected readonly pendingQuery = PENDING_REQUESTS_QUERY;
   protected readonly urgentQuery = URGENT_CATS_QUERY;
   protected readonly imageUrl = imageUrl;

@@ -4,6 +4,7 @@ import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { SortColumn, SortDirection } from '../shared/list-sort';
 import { AdminCatsSort, CatFieldError, CatStatus } from './admin-cat.models';
 import { REQUIRED_NOTE, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
+import { labelOptions } from '../../../shared/forms/label-options';
 
 export const DEFAULT_SORT: AdminCatsSort = 'entryDate';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';
@@ -48,9 +49,7 @@ export const VISIBILITY_LABELS = {
   hidden: 'No visible',
 } as const;
 
-export const STATUS_OPTIONS = (Object.entries(STATUS_LABELS) as [CatStatus, string][]).map(
-  ([value, label]) => ({ value, label }),
-);
+export const STATUS_OPTIONS = labelOptions(STATUS_LABELS);
 
 export const CATS_LIST_TEXT = {
   title: 'Gats',
@@ -139,7 +138,7 @@ export const CAT_FORM_TEXT = {
   pairedWith: 'Adopció conjunta amb',
   pairedNone: 'Cap',
   save: ADMIN_TEXT.save,
-  saving: 'Desant...',
+  saving: ADMIN_TEXT.saving,
   cancel: ADMIN_TEXT.cancel,
 } as const;
 
@@ -187,6 +186,7 @@ export const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
 export const IMAGE_MAX_COUNT = 8;
 export const ALT_TEXT_MIN = 10;
 export const ALT_TEXT_MAX = 250;
+export const PHOTOS_ANCHOR = 'fotos';
 
 export const IMAGE_TEXT = {
   title: 'Fotos',
@@ -195,7 +195,7 @@ export const IMAGE_TEXT = {
   cover: 'Portada',
   stripLabel: 'Fotos del gat',
   addPhotos: 'Afegir fotos',
-  limit: 'Màxim de 8 fotos.',
+  limit: `Màxim de ${IMAGE_MAX_COUNT} fotos.`,
   filesLabel: 'Fotos',
   progress: (done: number, total: number) => `Pujant ${done} de ${total}...`,
   moveBefore: (n: number) => `Moure la foto ${n} abans`,
@@ -216,9 +216,9 @@ export const IMAGE_TEXT = {
     fileSize: 'Cada foto pot fer com a màxim 8 MB.',
     tooMany: (room: number) =>
       room === 1
-        ? "Només s'ha pujat la primera foto: el màxim és de 8 fotos."
-        : `Només s'han pujat les ${room} primeres fotos: el màxim és de 8 fotos.`,
-    altLength: 'El text alternatiu ha de tenir entre 10 i 250 caràcters.',
+        ? `Només s'ha pujat la primera foto: el màxim és de ${IMAGE_MAX_COUNT} fotos.`
+        : `Només s'han pujat les ${room} primeres fotos: el màxim és de ${IMAGE_MAX_COUNT} fotos.`,
+    altLength: `El text alternatiu ha de tenir entre ${ALT_TEXT_MIN} i ${ALT_TEXT_MAX} caràcters.`,
     request: "No s'ha pogut completar l'acció. Torna-ho a provar.",
   },
 } as const;

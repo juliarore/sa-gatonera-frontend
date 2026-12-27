@@ -1,7 +1,6 @@
 import { ContactSubject } from '../../../shared/contact/contact-request.models';
 
 export type ContactRequestStatus = 'pending' | 'in_progress' | 'closed';
-export type { ContactSubject };
 export type AdminContactRequestsSort = 'reference' | 'name' | 'subject' | 'createdAt' | 'status';
 export type ContactRequestsFilter = 'status' | 'subject';
 

@@ -33,7 +33,7 @@
           type="button"
           class="results__arrow results__arrow--left"
           aria-label="Gat anterior"
-          (click)="step('left')"
+          (click)="showAdjacent('left')"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
@@ -94,7 +94,7 @@
           type="button"
           class="results__arrow results__arrow--right"
           aria-label="Gat següent"
-          (click)="step('right')"
+          (click)="showAdjacent('right')"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>

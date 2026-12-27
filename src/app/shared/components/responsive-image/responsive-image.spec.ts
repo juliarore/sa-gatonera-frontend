@@ -4,7 +4,14 @@ import { ResponsiveImage } from './responsive-image';
 describe('ResponsiveImage', () => {
   async function create(inputs: Record<string, unknown>) {
     const fixture = TestBed.createComponent(ResponsiveImage);
-    const all = { src: '/img/hero', alt: 'Hero', width: 1920, height: 1080, ...inputs };
+    const all = {
+      src: '/img/hero',
+      alt: 'Hero',
+      width: 1920,
+      height: 1080,
+      widths: [480, 960],
+      ...inputs,
+    };
     Object.entries(all).forEach(([name, value]) => fixture.componentRef.setInput(name, value));
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;

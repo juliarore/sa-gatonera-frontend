@@ -105,13 +105,11 @@ export class CatCreate {
           this.router.navigate([ADMIN_CATS_PATH, cat.id], { state: { created: true } }),
         error: (error: unknown) => {
           this.saving.set(false);
-          const { fieldError, status } = parseSaveError(error);
+          const { fieldError, message } = parseSaveError(error, this.text);
           if (fieldError) {
             this.fieldError.set(fieldError);
-          } else if (status === 400) {
-            this.saveError.set(this.text.badRequest);
           } else {
-            this.saveError.set(this.text.saveError);
+            this.saveError.set(message);
           }
         },
       });
@@ -121,7 +119,7 @@ export class CatCreate {
     this.router.navigate([ADMIN_CATS_PATH]);
   }
 
-  protected reload(): void {
+  protected retry(): void {
     this.retry$.next();
   }
 }

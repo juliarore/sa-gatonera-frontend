@@ -1,7 +1,7 @@
-<section class="card" id="fotos" aria-labelledby="photos-title">
+<section class="card" [id]="photosAnchor" aria-labelledby="photos-title">
   <div class="card__header">
     <h2 class="card__title" id="photos-title" [attr.tabindex]="uploadable() ? -1 : null">
-      {{ t.title }}
+      {{ text.title }}
     </h2>
     @if (showAdd()) {
       <button
@@ -11,7 +11,7 @@
         (click)="fileInput.click()"
       >
         <i class="fa-solid fa-plus" aria-hidden="true"></i>
-        {{ t.addPhotos }}
+        {{ text.addPhotos }}
       </button>
       <input
         #fileInput
@@ -19,20 +19,20 @@
         type="file"
         multiple
         [accept]="accept"
-        [attr.aria-label]="t.filesLabel"
+        [attr.aria-label]="text.filesLabel"
         (change)="onFilesChange($event)"
       />
     } @else if (editable()) {
-      <p class="muted">{{ t.limit }}</p>
+      <p class="muted">{{ text.limit }}</p>
     } @else if (images().length > 0) {
       <a
         class="btn btn--secondary btn--auto-width"
-        fragment="fotos"
+        [fragment]="photosAnchor"
         [routerLink]="[]"
         [queryParams]="{ edit: true }"
       >
         <i class="fa-solid fa-pencil" aria-hidden="true"></i>
-        {{ t.editPhotos }}
+        {{ text.editPhotos }}
       </a>
     }
   </div>
@@ -42,7 +42,7 @@
       {{ announcement() }}
     </div>
     @if (progress(); as current) {
-      <p>{{ t.progress(current.done, current.total) }}</p>
+      <p>{{ text.progress(current.done, current.total) }}</p>
     }
     @if (!editing() && error(); as message) {
       <p class="message" role="alert">
@@ -53,13 +53,13 @@
   }
 
   @if (images().length === 0) {
-    <p class="empty muted" [class.empty--editable]="editable()">{{ t.empty }}</p>
+    <p class="empty muted" [class.empty--editable]="editable()">{{ text.empty }}</p>
   } @else {
     <ul
       class="photos"
       [class.photos--strip]="!editable()"
       [attr.tabindex]="editable() ? null : 0"
-      [attr.aria-label]="editable() ? null : t.stripLabel"
+      [attr.aria-label]="editable() ? null : text.stripLabel"
     >
       @for (
         image of images();
@@ -98,7 +98,7 @@
               }
             }
             @if (first) {
-              <span class="photo__badge">{{ t.cover }}</span>
+              <span class="photo__badge">{{ text.cover }}</span>
             }
           </div>
 
@@ -106,7 +106,7 @@
             @if (editMode(image.id) === 'remove') {
               <div class="photo__panel">
                 <p class="photo__question" [id]="'gallery-question-' + image.id">
-                  {{ t.confirmText }}
+                  {{ text.confirmText }}
                 </p>
                 @if (error(); as message) {
                   <p class="message" role="alert">
@@ -121,7 +121,7 @@
                     [disabled]="busy()"
                     (click)="submitEdit(image)"
                   >
-                    {{ t.confirm }}
+                    {{ text.confirm }}
                   </button>
                   <button
                     type="button"
@@ -130,7 +130,7 @@
                     [attr.aria-describedby]="'gallery-question-' + image.id"
                     (click)="cancelEdit()"
                   >
-                    {{ t.cancel }}
+                    {{ text.cancel }}
                   </button>
                 </div>
               </div>
@@ -141,7 +141,7 @@
                   class="photo__button"
                   [id]="'gallery-move-before-' + image.id"
                   [disabled]="first"
-                  [attr.aria-label]="t.moveBefore(index + 1)"
+                  [attr.aria-label]="text.moveBefore(index + 1)"
                   (click)="move(image, index, -1)"
                 >
                   <i
@@ -158,7 +158,7 @@
                   class="photo__button"
                   [id]="'gallery-move-after-' + image.id"
                   [disabled]="last"
-                  [attr.aria-label]="t.moveAfter(index + 1)"
+                  [attr.aria-label]="text.moveAfter(index + 1)"
                   (click)="move(image, index, 1)"
                 >
                   <i
@@ -174,7 +174,7 @@
                   type="button"
                   class="photo__button"
                   [id]="'gallery-edit-' + image.id"
-                  [attr.aria-label]="t.edit(index + 1)"
+                  [attr.aria-label]="text.edit(index + 1)"
                   (click)="startEdit('alt', image)"
                 >
                   <i class="fa-solid fa-pencil" aria-hidden="true"></i>
@@ -183,7 +183,7 @@
                   type="button"
                   class="photo__button"
                   [id]="'gallery-remove-' + image.id"
-                  [attr.aria-label]="t.remove(index + 1)"
+                  [attr.aria-label]="text.remove(index + 1)"
                   (click)="startEdit('remove', image)"
                 >
                   <i class="fa-solid fa-trash" aria-hidden="true"></i>
@@ -193,7 +193,7 @@
                 <div class="photo__field">
                   <div class="photo__input">
                     <label class="photo__label" [for]="'gallery-alt-' + image.id">{{
-                      t.altLabel
+                      text.altLabel
                     }}</label>
                     <textarea
                       class="control"
@@ -219,21 +219,21 @@
                       [disabled]="busy()"
                       (click)="submitEdit(image)"
                     >
-                      {{ t.save }}
+                      {{ text.save }}
                     </button>
                     <button
                       type="button"
                       class="btn btn--secondary btn--small"
                       (click)="cancelEdit()"
                     >
-                      {{ t.cancel }}
+                      {{ text.cancel }}
                     </button>
                   </div>
                 </div>
               } @else {
                 <p class="photo__alt">
                   @if (first) {
-                    <span class="photo__badge photo__badge--inline">{{ t.cover }}</span>
+                    <span class="photo__badge photo__badge--inline">{{ text.cover }}</span>
                   }
                   {{ image.altText }}
                 </p>

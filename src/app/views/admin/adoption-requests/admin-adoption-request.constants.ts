@@ -11,9 +11,9 @@ import {
   REQUEST_DETAIL_TEXT,
   REQUEST_LIST_TEXT,
   STATUS_LABEL,
-  labelOptions,
 } from '../shared/requests/request.constants';
 import { AdminAdoptionRequestsSort, AdoptionRequestStatus } from './admin-adoption-request.models';
+import { labelOptions } from '../../../shared/forms/label-options';
 
 export const CAT_LABEL = 'Gat';
 export const APPLICANT_LABEL = 'Sol·licitant';

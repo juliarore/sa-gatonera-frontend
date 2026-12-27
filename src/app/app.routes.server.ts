@@ -1,50 +1,21 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
+const PRERENDERED_PATHS = [
+  '',
+  'adopta/gats-adopcio',
+  'adopta/troba-el-teu-company',
+  'adopta/proces-adopcio',
+  'adopta/condicions-adopcio',
+  'colabora',
+  'actualitat',
+  'sobre-nosaltres',
+  'contacte',
+  'avis-legal',
+  'politica-privacitat',
+];
+
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: '',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'adopta/gats-adopcio',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'adopta/troba-el-teu-company',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'adopta/proces-adopcio',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'adopta/condicions-adopcio',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'colabora',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'actualitat',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'sobre-nosaltres',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'contacte',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'avis-legal',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'politica-privacitat',
-    renderMode: RenderMode.Prerender,
-  },
+  ...PRERENDERED_PATHS.map((path): ServerRoute => ({ path, renderMode: RenderMode.Prerender })),
   {
     path: 'adopta/gats-adopcio/:slug',
     renderMode: RenderMode.Server,

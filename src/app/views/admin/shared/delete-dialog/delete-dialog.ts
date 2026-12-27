@@ -41,7 +41,7 @@ export class DeleteDialog {
   readonly gone = output<void>();
   readonly cancelled = output<void>();
 
-  protected readonly t = DELETE_DIALOG_TEXT;
+  protected readonly text = DELETE_DIALOG_TEXT;
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
 

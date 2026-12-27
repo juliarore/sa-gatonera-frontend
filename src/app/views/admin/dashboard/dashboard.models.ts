@@ -1,5 +1,5 @@
-import { ContactSubject } from '../contact-requests/admin-contact-request.models';
 import { CatStatus } from '../cats/admin-cat.models';
+import { ContactSubject } from '../../../shared/contact/contact-request.models';
 
 interface DashboardCat {
   id: string;

@@ -20,7 +20,11 @@ function columnWidth(columns: number, gutter: number, gap: number): string {
   return `calc((100vw - ${2 * gutter + (columns - 1) * gap}px) / ${columns})`;
 }
 
-export const SPLIT_IMAGE_SIZES = `${DESKTOP_QUERY} min(656px, 50vw - 64px), ${MOBILE_IMAGE_SIZE}`;
+export const SPLIT_DESKTOP_SIZE = `${DESKTOP_QUERY} min(656px, 50vw - 64px)`;
+
+export const SPLIT_IMAGE_SIZES = `${SPLIT_DESKTOP_SIZE}, ${MOBILE_IMAGE_SIZE}`;
+
+export const PAGE_HERO_IMAGE_SIZES = '(width >= 1100px) max(100vw, 1420px), max(100vw, 600px)';
 
 export const ASIDE_IMAGE_SIZES = `${BELOW_NAV_QUERY} ${MOBILE_IMAGE_SIZE}, min(40vw, 530px)`;
 

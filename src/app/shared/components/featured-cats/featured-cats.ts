@@ -15,6 +15,7 @@ import { PublicCat, PublicCatsService } from '../../cats/public-cats.service';
 import { CATALOG_PATH } from '../../navigation/routes';
 import { FadeIn } from '../../motion/fade-in';
 import { CATALOG_INTRO, ALL_CATS_LABEL } from '../../cats/cat.constants';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 type LoadState = 'loading' | 'ready' | 'hidden';
 
@@ -47,14 +48,16 @@ export class FeaturedCats {
 
   constructor() {
     afterNextRender(() => {
-      const subscription = this.publicCats.getFeaturedCats().subscribe({
-        next: (cats) => {
-          this.cats.set(cats);
-          this.state.set(cats.length > 0 ? 'ready' : 'hidden');
-        },
-        error: () => this.state.set('hidden'),
-      });
-      this.destroyRef.onDestroy(() => subscription.unsubscribe());
+      this.publicCats
+        .getFeaturedCats()
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (cats) => {
+            this.cats.set(cats);
+            this.state.set(cats.length > 0 ? 'ready' : 'hidden');
+          },
+          error: () => this.state.set('hidden'),
+        });
     });
   }
 }

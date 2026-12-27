@@ -6,7 +6,6 @@ import {
   CONTACT_COLUMN,
   CREATED_AT_COLUMN,
   IN_PROGRESS_STATUS_LABEL,
-  labelOptions,
   PENDING_STATUS_LABEL,
   REFERENCE_COLUMN,
   REQUEST_DETAIL_TEXT,
@@ -14,6 +13,7 @@ import {
   STATUS_LABEL,
 } from '../shared/requests/request.constants';
 import { AdminContactRequestsSort, ContactRequestStatus } from './admin-contact-request.models';
+import { labelOptions } from '../../../shared/forms/label-options';
 
 export const DEFAULT_SORT: AdminContactRequestsSort = 'createdAt';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';

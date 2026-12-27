@@ -5,7 +5,7 @@
 } @else if (error()) {
   <div class="state" role="alert">
     <p>{{ text.error }}</p>
-    <button type="button" class="btn btn--secondary" (click)="load()">
+    <button type="button" class="btn btn--secondary" (click)="retry()">
       {{ adminText.retry }}
     </button>
   </div>

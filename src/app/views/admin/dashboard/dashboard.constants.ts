@@ -1,9 +1,6 @@
 import { ADMIN_LABELS } from '../../../layouts/admin/admin-menu.constants';
-import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
 import { CatStatus } from '../cats/admin-cat.models';
 import { DashboardCatCounts } from './dashboard.models';
-
-export const CATS_LIST_PATH = ADMIN_CATS_PATH;
 
 const URGENT_CATS_LABEL = 'Gats urgents';
 

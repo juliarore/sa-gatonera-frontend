@@ -1,8 +1,8 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { CAT_FORM_TEXT } from '../../cats/admin-cat.constants';
-import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
-import { LabelOption, REQUEST_DETAIL_TEXT } from './request.constants';
+import { REQUEST_DETAIL_TEXT } from './request.constants';
+import { LabelOption } from '../../../../shared/forms/label-options';
+import { ADMIN_TEXT } from '../admin-text.constants';
 
 type RequestForm = FormGroup<{
   status: FormControl<string>;
@@ -30,8 +30,8 @@ export class RequestEditForm {
   private readonly statusSelect = viewChild<ElementRef<HTMLElement>>('statusSelect');
 
   protected readonly text = REQUEST_DETAIL_TEXT.summary;
-  protected readonly savingLabel = CAT_FORM_TEXT.saving;
-  protected readonly cancelLabel = DELETE_DIALOG_TEXT.cancel;
+  protected readonly savingLabel = ADMIN_TEXT.saving;
+  protected readonly cancelLabel = ADMIN_TEXT.cancel;
 
   focusStatus(): void {
     this.statusSelect()?.nativeElement.focus();

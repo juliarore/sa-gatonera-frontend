@@ -1,4 +1,4 @@
-<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="hideSaved()" />
+<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="saved.set(null)" />
 
 @if (loading()) {
   <p class="state" role="status">{{ text.loading }}</p>
@@ -10,7 +10,7 @@
 } @else if (error()) {
   <div class="state" role="alert">
     <p>{{ text.error }}</p>
-    <button type="button" class="btn btn--secondary" (click)="reload()">
+    <button type="button" class="btn btn--secondary" (click)="retry()">
       {{ adminText.retry }}
     </button>
   </div>

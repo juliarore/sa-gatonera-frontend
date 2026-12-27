@@ -31,7 +31,7 @@ export class PageFocusService {
     this.router.events
       .pipe(
         filter(
-          (event): event is Scroll =>
+          (event): event is Scroll & { routerEvent: NavigationEnd } =>
             event instanceof Scroll && event.routerEvent instanceof NavigationEnd,
         ),
         takeUntilDestroyed(),
@@ -46,8 +46,12 @@ export class PageFocusService {
     this.document.getElementById(MAIN_CONTENT_ID)?.focus();
   }
 
-  private onScroll({ routerEvent, position, anchor }: Scroll): void {
-    const path = toPath((routerEvent as NavigationEnd).urlAfterRedirects);
+  private onScroll({
+    routerEvent,
+    position,
+    anchor,
+  }: Scroll & { routerEvent: NavigationEnd }): void {
+    const path = toPath(routerEvent.urlAfterRedirects);
     const toTop = this.router.lastSuccessfulNavigation()?.extras.info === TOP_NAVIGATION;
     const pageChanged = this.previousPath !== null && path !== this.previousPath;
     this.previousPath = path;

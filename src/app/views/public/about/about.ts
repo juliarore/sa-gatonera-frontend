@@ -1,19 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
+import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { HOME_PATH, PAGE_LABELS } from '../../../shared/navigation/routes';
+import { PAGE_LABELS } from '../../../shared/navigation/routes';
 import { ABOUT_IMAGES, ABOUT_LINKS } from './about.constants';
 import { CareAreas } from './care-areas/care-areas';
 import { ColonyStats } from './colony-stats/colony-stats';
 import { DocumentaryVideo } from './documentary-video/documentary-video';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../shared/seo/page-seo';
-
-const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: PAGE_LABELS.home, link: HOME_PATH },
-  { label: PAGE_LABELS.about },
-];
+import { pageBreadcrumb } from '../../../shared/components/breadcrumb/page-breadcrumb';
+import { PAGE_HERO_IMAGE_SIZES } from '../../../shared/components/responsive-image/image-sizes.constants';
 
 @Component({
   selector: 'app-about-page',
@@ -24,7 +21,8 @@ const BREADCRUMB: readonly BreadcrumbItem[] = [
 })
 export class AboutPage {
   protected readonly pageLabels = PAGE_LABELS;
-  protected readonly breadcrumb = BREADCRUMB;
+  protected readonly heroSizes = PAGE_HERO_IMAGE_SIZES;
+  protected readonly breadcrumb = pageBreadcrumb(PAGE_LABELS.about);
   protected readonly images = ABOUT_IMAGES;
   protected readonly links = ABOUT_LINKS;
 

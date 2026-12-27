@@ -215,7 +215,7 @@ export abstract class RequestDetail<T extends RequestDetailItem> {
     focusHeading(this.injector, this.heading);
   }
 
-  protected reload(): void {
+  protected retry(): void {
     this.retry$.next();
   }
 

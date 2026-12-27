@@ -18,7 +18,7 @@ export class ResponsiveImage {
   readonly alt = input.required<string>();
   readonly width = input.required<number>();
   readonly height = input.required<number>();
-  readonly widths = input<readonly number[]>([480, 960, 1440, 1920]);
+  readonly widths = input.required<readonly number[]>();
   readonly sizes = input('100vw');
   readonly priority = input(false, { transform: booleanAttribute });
   readonly avif = input(true, { transform: booleanAttribute });

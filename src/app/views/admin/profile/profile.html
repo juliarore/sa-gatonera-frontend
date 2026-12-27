@@ -1,4 +1,4 @@
-<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="hideSaved()" />
+<app-status-notice [notice]="saved()" (closed)="closeSaved()" (expired)="saved.set(null)" />
 
 @if (loading()) {
   <p class="state" role="status">{{ text.loading }}</p>

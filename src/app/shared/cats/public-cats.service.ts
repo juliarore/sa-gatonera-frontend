@@ -33,8 +33,6 @@ export interface PublicCat {
   coverImageHeight: number | null;
 }
 
-export type PublicCatImage = CatPhotoSource;
-
 export type PublicPairedCat = Pick<
   PublicCat,
   | 'slug'
@@ -63,7 +61,7 @@ export interface PublicCatDetail extends Pick<
   healthStatus: string;
   vaccinated: boolean;
   sterilized: boolean;
-  images: PublicCatImage[];
+  images: CatPhotoSource[];
   adoptionCost: number;
   pairedCat: PublicPairedCat | null;
 }

@@ -4,7 +4,6 @@ import {
   DestroyRef,
   ElementRef,
   inject,
-  Injector,
   PLATFORM_ID,
   signal,
   viewChild,
@@ -15,7 +14,7 @@ import { ROLE_LABELS, ROLE_PILL_MODIFIERS } from '../../../core/auth/auth.consta
 import { AuthService } from '../../../core/auth/auth.service';
 import { initials, isOwnAccount } from '../../../core/auth/auth.utils';
 import { toDisplayDateTime } from '../../../shared/dates/date-format';
-import { focusHeading } from '../../../core/focus-heading';
+import { headingFocus } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH, ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_LIST_TEXT, deleteNotice } from '../shared/admin-list.utils';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
@@ -42,9 +41,9 @@ export class Users {
   private readonly service = inject(AdminUsersService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
   private readonly session = inject(AuthService).user;
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly focusHeading = headingFocus(this.heading);
 
   protected readonly text = USERS_LIST_TEXT;
   protected readonly labels = USER_FIELD_LABELS;
@@ -126,9 +125,5 @@ export class Users {
           this.loading.set(false);
         },
       });
-  }
-
-  private focusHeading(): void {
-    focusHeading(this.injector, this.heading);
   }
 }

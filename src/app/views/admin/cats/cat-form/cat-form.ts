@@ -1,5 +1,4 @@
 import {
-  afterNextRender,
   Component,
   computed,
   effect,
@@ -9,6 +8,7 @@ import {
   output,
   signal,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -34,20 +34,29 @@ import {
   Characteristic,
   UpdateCatRequest,
 } from '../admin-cat.models';
-import { personName, requiredText } from '../../../../shared/forms/validators';
+import {
+  personName,
+  requiredText,
+  PERSON_NAME_MAX_LENGTH,
+} from '../../../../shared/forms/validators';
 import { ADMIN_TEXT } from '../../shared/admin-text.constants';
+import { labelOptions } from '../../../../shared/forms/label-options';
+import { focusHeading } from '../../../../core/focus-heading';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const NAME_MAX_LENGTH = 100;
 const API_ERROR_FIELDS = ['isFeatured', 'pairedCatId', 'characteristicIds'] as const;
 
 function atLeastOne(control: AbstractControl): ValidationErrors | null {
   return (control.value as string[]).length === 0 ? { atLeastOne: true } : null;
 }
 
-function toOptions<T extends string>(labels: Record<T, string>): { value: T; label: string }[] {
-  return (Object.entries(labels) as [T, string][]).map(([value, label]) => ({ value, label }));
-}
+const CONTROL_ERRORS = [
+  ['required', CAT_FORM_TEXT.errors.required],
+  ['atLeastOne', CAT_FORM_TEXT.errors.characteristicsRequired],
+  ['maxlength', CAT_FORM_TEXT.errors.nameMaxLength],
+  ['personName', CAT_FORM_TEXT.errors.namePattern],
+  ['pattern', CAT_FORM_TEXT.errors.invalidDate],
+] as const;
 
 @Component({
   selector: 'app-cat-form',
@@ -80,9 +89,9 @@ export class CatForm {
   protected readonly text = CAT_DETAIL_TEXT;
   protected readonly formText = CAT_FORM_TEXT;
   protected readonly statusOptions = STATUS_OPTIONS;
-  protected readonly genderOptions = toOptions(GENDER_LABELS);
-  protected readonly activityOptions = toOptions(ACTIVITY_LEVEL_NAMES);
-  protected readonly compatibilityOptions = toOptions(COMPATIBILITY_LABELS);
+  protected readonly genderOptions = labelOptions(GENDER_LABELS);
+  protected readonly activityOptions = labelOptions(ACTIVITY_LEVEL_NAMES);
+  protected readonly compatibilityOptions = labelOptions(COMPATIBILITY_LABELS);
   protected readonly yesNoOptions = [
     { value: true, label: ADMIN_TEXT.yes },
     { value: false, label: ADMIN_TEXT.no },
@@ -92,7 +101,7 @@ export class CatForm {
   private readonly serverError = signal<CatFieldError | null>(null);
 
   protected readonly form = this.fb.group({
-    name: ['', [requiredText, personName, Validators.maxLength(NAME_MAX_LENGTH)]],
+    name: ['', [requiredText, personName, Validators.maxLength(PERSON_NAME_MAX_LENGTH)]],
     status: ['available' as CatStatus],
     isUrgent: [false],
     isFeatured: [false],
@@ -151,7 +160,7 @@ export class CatForm {
         }
       });
     }
-    afterNextRender(() => this.focusHeading());
+    focusHeading(inject(Injector), this.headingElement);
   }
 
   private syncFeatured(): void {
@@ -166,12 +175,6 @@ export class CatForm {
 
   private focusField(name: string): void {
     this.host.nativeElement.querySelector<HTMLElement>(`#cat-form-${name}`)?.focus();
-  }
-
-  private focusHeading(): void {
-    const heading = this.headingElement().nativeElement;
-    heading.setAttribute('tabindex', '-1');
-    heading.focus();
   }
 
   protected showSummary(): boolean {
@@ -206,22 +209,8 @@ export class CatForm {
     if (!control || !control.invalid || !control.touched) {
       return null;
     }
-    if (control.hasError('required')) {
-      return CAT_FORM_TEXT.errors.required;
-    }
-    if (control.hasError('atLeastOne')) {
-      return CAT_FORM_TEXT.errors.characteristicsRequired;
-    }
-    if (control.hasError('maxlength')) {
-      return CAT_FORM_TEXT.errors.nameMaxLength;
-    }
-    if (control.hasError('personName')) {
-      return CAT_FORM_TEXT.errors.namePattern;
-    }
-    if (control.hasError('pattern')) {
-      return CAT_FORM_TEXT.errors.invalidDate;
-    }
-    return CAT_FORM_TEXT.errors.required;
+    const match = CONTROL_ERRORS.find(([key]) => control.hasError(key));
+    return match ? match[1] : CAT_FORM_TEXT.errors.required;
   }
 
   protected submit(): void {

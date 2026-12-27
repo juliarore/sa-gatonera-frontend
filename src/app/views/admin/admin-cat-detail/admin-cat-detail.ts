@@ -6,7 +6,6 @@ import {
   DestroyRef,
   ElementRef,
   inject,
-  Injector,
   PLATFORM_ID,
   signal,
   viewChild,
@@ -30,6 +29,7 @@ import {
   DELETE_CAT_TEXT,
   STATUS_LABELS,
   VISIBILITY_LABELS,
+  PHOTOS_ANCHOR,
 } from '../cats/admin-cat.constants';
 import {
   COMPATIBILITY_LABELS,
@@ -46,7 +46,7 @@ import {
   UpdateCatRequest,
 } from '../cats/admin-cat.models';
 import { toInputDate } from '../../../shared/dates/date-format';
-import { focusHeading } from '../../../core/focus-heading';
+import { headingFocus } from '../../../core/focus-heading';
 import { parseSaveError } from '../cats/cat-save-error.utils';
 import { CatForm } from '../cats/cat-form/cat-form';
 import { AdminCatGallery } from '../cats/admin-cat-gallery/admin-cat-gallery';
@@ -92,7 +92,6 @@ export class AdminCatDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly retry$ = new BehaviorSubject<void>(undefined);
 
@@ -115,7 +114,7 @@ export class AdminCatDetail {
   protected readonly editing = signal(false);
   protected readonly saving = signal(false);
   protected readonly saved = signal<StatusNoticeMessage | null>(null);
-  private createdPending = this.router.currentNavigation()?.extras.state?.['created'] === true;
+  private pendingNotice = this.router.currentNavigation()?.extras.state?.['created'] === true;
   protected readonly deleting = signal(false);
   protected readonly deleteCat = () => this.adminCats.delete(this.cat()?.id ?? '');
   protected readonly saveError = signal<string | null>(null);
@@ -129,6 +128,7 @@ export class AdminCatDetail {
     return cat ? toFormValue(cat) : null;
   });
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly focusHeading = headingFocus(this.heading);
 
   constructor() {
     bindAdminPageLabel(() => (this.loading() ? null : (this.cat()?.name ?? null)));
@@ -142,7 +142,7 @@ export class AdminCatDetail {
           this.loading.set(true);
           this.notFound.set(false);
           this.error.set(false);
-          this.hideSaved();
+          this.saved.set(null);
         }),
         switchMap(([id]) =>
           this.adminCats.getById(id).pipe(
@@ -150,9 +150,9 @@ export class AdminCatDetail {
               this.cat.set(cat);
               this.images.set(cat.images);
               this.loading.set(false);
-              if (this.createdPending) {
-                this.createdPending = false;
-                this.showSaved(this.text.created);
+              if (this.pendingNotice) {
+                this.pendingNotice = false;
+                this.saved.set({ text: this.text.created });
                 this.focusHeading();
               }
             }),
@@ -196,7 +196,7 @@ export class AdminCatDetail {
       const wasEditing = this.editing();
       this.editing.set(editing);
       if (editing) {
-        this.hideSaved();
+        this.saved.set(null);
         this.saveError.set(null);
         this.fieldError.set(null);
       } else if (wasEditing) {
@@ -222,21 +222,19 @@ export class AdminCatDetail {
           this.cat.set(updated);
           this.images.set(updated.images);
           this.saving.set(false);
-          this.showSaved(ADMIN_TEXT.saved);
+          this.saved.set({ text: ADMIN_TEXT.saved });
           this.leaveEdit();
         },
         error: (error: unknown) => {
           this.saving.set(false);
-          const { fieldError, status, code } = parseSaveError(error);
+          const { fieldError, message, notFound } = parseSaveError(error, ADMIN_TEXT);
           if (fieldError) {
             this.fieldError.set(fieldError);
-          } else if (status === 404 && !code) {
+          } else if (notFound) {
             this.cat.set(null);
             this.notFound.set(true);
-          } else if (status === 400) {
-            this.saveError.set(ADMIN_TEXT.badRequest);
           } else {
-            this.saveError.set(ADMIN_TEXT.saveError);
+            this.saveError.set(message);
           }
         },
       });
@@ -248,7 +246,7 @@ export class AdminCatDetail {
         relativeTo: this.route,
         queryParams: { edit: true },
         queryParamsHandling: 'merge',
-        fragment: 'fotos',
+        fragment: PHOTOS_ANCHOR,
       })
       .then(() => {
         if (message) {
@@ -266,7 +264,7 @@ export class AdminCatDetail {
   }
 
   protected closeSaved(): void {
-    this.hideSaved();
+    this.saved.set(null);
     this.focusHeading();
   }
 
@@ -278,19 +276,7 @@ export class AdminCatDetail {
     });
   }
 
-  private showSaved(message: string): void {
-    this.saved.set({ text: message });
-  }
-
-  protected hideSaved(): void {
-    this.saved.set(null);
-  }
-
-  private focusHeading(): void {
-    focusHeading(this.injector, this.heading);
-  }
-
-  protected reload(): void {
+  protected retry(): void {
     this.retry$.next();
   }
 }

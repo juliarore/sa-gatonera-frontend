@@ -4,7 +4,6 @@ import {
   DestroyRef,
   ElementRef,
   inject,
-  Injector,
   PLATFORM_ID,
   signal,
   viewChild,
@@ -13,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { ROLE_LABELS, ROLE_PILL_MODIFIERS } from '../../../core/auth/auth.constants';
 import { Profile as ProfileData } from '../../../core/auth/auth.models';
-import { focusHeading } from '../../../core/focus-heading';
+import { headingFocus } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
@@ -29,9 +28,9 @@ import { ProfileService } from './profile.service';
 export class Profile {
   private readonly service = inject(ProfileService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
-  private savedPending = inject(Router).currentNavigation()?.extras.state?.['saved'] === true;
+  private readonly focusHeading = headingFocus(this.heading);
+  private pendingNotice = inject(Router).currentNavigation()?.extras.state?.['saved'] === true;
 
   protected readonly text = PROFILE_TEXT;
   protected readonly adminText = ADMIN_TEXT;
@@ -60,8 +59,8 @@ export class Profile {
         next: (profile) => {
           this.profile.set(profile);
           this.loading.set(false);
-          if (this.savedPending) {
-            this.savedPending = false;
+          if (this.pendingNotice) {
+            this.pendingNotice = false;
             this.saved.set({ text: this.text.saved });
             this.focusHeading();
           }
@@ -81,13 +80,5 @@ export class Profile {
   protected closeSaved(): void {
     this.saved.set(null);
     this.focusHeading();
-  }
-
-  protected hideSaved(): void {
-    this.saved.set(null);
-  }
-
-  private focusHeading(): void {
-    focusHeading(this.injector, this.heading);
   }
 }

@@ -16,7 +16,7 @@ import {
   UpdateCatRequest,
 } from './admin-cat.models';
 
-function toDisplayDetail(cat: AdminCatDetail): AdminCatDetail {
+function toDisplayDates<T extends { birthDate: string; entryDate: string }>(cat: T): T {
   return {
     ...cat,
     birthDate: toDisplayDate(cat.birthDate),
@@ -34,33 +34,25 @@ export class AdminCatsService {
     return this.http.get<AdminCatsPage>(this.url, { params: toHttpParams(query) }).pipe(
       map((page) => ({
         ...page,
-        items: page.items.map((cat) => ({
-          ...cat,
-          birthDate: toDisplayDate(cat.birthDate),
-          entryDate: toDisplayDate(cat.entryDate),
-        })),
+        items: page.items.map(toDisplayDates),
       })),
     );
   }
 
   getById(id: string): Observable<AdminCatDetail> {
-    return this.http
-      .get<AdminCatDetail>(`${this.url}/${encodeURIComponent(id)}`)
-      .pipe(map(toDisplayDetail));
+    return this.http.get<AdminCatDetail>(this.catUrl(id)).pipe(map(toDisplayDates));
   }
 
   update(id: string, body: UpdateCatRequest): Observable<AdminCatDetail> {
-    return this.http
-      .patch<AdminCatDetail>(`${this.url}/${encodeURIComponent(id)}`, body)
-      .pipe(map(toDisplayDetail));
+    return this.http.patch<AdminCatDetail>(this.catUrl(id), body).pipe(map(toDisplayDates));
   }
 
   create(body: CreateCatRequest): Observable<AdminCatDetail> {
-    return this.http.post<AdminCatDetail>(this.url, body).pipe(map(toDisplayDetail));
+    return this.http.post<AdminCatDetail>(this.url, body).pipe(map(toDisplayDates));
   }
 
   delete(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${encodeURIComponent(id)}`);
+    return this.http.delete<void>(this.catUrl(id));
   }
 
   getFeaturedSummary(): Observable<FeaturedSummary> {
@@ -70,27 +62,25 @@ export class AdminCatsService {
   uploadImage(catId: string, file: File): Observable<CatImage> {
     const body = new FormData();
     body.append('file', file);
-    return this.http.post<CatImage>(`${this.url}/${encodeURIComponent(catId)}/images`, body);
+    return this.http.post<CatImage>(`${this.catUrl(catId)}/images`, body);
   }
 
   updateImageAltText(catId: string, imageId: string, altText: string): Observable<CatImage> {
     return this.http.patch<CatImage>(
-      `${this.url}/${encodeURIComponent(catId)}/images/${encodeURIComponent(imageId)}`,
+      `${this.catUrl(catId)}/images/${encodeURIComponent(imageId)}`,
       { altText },
     );
   }
 
   moveImage(catId: string, imageId: string, position: number): Observable<CatImage[]> {
     return this.http.patch<CatImage[]>(
-      `${this.url}/${encodeURIComponent(catId)}/images/${encodeURIComponent(imageId)}/position`,
+      `${this.catUrl(catId)}/images/${encodeURIComponent(imageId)}/position`,
       { position },
     );
   }
 
   deleteImage(catId: string, imageId: string): Observable<void> {
-    return this.http.delete<void>(
-      `${this.url}/${encodeURIComponent(catId)}/images/${encodeURIComponent(imageId)}`,
-    );
+    return this.http.delete<void>(`${this.catUrl(catId)}/images/${encodeURIComponent(imageId)}`);
   }
 
   getCharacteristics(): Observable<Characteristic[]> {
@@ -101,5 +91,9 @@ export class AdminCatsService {
     return this.http.get<AdoptionGroupMate[]>(`${this.url}/paired-cat-options`, {
       params: catId ? new HttpParams().set('catId', catId) : undefined,
     });
+  }
+
+  private catUrl(id: string): string {
+    return `${this.url}/${encodeURIComponent(id)}`;
   }
 }

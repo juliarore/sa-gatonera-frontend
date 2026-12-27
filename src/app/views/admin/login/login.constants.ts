@@ -1,5 +1,6 @@
 import { ADMIN_LOGO_ALT } from '../../../layouts/admin/admin-menu.constants';
 import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
+import { FieldErrorMessages } from '../../../shared/forms/public-form';
 export const LOGIN_TEXT = {
   title: 'Iniciar sessió',
   backToPublic: 'Tornar a la web pública',
@@ -19,7 +20,7 @@ export const LOGIN_SERVER_ERRORS = {
 
 export type LoginServerError = keyof typeof LOGIN_SERVER_ERRORS;
 
-export const LOGIN_FORM_ERRORS: Record<string, Record<string, string>> = {
+export const LOGIN_FORM_ERRORS: FieldErrorMessages = {
   email: {
     required: 'Introdueix el correu electrònic.',
     email: 'Introdueix un correu electrònic vàlid.',

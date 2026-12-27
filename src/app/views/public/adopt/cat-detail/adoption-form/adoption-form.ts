@@ -1,7 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -13,7 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
   FormControl,
@@ -22,7 +21,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { merge } from 'rxjs';
 import {
   email,
   EMAIL_MAX_LENGTH,
@@ -55,10 +53,11 @@ import {
   ProtectionsWillingness,
 } from '../../../../../shared/adoption/adoption-request.models';
 import { AdoptionRequestsService } from './adoption-requests.service';
+import { controlChanges } from '../../../../../shared/forms/control-changes';
+import { fieldIds } from '../../../../../shared/forms/field-ids';
+import { focusAfterRender } from '../../../../../core/focus-heading';
 
 type SubmitError = 'unavailable' | 'failed';
-
-const ID_PREFIX = 'adoption-';
 
 @Component({
   selector: 'app-adoption-form',
@@ -83,6 +82,7 @@ export class AdoptionForm {
   protected readonly willingnessOptions = WILLINGNESS_OPTIONS;
   protected readonly catalogPath = CATALOG_PATH;
 
+  protected readonly ids = fieldIds('adoption');
   protected readonly form = this.fb.group({
     firstName: ['', [requiredText, personName, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
     lastName: ['', [requiredText, personName, maxTrimmedLength(PERSON_NAME_MAX_LENGTH)]],
@@ -113,9 +113,7 @@ export class AdoptionForm {
     website: [''],
   });
 
-  private readonly formChange = toSignal(
-    merge(...Object.values(this.form.controls).map((control) => control.events)),
-  );
+  private readonly formChange = controlChanges(this.form);
   private readonly attempted = signal(false);
 
   protected readonly sending = signal(false);
@@ -152,18 +150,6 @@ export class AdoptionForm {
     clearSuccessOnChange(this.form, this.succeeded);
   }
 
-  protected fieldId(name: string): string {
-    return `${ID_PREFIX}${name}`;
-  }
-
-  protected errorId(name: string): string {
-    return `${ID_PREFIX}${name}-error`;
-  }
-
-  protected describedBy(name: string): string | null {
-    return this.errors()[name] ? this.errorId(name) : null;
-  }
-
   protected submit(): void {
     if (this.sending()) {
       return;
@@ -175,9 +161,9 @@ export class AdoptionForm {
 
     if (this.form.invalid) {
       const [firstError] = Object.keys(this.errors());
-      afterNextRender(() => this.document.getElementById(this.fieldId(firstError))?.focus(), {
-        injector: this.injector,
-      });
+      focusAfterRender(this.injector, () =>
+        this.document.getElementById(this.ids.fieldId(firstError)),
+      );
       return;
     }
 

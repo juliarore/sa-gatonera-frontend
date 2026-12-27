@@ -10,12 +10,14 @@ export const AUTH_ENDPOINTS = {
   me: `${AUTH_URL}/me`,
 } as const;
 
+const AUTH_URLS: readonly string[] = Object.values(AUTH_ENDPOINTS);
+
 export function isApiRequest(url: string): boolean {
   return url === environment.apiUrl || url.startsWith(`${environment.apiUrl}/`);
 }
 
 export function isAuthRequest(url: string): boolean {
-  return (Object.values(AUTH_ENDPOINTS) as string[]).includes(url.split('?')[0]);
+  return AUTH_URLS.includes(url.split('?')[0]);
 }
 
 export function safeReturnUrl(url: unknown): string | null {

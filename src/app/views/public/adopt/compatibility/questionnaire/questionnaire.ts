@@ -13,25 +13,17 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { PublicCatsService } from '../../../../../shared/cats/public-cats.service';
-import { Breadcrumb, BreadcrumbItem } from '../../../../../shared/components/breadcrumb/breadcrumb';
+import { Breadcrumb } from '../../../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
 import { focusHeading } from '../../../../../core/focus-heading';
-import {
-  FIND_COMPANION_RESULTS_PATH,
-  HOME_PATH,
-  PAGE_LABELS,
-} from '../../../../../shared/navigation/routes';
+import { FIND_COMPANION_RESULTS_PATH, PAGE_LABELS } from '../../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { CompatibilityResultsService } from '../compatibility-results.service';
 import { ANY, Answers, EMPTY_ANSWERS } from '../recommendation-request';
 import { Option, QUESTIONS } from './questions.constants';
 import { RETRY_LABEL } from '../../../../../shared/text/ui-text.constants';
-
-const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: PAGE_LABELS.home, link: HOME_PATH },
-  { label: PAGE_LABELS.findCompanion },
-];
+import { pageBreadcrumb } from '../../../../../shared/components/breadcrumb/page-breadcrumb';
 
 @Component({
   selector: 'app-questionnaire',
@@ -49,7 +41,7 @@ export class Questionnaire {
   private readonly destroyRef = inject(DestroyRef);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
-  protected readonly breadcrumb = BREADCRUMB;
+  protected readonly breadcrumb = pageBreadcrumb(PAGE_LABELS.findCompanion);
   protected readonly retryLabel = RETRY_LABEL;
   protected readonly total = QUESTIONS.length;
   protected readonly step = signal(0);

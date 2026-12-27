@@ -22,7 +22,7 @@ import {
   tap,
 } from 'rxjs';
 import { AdoptionCta } from '../../../../shared/components/adoption-cta/adoption-cta';
-import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadcrumb/breadcrumb';
+import { Breadcrumb } from '../../../../shared/components/breadcrumb/breadcrumb';
 import { CatCard } from '../../../../shared/components/cat-card/cat-card';
 import { CatalogFilters, FiltersDraft } from './catalog-filters/catalog-filters';
 import {
@@ -46,11 +46,12 @@ import {
 } from '../../../../shared/cats/public-cats.service';
 import { BELOW_TABLET_QUERY } from '../../../../shared/navigation/breakpoints';
 import { focusHeading } from '../../../../core/focus-heading';
-import { CATALOG_PATH, HOME_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
+import { CATALOG_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
 import { RETRY_LABEL, CLEAR_FILTERS_LABEL } from '../../../../shared/text/ui-text.constants';
 import { CATALOG_INTRO } from '../../../../shared/cats/cat.constants';
+import { pageBreadcrumb } from '../../../../shared/components/breadcrumb/page-breadcrumb';
 
 interface CatalogQuery {
   page: number;
@@ -62,11 +63,6 @@ type LoadState = 'loading' | 'ready' | 'error';
 
 const PAGE_SIZES = { phone: 6, default: 12 } as const;
 const EAGER_IMAGES = 3;
-
-const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: PAGE_LABELS.home, link: HOME_PATH },
-  { label: PAGE_LABELS.catalog },
-];
 
 const SORT_OPTIONS: readonly FilterOption<CatsSort>[] = [
   { value: 'oldest', label: 'Més antics' },
@@ -119,7 +115,7 @@ export class Catalog {
   private focusResultsOnLoad = false;
   private pageSize: number = PAGE_SIZES.default;
 
-  protected readonly breadcrumb = BREADCRUMB;
+  protected readonly breadcrumb = pageBreadcrumb(PAGE_LABELS.catalog);
   protected readonly retryLabel = RETRY_LABEL;
   protected readonly catalogPath = CATALOG_PATH;
   protected readonly eagerImages = EAGER_IMAGES;

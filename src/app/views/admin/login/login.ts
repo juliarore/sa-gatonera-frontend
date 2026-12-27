@@ -1,7 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import {
-  afterNextRender,
   Component,
   computed,
   DestroyRef,
@@ -11,10 +10,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { merge } from 'rxjs';
 import { EXPIRED_PARAM, RETURN_URL_PARAM } from '../../../core/auth/auth.constants';
 import { AuthService } from '../../../core/auth/auth.service';
 import { safeReturnUrl } from '../../../core/auth/auth.utils';
@@ -35,8 +33,10 @@ import {
   LOGIN_TEXT,
   LoginServerError,
 } from './login.constants';
-
-const ID_PREFIX = 'login-';
+import { controlChanges } from '../../../shared/forms/control-changes';
+import { fieldIds } from '../../../shared/forms/field-ids';
+import { focusAfterRender } from '../../../core/focus-heading';
+import { visibleFieldErrors } from '../../../shared/forms/public-form';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -60,14 +60,13 @@ export class Login {
   protected readonly mainId = MAIN_CONTENT_ID;
   protected readonly expired = this.route.snapshot.queryParamMap.get(EXPIRED_PARAM) === 'true';
 
+  protected readonly ids = fieldIds('login');
   protected readonly form = this.fb.group({
     email: ['', [requiredText, email, maxTrimmedLength(EMAIL_MAX_LENGTH)]],
     password: ['', requiredText],
   });
 
-  private readonly formChange = toSignal(
-    merge(...Object.values(this.form.controls).map((control) => control.events)),
-  );
+  private readonly formChange = controlChanges(this.form);
   private readonly attempted = signal(false);
 
   protected readonly sending = signal(false);
@@ -75,30 +74,11 @@ export class Login {
 
   protected readonly errors = computed(() => {
     this.formChange();
-    const attempted = this.attempted();
-    const errors: Partial<Record<string, string>> = {};
-    for (const [name, control] of Object.entries(this.form.controls)) {
-      if (control.invalid && (control.touched || attempted)) {
-        errors[name] = this.message(name, control);
-      }
-    }
-    return errors;
+    return visibleFieldErrors(this.form.controls, LOGIN_FORM_ERRORS, this.attempted());
   });
 
   constructor() {
     setPageSeo(PAGE_SEO.login);
-  }
-
-  protected fieldId(name: string): string {
-    return `${ID_PREFIX}${name}`;
-  }
-
-  protected errorId(name: string): string {
-    return `${ID_PREFIX}${name}-error`;
-  }
-
-  protected describedBy(name: string): string | null {
-    return this.errors()[name] ? this.errorId(name) : null;
   }
 
   protected submit(): void {
@@ -111,9 +91,9 @@ export class Login {
 
     if (this.form.invalid) {
       const [firstError] = Object.keys(this.errors());
-      afterNextRender(() => this.document.getElementById(this.fieldId(firstError))?.focus(), {
-        injector: this.injector,
-      });
+      focusAfterRender(this.injector, () =>
+        this.document.getElementById(this.ids.fieldId(firstError)),
+      );
       return;
     }
 
@@ -130,9 +110,7 @@ export class Login {
         error: (error: unknown) => {
           this.sending.set(false);
           this.serverError.set(this.serverErrorKey(httpStatus(error)));
-          afterNextRender(() => this.serverAlert()?.nativeElement.focus(), {
-            injector: this.injector,
-          });
+          focusAfterRender(this.injector, () => this.serverAlert()?.nativeElement);
         },
       });
   }
@@ -142,11 +120,5 @@ export class Login {
       return 'credentials';
     }
     return status === HttpStatusCode.TooManyRequests ? 'tooMany' : 'failed';
-  }
-
-  private message(name: string, control: AbstractControl): string {
-    const messages = LOGIN_FORM_ERRORS[name] ?? {};
-    const key = Object.keys(control.errors ?? {}).find((error) => messages[error]);
-    return key ? messages[key] : (messages['required'] ?? '');
   }
 }

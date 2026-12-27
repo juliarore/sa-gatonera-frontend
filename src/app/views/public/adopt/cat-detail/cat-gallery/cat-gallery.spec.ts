@@ -7,8 +7,8 @@ import {
   variantSrcset,
 } from '../../../../../shared/cats/cat-photo.testing';
 import { imageUrl } from '../../../../../shared/cats/image-url';
-import { PublicCatImage } from '../../../../../shared/cats/public-cats.service';
 import { CatGallery } from './cat-gallery';
+import { CatPhotoSource } from '../../../../../shared/cats/cat-photo';
 
 const IMAGES = [
   { ...OLD_PHOTO, url: '/uploads/a.jpg', alt: 'A' },
@@ -21,7 +21,7 @@ const NEW_IMAGES = [
 ];
 
 describe('CatGallery', () => {
-  async function create(images: readonly PublicCatImage[] = IMAGES) {
+  async function create(images: readonly CatPhotoSource[] = IMAGES) {
     Element.prototype.scrollIntoView = () => undefined;
     vi.stubGlobal('matchMedia', () => ({ matches: false }));
     const fixture = TestBed.createComponent(CatGallery);

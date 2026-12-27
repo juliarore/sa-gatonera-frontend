@@ -136,7 +136,7 @@ export class FadeIn implements OnInit {
   }
 
   private armWhenLoaded(): void {
-    if (this.isBrowser && document.readyState !== 'complete') {
+    if (document.readyState !== 'complete') {
       addEventListener('load', this.armAfterRestore, { once: true });
     } else {
       this.arm();
@@ -149,7 +149,6 @@ export class FadeIn implements OnInit {
 
   private arm(): void {
     if (
-      !this.isBrowser ||
       !this.active ||
       typeof IntersectionObserver === 'undefined' ||
       typeof matchMedia !== 'function' ||

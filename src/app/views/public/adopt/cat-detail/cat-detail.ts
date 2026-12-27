@@ -47,8 +47,15 @@ import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
 import { RETRY_LABEL } from '../../../../shared/text/ui-text.constants';
+import { pageTitle } from '../../../../shared/seo/page-title';
 
-type CatResult = PublicCatDetail | 'not-found' | 'error';
+type CatFailure = 'not-found' | 'error';
+type CatResult = PublicCatDetail | CatFailure;
+
+const FAILURE_TITLES: Record<CatFailure, string> = {
+  'not-found': 'Gat no disponible',
+  error: 'Error en carregar el gat',
+};
 
 const ADOPTION_COST_INFO =
   "El cost inclou les revisions veterinàries, les desparasitacions, les vacunes, els tests de leucèmia i immunodeficiència felina, el microxip i la cartilla sanitària, així com l'esterilització a partir dels 6 mesos.";
@@ -58,8 +65,8 @@ const COST_FORMAT = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 0,
 });
 
-function pageTitle(prefix: string): string {
-  return `${prefix} | ${PAGE_LABELS.catalog} | Sa Gatonera Blanes`;
+function catPageTitle(prefix: string): string {
+  return pageTitle(`${prefix} | ${PAGE_LABELS.catalog}`);
 }
 
 @Component({
@@ -123,13 +130,13 @@ export class CatDetail {
 
   constructor() {
     afterNextRender(() => {
-      this.fromResults.set(this.cameFromResults());
+      this.fromResults.set(this.arrivedFromResults());
       this.router.events
         .pipe(
           filter((event) => event instanceof NavigationEnd),
           takeUntilDestroyed(this.destroyRef),
         )
-        .subscribe(() => this.fromResults.set(this.cameFromResults()));
+        .subscribe(() => this.fromResults.set(this.arrivedFromResults()));
     });
 
     combineLatest([
@@ -143,7 +150,7 @@ export class CatDetail {
       .subscribe((result) => this.show(result));
   }
 
-  private cameFromResults(): boolean {
+  private arrivedFromResults(): boolean {
     const state = this.router.currentNavigation()?.extras.state ?? this.location.getState();
     return cameFromResults(state);
   }
@@ -175,24 +182,21 @@ export class CatDetail {
   }
 
   private show(result: CatResult): void {
-    const focusHeading = !this.restored && this.headingHasFocus();
+    const shouldFocusHeading = !this.restored && this.headingHasFocus();
     this.restored = false;
     this.result.set(result);
 
-    if (result === 'not-found') {
-      this.title.setTitle(pageTitle('Gat no disponible'));
-      this.meta.removeTag("name='description'");
-    } else if (result === 'error') {
-      this.title.setTitle(pageTitle('Error en carregar el gat'));
+    if (typeof result === 'string') {
+      this.title.setTitle(catPageTitle(FAILURE_TITLES[result]));
       this.meta.removeTag("name='description'");
     } else {
-      this.title.setTitle(pageTitle(result.name));
+      this.title.setTitle(catPageTitle(result.name));
       runInInjectionContext(this.injector, () =>
         setPageSeo({ description: catSeoDescription(result), image: catOgImage(result) }),
       );
     }
 
-    if (focusHeading) {
+    if (shouldFocusHeading) {
       afterNextRender(
         () => this.document.querySelector<HTMLElement>(`#${MAIN_CONTENT_ID} h1`)?.focus(),
         { injector: this.injector },

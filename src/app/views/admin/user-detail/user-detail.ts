@@ -5,7 +5,6 @@ import {
   DestroyRef,
   ElementRef,
   inject,
-  Injector,
   PLATFORM_ID,
   signal,
   viewChild,
@@ -15,7 +14,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ROLE_LABELS, ROLE_PILL_MODIFIERS } from '../../../core/auth/auth.constants';
 import { toDisplayDateTime } from '../../../shared/dates/date-format';
 import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
-import { focusHeading } from '../../../core/focus-heading';
+import { headingFocus } from '../../../core/focus-heading';
 import { ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { httpStatus } from '../shared/http.utils';
@@ -43,9 +42,9 @@ export class UserDetail {
   private readonly service = inject(AdminUsersService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
   private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id') ?? '';
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly focusHeading = headingFocus(this.heading);
   private pendingNotice = this.noticeFromNavigation();
 
   protected readonly text = USER_DETAIL_TEXT;
@@ -69,11 +68,11 @@ export class UserDetail {
   constructor() {
     bindAdminPageLabel(() => this.user()?.name ?? null);
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
-      this.load();
+      this.retry();
     }
   }
 
-  protected load(): void {
+  protected retry(): void {
     this.loading.set(true);
     this.error.set(false);
     this.service
@@ -119,10 +118,6 @@ export class UserDetail {
   protected closeNotice(): void {
     this.notice.set(null);
     this.focusHeading();
-  }
-
-  private focusHeading(): void {
-    focusHeading(this.injector, this.heading);
   }
 
   private noticeFromNavigation(): string | null {
