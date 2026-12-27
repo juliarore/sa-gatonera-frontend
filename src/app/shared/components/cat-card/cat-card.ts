@@ -70,7 +70,10 @@ export class CatCard {
   );
   private readonly tagList = viewChild<ElementRef<HTMLElement>>('tagList');
   private readonly fitCount = signal<number | null>(null);
-  protected readonly shownCount = computed(() => this.fitCount() ?? this.allTags().length);
+  protected readonly shownCount = computed(() => {
+    const total = this.allTags().length;
+    return this.tagRows() === null ? total : (this.fitCount() ?? total);
+  });
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -88,8 +91,12 @@ export class CatCard {
   }
 
   private fitTagList(list: HTMLElement): void {
+    const rows = this.tagRows();
+    if (rows === null) {
+      return;
+    }
     const widths = Array.from(list.children, (item) => (item as HTMLElement).offsetWidth + 1);
     const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
-    this.fitCount.set(fitTags(widths, list.clientWidth, gap, this.tagRows()!));
+    this.fitCount.set(fitTags(widths, list.clientWidth, gap, rows));
   }
 }

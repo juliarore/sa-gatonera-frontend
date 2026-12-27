@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   DOCUMENT,
   ElementRef,
   inject,
@@ -107,6 +108,7 @@ export class CatalogFilters {
         takeUntilDestroyed(),
       )
       .subscribe((search) => this.update({ search: search.trim() }));
+    inject(DestroyRef).onDestroy(() => (this.document.body.style.overflow = ''));
   }
 
   protected onSearchInput(event: Event): void {

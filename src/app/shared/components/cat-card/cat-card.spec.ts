@@ -57,3 +57,41 @@ describe('CatCard image', () => {
     expect(img.getAttribute('height')).toBe('500');
   });
 });
+
+describe('CatCard tags', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(document, 'fonts');
+  });
+
+  it('shows every tag again once the rows stop being measured', async () => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: Promise.resolve() },
+    });
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(CatCard);
+    fixture.componentRef.setInput('name', 'Nala');
+    fixture.componentRef.setInput('gender', 'female');
+    fixture.componentRef.setInput('age', '2 anys');
+    fixture.componentRef.setInput('link', ['/nala']);
+    fixture.componentRef.setInput('tags', ['Dòcil', 'Juganera', 'Tranquil·la']);
+    fixture.componentRef.setInput('tagRows', 2);
+    await fixture.whenStable();
+    const hidden = () => fixture.nativeElement.querySelectorAll('.cat-card__tag--hidden').length;
+
+    expect(hidden()).toBe(1);
+
+    fixture.componentRef.setInput('tagRows', null);
+    await fixture.whenStable();
+
+    expect(hidden()).toBe(0);
+  });
+});
