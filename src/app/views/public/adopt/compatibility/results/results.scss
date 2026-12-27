@@ -8,13 +8,7 @@
 }
 
 .results {
-  @include section.section;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-  text-align: center;
+  @include section.section-centered;
 
   &__text {
     max-width: 36rem;

@@ -7,7 +7,7 @@
 $stat-value-size: 2rem;
 $featured-ratio: list.slash(3, 2);
 
-@include admin.list;
+@include admin.list-header;
 
 :host {
   gap: var(--space-7);

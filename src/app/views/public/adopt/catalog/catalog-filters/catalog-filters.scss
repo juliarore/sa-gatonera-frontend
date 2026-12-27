@@ -37,12 +37,7 @@
   }
 
   &__search-icon {
-    position: absolute;
-    top: 50%;
-    left: var(--space-4);
-    transform: translateY(-50%);
-    color: var(--color-text-muted);
-    pointer-events: none;
+    @include controls.search-icon;
   }
 
   &__search-input {

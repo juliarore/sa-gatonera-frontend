@@ -71,6 +71,15 @@
   font-weight: 600;
 }
 
+@mixin search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
 @mixin field-error {
   display: flex;
   align-items: baseline;

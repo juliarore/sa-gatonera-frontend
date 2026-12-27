@@ -12,6 +12,16 @@
   }
 }
 
+@mixin section-centered {
+  @include section;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
 @mixin bottom-divider {
   position: relative;
 
