@@ -6,7 +6,7 @@ import {
   ADMIN_PATH,
   ADMIN_PROFILE_PATH,
   ADMIN_USERS_PATH,
-} from './routes';
+} from '../../shared/navigation/routes';
 
 export const ADMIN_LABELS = {
   dashboard: "Panell d'administració",

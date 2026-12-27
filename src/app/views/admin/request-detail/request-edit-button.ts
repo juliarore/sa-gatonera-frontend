@@ -1,5 +1,5 @@
 import { Component, ElementRef, output, viewChild } from '@angular/core';
-import { ADMIN_TEXT } from '../shared/admin-text';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
 
 @Component({
   selector: 'app-request-edit-button',

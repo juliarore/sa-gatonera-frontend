@@ -1,4 +1,4 @@
-import { NEW_TAB_NOTICE, RETRY_LABEL } from '../../../shared/text/ui-text';
+import { NEW_TAB_NOTICE, RETRY_LABEL } from '../../../shared/text/ui-text.constants';
 
 export const ADMIN_TEXT = {
   yes: 'Sí',

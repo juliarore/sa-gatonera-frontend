@@ -19,8 +19,8 @@ import { PublicCat } from '../../../../../shared/cats/public-cats.service';
 import { Announcer } from '../../../../../shared/components/announcer/announcer';
 import { CatCard } from '../../../../../shared/components/cat-card/cat-card';
 import { BELOW_TABLET_QUERY } from '../../../../../shared/navigation/breakpoints';
-import { focusHeading } from '../../../../../shared/navigation/focus-heading';
-import { FROM_RESULTS_STATE } from '../../../../../shared/navigation/results-origin';
+import { focusHeading } from '../../../../../core/focus-heading';
+import { FROM_RESULTS_STATE } from '../results-navigation-state';
 import { CATALOG_PATH, FIND_COMPANION_PATH } from '../../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../../shared/seo/page-seo';
@@ -33,7 +33,7 @@ import {
 import { Answers, hasScoringPreferences, toRecommendationRequest } from '../recommendation-request';
 import { rotateCards, toCatalogCards, toRecommendationCards } from './result-cards';
 import { ScoreBar } from './score-bar';
-import { RETRY_LABEL } from '../../../../../shared/text/ui-text';
+import { RETRY_LABEL } from '../../../../../shared/text/ui-text.constants';
 import { ALL_CATS_LABEL } from '../../../../../shared/cats/cat.constants';
 
 const TAG_ROWS = 2;

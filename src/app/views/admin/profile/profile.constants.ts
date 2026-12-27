@@ -1,7 +1,7 @@
 import { PASSWORD_LENGTH_ERROR } from '../../../shared/forms/validators';
-import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-text';
+import { ADMIN_LABELS } from '../../../layouts/admin/admin-menu.constants';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
 
 export const PROFILE_TEXT = {
   title: ADMIN_LABELS.profile,

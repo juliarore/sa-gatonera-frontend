@@ -1,5 +1,5 @@
 import { ProtectionsWillingness } from '../../../shared/adoption/adoption-request.models';
-import { ADMIN_TEXT } from '../shared/admin-text';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { ListColumn, sortableColumns, SortDirection } from '../shared/list-sort';
 import {
   ALPHABETICAL,

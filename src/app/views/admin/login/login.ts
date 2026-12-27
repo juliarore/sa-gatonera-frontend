@@ -28,7 +28,7 @@ import {
 import { ADMIN_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../shared/seo/page-seo';
-import { httpStatus } from '../shared/http';
+import { httpStatus } from '../shared/http.utils';
 import {
   LOGIN_FORM_ERRORS,
   LOGIN_SERVER_ERRORS,

@@ -4,17 +4,17 @@ import { Component, DestroyRef, inject, PLATFORM_ID, signal } from '@angular/cor
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { BehaviorSubject, catchError, EMPTY, filter, forkJoin, switchMap, tap } from 'rxjs';
-import { CatForm } from '../cat-form/cat-form';
+import { CatForm } from '../cats/cat-form/cat-form';
 import { AdminCatsService } from '../cats/admin-cats.service';
-import { CAT_CREATE_TEXT } from '../cats/cat.constants';
+import { CAT_CREATE_TEXT } from '../cats/admin-cat.constants';
 import {
   AdoptionGroupMate,
   CatFieldError,
   Characteristic,
   CreateCatRequest,
-} from '../cats/cat.models';
-import { todayInputDate } from '../../../shared/cats/date';
-import { parseSaveError } from '../cats/utils/save-error';
+} from '../cats/admin-cat.models';
+import { todayInputDate } from '../../../shared/dates/date-format';
+import { parseSaveError } from '../cats/cat-save-error.utils';
 
 function emptyCat(): CreateCatRequest {
   return {

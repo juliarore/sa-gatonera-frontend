@@ -36,7 +36,7 @@ import { Dropdown } from '../../../../shared/components/dropdown/dropdown';
 import { FilterOption } from '../../../../shared/components/filter-options/filter-options';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
-import { toCatCardImage } from '../../../../shared/cats/cat-card-image';
+import { toCatCardImage } from '../../../../shared/cats/cat-cover-photo';
 import { CatsSort } from '../../../../shared/cats/cat.models';
 import {
   PublicCatsFilters,
@@ -45,11 +45,11 @@ import {
   PublicCharacteristic,
 } from '../../../../shared/cats/public-cats.service';
 import { BELOW_TABLET_QUERY } from '../../../../shared/navigation/breakpoints';
-import { focusHeading } from '../../../../shared/navigation/focus-heading';
+import { focusHeading } from '../../../../core/focus-heading';
 import { CATALOG_PATH, HOME_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
-import { RETRY_LABEL, CLEAR_FILTERS_LABEL } from '../../../../shared/text/ui-text';
+import { RETRY_LABEL, CLEAR_FILTERS_LABEL } from '../../../../shared/text/ui-text.constants';
 import { CATALOG_INTRO } from '../../../../shared/cats/cat.constants';
 
 interface CatalogQuery {

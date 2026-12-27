@@ -5,7 +5,7 @@ import { FeaturedCats } from '../../../../shared/components/featured-cats/featur
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
 import { FadeIn } from '../../../../shared/motion/fade-in';
 import { HOME_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
-import { CONTACT_EMAIL } from '../../../../shared/navigation/social-links';
+import { CONTACT_EMAIL } from '../../../../shared/site/site-links.constants';
 import { PROCESS_IMAGES, PROCESS_LINKS } from './process.constants';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';

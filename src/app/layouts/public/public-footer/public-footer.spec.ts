@@ -6,7 +6,7 @@ import {
   LEGAL_NOTICE_PATH,
   PRIVACY_POLICY_PATH,
 } from '../../../shared/navigation/routes';
-import { MENU_ITEMS } from '../public-header/public-menu';
+import { MENU_ITEMS } from '../public-header/public-menu.constants';
 import { PublicFooter } from './public-footer';
 
 describe('Contact links without a reason', () => {

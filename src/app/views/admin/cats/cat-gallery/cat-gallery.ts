@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { concatMap, finalize, from } from 'rxjs';
-import { AdminCatsService } from '../cats/admin-cats.service';
+import { AdminCatsService } from '../admin-cats.service';
 import {
   ALT_TEXT_MAX,
   ALT_TEXT_MIN,
@@ -20,12 +20,12 @@ import {
   IMAGE_MAX_COUNT,
   IMAGE_TEXT,
   IMAGE_TYPES,
-} from '../cats/cat.constants';
-import { CatImage } from '../cats/cat.models';
-import { toCatPhoto } from '../../../shared/cats/cat-photo';
-import { imageUrl } from '../../../shared/cats/image-url';
-import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { ADMIN_PHOTO_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
+} from '../admin-cat.constants';
+import { CatImage } from '../admin-cat.models';
+import { toCatPhoto } from '../../../../shared/cats/cat-photo';
+import { imageUrl } from '../../../../shared/cats/image-url';
+import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
+import { ADMIN_PHOTO_IMAGE_SIZES } from '../../../../shared/components/responsive-image/image-sizes.constants';
 
 type EditMode = 'alt' | 'remove';
 

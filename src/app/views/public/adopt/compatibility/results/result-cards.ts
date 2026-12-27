@@ -1,4 +1,4 @@
-import { toCatCardImage } from '../../../../../shared/cats/cat-card-image';
+import { toCatCardImage } from '../../../../../shared/cats/cat-cover-photo';
 import { activityTag } from '../../../../../shared/cats/cat.constants';
 import { ActivityLevel } from '../../../../../shared/cats/cat.models';
 import {

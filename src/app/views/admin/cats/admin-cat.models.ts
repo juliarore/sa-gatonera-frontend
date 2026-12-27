@@ -1,6 +1,6 @@
 import { ActivityLevel } from '../../../shared/cats/cat.models';
 import { CatCharacteristic, CatGender, Compatibility } from '../../../shared/cats/cat.models';
-import { AdminPage } from '../shared/admin-list';
+import { AdminPage } from '../shared/admin-list.utils';
 import { SortDirection } from '../shared/list-sort';
 
 export type CatStatus = 'available' | 'in_foster' | 'reserved' | 'adopted';

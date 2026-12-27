@@ -14,14 +14,14 @@ import { Router, RouterLink } from '@angular/router';
 import { ROLE_LABELS, ROLE_PILL_MODIFIERS } from '../../../core/auth/auth.constants';
 import { AuthService } from '../../../core/auth/auth.service';
 import { initials, isOwnAccount } from '../../../core/auth/auth.utils';
-import { toDisplayDateTime } from '../../../shared/cats/date';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { toDisplayDateTime } from '../../../shared/dates/date-format';
+import { focusHeading } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH, ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
-import { ADMIN_LIST_TEXT, deleteNotice } from '../shared/admin-list';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
+import { ADMIN_LIST_TEXT, deleteNotice } from '../shared/admin-list.utils';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
 import { AdminUsersService } from './admin-users.service';
-import { UserActionDialog } from '../user-action-dialog/user-action-dialog';
+import { UserActionDialog } from './user-action-dialog/user-action-dialog';
 import {
   NEVER_LOGGED_IN,
   USER_ACTION_NOTICES,
@@ -29,8 +29,8 @@ import {
   USER_ACTION_LABELS,
   USERS_LIST_TEXT,
   userStatus,
-} from './user.constants';
-import { AdminUser, UserAction } from './user.models';
+} from './admin-user.constants';
+import { AdminUser, UserAction } from './admin-user.models';
 
 @Component({
   imports: [RouterLink, StatusNotice, UserActionDialog],

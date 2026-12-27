@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { NEW_PHOTO_BASE, variantSrcset } from '../../../shared/cats/cat-photo.testing';
-import { imageUrl } from '../../../shared/cats/image-url';
-import { AdminCatsService } from '../cats/admin-cats.service';
-import { CatImage } from '../cats/cat.models';
+import { NEW_PHOTO_BASE, variantSrcset } from '../../../../shared/cats/cat-photo.testing';
+import { imageUrl } from '../../../../shared/cats/image-url';
+import { AdminCatsService } from '../admin-cats.service';
+import { CatImage } from '../admin-cat.models';
 import { CatGallery } from './cat-gallery';
 
 const NEW_IMAGE: CatImage = {

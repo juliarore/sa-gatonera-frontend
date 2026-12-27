@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { MENU_ITEMS } from '../../../layouts/public/public-header/public-menu';
-import { COLLABORATE_OPTIONS } from '../../../shared/collaborate/collaborate-options';
+import { MENU_ITEMS } from '../../../layouts/public/public-header/public-menu.constants';
+import { COLLABORATE_OPTIONS } from '../../../shared/collaborate/collaborate-options.constants';
 import { CollaboratePage } from './collaborate';
 
 function text(node: Element): string {

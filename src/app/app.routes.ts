@@ -2,8 +2,8 @@ import { Routes, UrlMatcher } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, ownAccountGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
 import { ADMIN_PROFILE_PATH, PAGE_LABELS } from './shared/navigation/routes';
-import { ADMIN_LABELS } from './shared/navigation/admin-menu';
-import { resultsGuard } from './views/public/adopt/compatibility/results.guard';
+import { ADMIN_LABELS } from './layouts/admin/admin-menu.constants';
+import { resultsGuard } from './views/public/adopt/compatibility/results.guards';
 const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
 
 const publicNotFoundMatcher: UrlMatcher = (segments) =>

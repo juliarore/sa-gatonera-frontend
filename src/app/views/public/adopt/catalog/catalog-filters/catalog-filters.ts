@@ -31,9 +31,9 @@ import {
   PublicCatsFilters,
   PublicCharacteristic,
 } from '../../../../../shared/cats/public-cats.service';
-import { SEARCH_DELAY_MS } from '../../../../../shared/forms/search';
+import { SEARCH_DELAY_MS } from '../../../../../shared/forms/search-delay.constants';
 import { countSelected, DEFAULT_SORT, EMPTY_FILTERS } from './filter-params';
-import { CLEAR_FILTERS_LABEL } from '../../../../../shared/text/ui-text';
+import { CLEAR_FILTERS_LABEL } from '../../../../../shared/text/ui-text.constants';
 
 const URGENT_FILTER_LABEL = 'Adopció urgent';
 const ALL_GENDERS_LABEL = 'Tots';

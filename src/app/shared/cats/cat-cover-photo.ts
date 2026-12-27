@@ -1,6 +1,6 @@
 import { CatPhoto, toCatPhoto } from './cat-photo';
 import { PublicCat, PublicPairedCat } from './public-cats.service';
-import { ofName } from '../text/of-name';
+import { withPreposition } from '../text/catalan-preposition';
 
 export function toCoverPhoto(cat: PublicPairedCat, alt: string): CatPhoto | null {
   return cat.coverImageUrl
@@ -15,5 +15,5 @@ export function toCoverPhoto(cat: PublicPairedCat, alt: string): CatPhoto | null
 }
 
 export function toCatCardImage(cat: PublicCat): CatPhoto | null {
-  return toCoverPhoto(cat, cat.coverImageAlt || `Foto ${ofName(cat.name)}`);
+  return toCoverPhoto(cat, cat.coverImageAlt || `Foto ${withPreposition(cat.name)}`);
 }

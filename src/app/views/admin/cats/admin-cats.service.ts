@@ -2,8 +2,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { toDisplayDate } from '../../../shared/cats/date';
-import { toHttpParams } from '../shared/http';
+import { toDisplayDate } from '../../../shared/dates/date-format';
+import { toHttpParams } from '../shared/http.utils';
 import {
   AdminCatDetail,
   AdminCatsPage,
@@ -14,7 +14,7 @@ import {
   CreateCatRequest,
   FeaturedSummary,
   UpdateCatRequest,
-} from './cat.models';
+} from './admin-cat.models';
 
 function toDisplayDetail(cat: AdminCatDetail): AdminCatDetail {
   return {

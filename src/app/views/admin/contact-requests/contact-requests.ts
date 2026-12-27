@@ -2,10 +2,10 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTACT_SUBJECT_LABELS } from '../../../shared/contact/contact-request.models';
 import { Pagination } from '../../../shared/components/pagination/pagination';
-import { DeleteDialog } from '../delete-dialog/delete-dialog';
+import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import { REQUEST_LIST, RequestList } from '../shared/request-list';
 import { SortHeader } from '../shared/sort-header';
-import { StatusNotice } from '../status-notice/status-notice';
+import { StatusNotice } from '../shared/status-notice/status-notice';
 import { AdminContactRequestsService } from './admin-contact-requests.service';
 import {
   CONTACT_REQUEST_COLUMNS,

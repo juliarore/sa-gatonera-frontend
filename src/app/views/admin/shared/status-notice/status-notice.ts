@@ -1,5 +1,5 @@
 import { afterNextRender, Component, effect, input, output, signal } from '@angular/core';
-import { ADMIN_TEXT } from '../shared/admin-text';
+import { ADMIN_TEXT } from '../admin-text.constants';
 
 const NOTICE_VISIBLE_MS = 8000;
 

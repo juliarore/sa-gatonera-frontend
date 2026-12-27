@@ -1,4 +1,4 @@
-import { FOOTER_LOGO, HEADER_LOGO } from './logo';
+import { FOOTER_LOGO, HEADER_LOGO } from './logo.constants';
 
 describe('logo', () => {
   it('offers pre-sized files instead of the 1722px original', () => {

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LegalPage } from '../../../shared/components/legal-page/legal-page';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../shared/seo/page-seo';
-import { SITE_HOST, SITE_URL } from '../../../shared/seo/site';
+import { SITE_HOST, SITE_URL } from '../../../shared/site/site-links.constants';
 import { PAGE_LABELS } from '../../../shared/navigation/routes';
 
 @Component({

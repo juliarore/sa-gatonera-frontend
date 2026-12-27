@@ -4,7 +4,7 @@ import { Router, RouterLink, Scroll } from '@angular/router';
 import { filter } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options';
+import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options.constants';
 import {
   CONTACT_FORM_ANCHOR,
   CONTACT_PATH,

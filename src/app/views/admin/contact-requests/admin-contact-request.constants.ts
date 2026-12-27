@@ -1,5 +1,5 @@
 import { CONTACT_SUBJECT_LABELS } from '../../../shared/contact/contact-request.models';
-import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
+import { ADMIN_LABELS } from '../../../layouts/admin/admin-menu.constants';
 import { ListColumn, sortableColumns, SortDirection } from '../shared/list-sort';
 import {
   ALPHABETICAL,

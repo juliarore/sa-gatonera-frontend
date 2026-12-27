@@ -1,9 +1,9 @@
 import { JOINT_ADOPTION_LABEL } from '../../../shared/cats/cat.constants';
-import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
-import { ADMIN_TEXT } from '../shared/admin-text';
+import { DELETE_DIALOG_TEXT } from '../shared/delete-dialog/delete-dialog';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { SortColumn, SortDirection } from '../shared/list-sort';
-import { AdminCatsSort, CatFieldError, CatStatus } from './cat.models';
-import { REQUIRED_NOTE, FORM_ERRORS } from '../../../shared/forms/form-text';
+import { AdminCatsSort, CatFieldError, CatStatus } from './admin-cat.models';
+import { REQUIRED_NOTE, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
 
 export const DEFAULT_SORT: AdminCatsSort = 'entryDate';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';

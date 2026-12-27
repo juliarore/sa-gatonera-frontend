@@ -1,7 +1,7 @@
 import { Signal } from '@angular/core';
 import { debounceTime, filter, map, OperatorFunction, pipe } from 'rxjs';
-import { SEARCH_DELAY_MS } from '../../../shared/forms/search';
-import { CLEAR_FILTERS_LABEL } from '../../../shared/text/ui-text';
+import { SEARCH_DELAY_MS } from '../../../shared/forms/search-delay.constants';
+import { CLEAR_FILTERS_LABEL } from '../../../shared/text/ui-text.constants';
 
 export const PAGE_SIZE = 10;
 

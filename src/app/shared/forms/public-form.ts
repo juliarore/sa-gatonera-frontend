@@ -1,8 +1,8 @@
 import { afterNextRender, Injector, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroup } from '@angular/forms';
-import { NEW_TAB_NOTICE } from '../text/ui-text';
-import { REQUIRED_NOTE, EMAIL_LABEL, FORM_ERRORS } from './form-text';
+import { NEW_TAB_NOTICE } from '../text/ui-text.constants';
+import { REQUIRED_NOTE, EMAIL_LABEL, FORM_ERRORS } from './form-messages.constants';
 
 export type FieldErrorMessages = Record<string, Record<string, string>>;
 

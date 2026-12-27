@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
-import { ADMIN_TEXT } from '../shared/admin-text';
+import { ADMIN_TEXT } from '../admin-text.constants';
 
 export const DELETE_DIALOG_TEXT = {
   confirm: 'Eliminar',

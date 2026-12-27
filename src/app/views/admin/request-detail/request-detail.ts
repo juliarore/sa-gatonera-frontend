@@ -26,18 +26,18 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
+import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
 import { maxTrimmedLength } from '../../../shared/forms/validators';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
-import { httpStatus } from '../shared/http';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { focusHeading } from '../../../core/focus-heading';
+import { httpStatus } from '../shared/http.utils';
 import {
   DELETE_REQUEST_TEXT,
   INTERNAL_NOTES_MAX_LENGTH,
   REQUEST_DETAIL_TEXT,
   requestTitle,
 } from '../shared/request.constants';
-import { StatusNoticeMessage } from '../status-notice/status-notice';
+import { StatusNoticeMessage } from '../shared/status-notice/status-notice';
 import { RequestEditButton } from './request-edit-button';
 import { RequestEditForm } from './request-edit-form';
 

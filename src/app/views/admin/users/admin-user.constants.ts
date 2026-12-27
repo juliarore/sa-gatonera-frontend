@@ -1,9 +1,9 @@
-import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
+import { ADMIN_LABELS } from '../../../layouts/admin/admin-menu.constants';
 import { EMAIL_MAX_LENGTH, PASSWORD_LENGTH_ERROR } from '../../../shared/forms/validators';
-import { UserAction } from './user.models';
-import { ofName } from '../../../shared/text/of-name';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-text';
+import { UserAction } from './admin-user.models';
+import { withPreposition } from '../../../shared/text/catalan-preposition';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
 
 export const USER_SERVER_ERRORS: Record<string, { message: string; field?: 'email' }> = {
   EMAIL_TAKEN: { message: 'Ja hi ha un usuari amb aquest correu.', field: 'email' },
@@ -90,22 +90,22 @@ export const USER_ACTIONS_TEXT = {
   deactivateConfirm: 'Desactivar',
   deactivating: 'Desactivant...',
   deactivateQuestion: (name: string) =>
-    `Vols desactivar el compte ${ofName(name)}? No podrà iniciar sessió fins que el reactivis.`,
+    `Vols desactivar el compte ${withPreposition(name)}? No podrà iniciar sessió fins que el reactivis.`,
   deactivateError: "No s'ha pogut desactivar el compte. Torna-ho a provar.",
   reactivateConfirm: 'Reactivar',
   reactivating: 'Reactivant...',
   reactivateQuestion: (name: string) =>
-    `Vols reactivar el compte ${ofName(name)}? Podrà tornar a iniciar sessió.`,
+    `Vols reactivar el compte ${withPreposition(name)}? Podrà tornar a iniciar sessió.`,
   reactivateError: "No s'ha pogut reactivar el compte. Torna-ho a provar.",
   deleteQuestion: (name: string) =>
-    `Vols eliminar definitivament el compte ${ofName(name)}? Aquesta acció no es pot desfer.`,
+    `Vols eliminar definitivament el compte ${withPreposition(name)}? Aquesta acció no es pot desfer.`,
   deleteError: "No s'ha pogut eliminar el compte. Torna-ho a provar.",
 } as const;
 
 export const USER_ACTION_LABELS: Record<UserAction, (name: string) => string> = {
-  deactivate: (name) => `${USER_ACTIONS_TEXT.deactivate} ${ofName(name)}`,
-  reactivate: (name) => `${USER_ACTIONS_TEXT.reactivate} ${ofName(name)}`,
-  delete: (name) => `${USER_ACTIONS_TEXT.delete} ${ofName(name)}`,
+  deactivate: (name) => `${USER_ACTIONS_TEXT.deactivate} ${withPreposition(name)}`,
+  reactivate: (name) => `${USER_ACTIONS_TEXT.reactivate} ${withPreposition(name)}`,
+  delete: (name) => `${USER_ACTIONS_TEXT.delete} ${withPreposition(name)}`,
 };
 
 export const USER_FORM_ERRORS: Record<string, Record<string, string>> = {

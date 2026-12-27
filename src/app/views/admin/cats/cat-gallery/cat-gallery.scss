@@ -1,6 +1,6 @@
-@use '../../../../styles/abstracts/admin';
-@use '../../../../styles/abstracts/breakpoints' as bp;
-@use '../../../../styles/abstracts/cover-image';
+@use '../../../../../styles/abstracts/admin';
+@use '../../../../../styles/abstracts/breakpoints' as bp;
+@use '../../../../../styles/abstracts/cover-image';
 :host {
   display: flex;
   flex-direction: column;

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
-import { SPLIT_IMAGE_SIZES } from '../../../../shared/components/responsive-image/sizes';
+import { SPLIT_IMAGE_SIZES } from '../../../../shared/components/responsive-image/image-sizes.constants';
 import { ABOUT_PATH } from '../../../../shared/navigation/routes';
 
 @Component({

@@ -49,7 +49,7 @@ import {
   WILLINGNESS_OPTIONS,
   YES_NO_OPTIONS,
 } from './adoption-form.constants';
-import { HOME_QUESTIONS } from '../../../../../shared/adoption/adoption-questions';
+import { HOME_QUESTIONS } from '../../../../../shared/adoption/adoption-questions.constants';
 import {
   CreateAdoptionRequest,
   ProtectionsWillingness,

@@ -14,12 +14,12 @@ import {
   AdminContactRequestDetail,
   ContactRequestStatus,
 } from '../contact-requests/admin-contact-request.models';
-import { DeleteDialog } from '../delete-dialog/delete-dialog';
+import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import { REQUEST_DETAIL, RequestDetail, RequestUpdate } from '../request-detail/request-detail';
 import { RequestDeleteButton } from '../request-detail/request-delete-button';
 import { RequestEditButton } from '../request-detail/request-edit-button';
 import { RequestEditForm } from '../request-detail/request-edit-form';
-import { StatusNotice } from '../status-notice/status-notice';
+import { StatusNotice } from '../shared/status-notice/status-notice';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 @Component({

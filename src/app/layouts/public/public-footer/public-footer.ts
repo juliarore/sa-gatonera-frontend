@@ -10,10 +10,10 @@ import {
   PRIVACY_POLICY_PATH,
   PAGE_LABELS,
 } from '../../../shared/navigation/routes';
-import { FOOTER_LOGO, LOGO_HOME_ALT } from '../../../shared/navigation/logo';
-import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text';
-import { SOCIAL_LINKS } from '../../../shared/navigation/social-links';
-import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu';
+import { FOOTER_LOGO, LOGO_HOME_ALT } from '../../../shared/site/logo.constants';
+import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text.constants';
+import { SOCIAL_LINKS } from '../../../shared/site/site-links.constants';
+import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu.constants';
 
 const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
   ...MENU_ITEMS.filter((item): item is MenuGroupItem => item.kind === 'group'),

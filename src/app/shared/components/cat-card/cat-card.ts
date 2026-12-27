@@ -18,9 +18,9 @@ import { catTags } from '../../cats/cat-tags';
 import { CatPhoto } from '../../cats/cat-photo';
 import { CatCharacteristic, CatGender, Compatibility } from '../../cats/cat.models';
 import { ResponsiveImage } from '../responsive-image/responsive-image';
-import { CAT_CARD_IMAGE_SIZES } from '../responsive-image/sizes';
+import { CAT_CARD_IMAGE_SIZES } from '../responsive-image/image-sizes.constants';
 import { fitTags } from './fit-tags';
-import { ofName } from '../../text/of-name';
+import { withPreposition } from '../../text/catalan-preposition';
 
 const IMAGE_WIDTH = 822;
 const IMAGE_HEIGHT = 500;
@@ -51,7 +51,7 @@ export class CatCard {
   readonly linkOnly = input(false, { transform: booleanAttribute });
 
   protected readonly genderLabels = GENDER_LABELS;
-  protected readonly detailsLabel = computed(() => `Veure detalls ${ofName(this.name())}`);
+  protected readonly detailsLabel = computed(() => `Veure detalls ${withPreposition(this.name())}`);
   protected readonly urgentLabel = URGENT_LABEL;
   protected readonly jointAdoptionLabel = JOINT_ADOPTION_LABEL;
   protected readonly imageWidth = IMAGE_WIDTH;

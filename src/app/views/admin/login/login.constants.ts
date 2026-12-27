@@ -1,5 +1,5 @@
-import { ADMIN_LOGO_ALT } from '../../../shared/navigation/admin-menu';
-import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-text';
+import { ADMIN_LOGO_ALT } from '../../../layouts/admin/admin-menu.constants';
+import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-messages.constants';
 export const LOGIN_TEXT = {
   title: 'Iniciar sessió',
   backToPublic: 'Tornar a la web pública',

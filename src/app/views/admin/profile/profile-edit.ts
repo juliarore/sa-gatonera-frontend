@@ -22,7 +22,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { merge, Observable, of } from 'rxjs';
-import { collectFieldErrors } from '../../../shared/forms/field-errors';
+import { collectFieldErrors } from '../shared/field-errors';
 import {
   maxTrimmedLength,
   PASSWORD_MAX_LENGTH,
@@ -30,10 +30,10 @@ import {
   PERSON_NAME_MAX_LENGTH,
   requiredText,
 } from '../../../shared/forms/validators';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { focusHeading } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { errorCode, httpStatus } from '../shared/http';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { errorCode, httpStatus } from '../shared/http.utils';
 import {
   NAME_FORM_ERRORS,
   PASSWORD_FIELD_SERVER_ERRORS,

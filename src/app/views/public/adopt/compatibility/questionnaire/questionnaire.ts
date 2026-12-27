@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import { PublicCatsService } from '../../../../../shared/cats/public-cats.service';
 import { Breadcrumb, BreadcrumbItem } from '../../../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
-import { focusHeading } from '../../../../../shared/navigation/focus-heading';
+import { focusHeading } from '../../../../../core/focus-heading';
 import {
   FIND_COMPANION_RESULTS_PATH,
   HOME_PATH,
@@ -25,8 +25,8 @@ import { PAGE_SEO } from '../../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { CompatibilityResultsService } from '../compatibility-results.service';
 import { ANY, Answers, EMPTY_ANSWERS } from '../recommendation-request';
-import { Option, QUESTIONS } from './questions';
-import { RETRY_LABEL } from '../../../../../shared/text/ui-text';
+import { Option, QUESTIONS } from './questions.constants';
+import { RETRY_LABEL } from '../../../../../shared/text/ui-text.constants';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: PAGE_LABELS.home, link: HOME_PATH },

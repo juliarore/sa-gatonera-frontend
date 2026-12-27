@@ -1,4 +1,4 @@
-import { COLLABORATE_LABELS } from '../collaborate/collaborate-options';
+import { COLLABORATE_LABELS } from '../collaborate/collaborate-options.constants';
 
 export type ContactSubject =
   'adoption' | 'foster' | 'volunteering' | 'membership' | 'collaboration' | 'other';

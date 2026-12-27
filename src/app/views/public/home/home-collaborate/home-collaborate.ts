@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COLLABORATE_OPTIONS } from '../../../../shared/collaborate/collaborate-options';
+import { COLLABORATE_OPTIONS } from '../../../../shared/collaborate/collaborate-options.constants';
 import { COLLABORATE_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
 import { FadeIn } from '../../../../shared/motion/fade-in';
 

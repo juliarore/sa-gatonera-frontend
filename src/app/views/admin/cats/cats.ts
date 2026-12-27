@@ -25,8 +25,8 @@ import {
   tap,
 } from 'rxjs';
 import { AdminCatsService } from './admin-cats.service';
-import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
-import { DeleteDialog } from '../delete-dialog/delete-dialog';
+import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
+import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import {
   DEFAULT_SORT,
   DEFAULT_SORT_DIRECTION,
@@ -37,7 +37,7 @@ import {
   STATUS_LABELS,
   STATUS_OPTIONS,
   VISIBILITY_LABELS,
-} from './cat.constants';
+} from './admin-cat.constants';
 import {
   AGE_GROUP_OPTIONS,
   AGE_GROUPS,
@@ -51,13 +51,13 @@ import {
   AgeGroup,
   CatStatus,
   FeaturedSummary,
-} from './cat.models';
+} from './admin-cat.models';
 import { listFocus } from '../shared/list-focus';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { focusHeading } from '../../../core/focus-heading';
 import { THUMBNAIL_WIDTHS } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { ADMIN_AVATAR_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
+import { ADMIN_AVATAR_IMAGE_SIZES } from '../../../shared/components/responsive-image/image-sizes.constants';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { ariaSort, nextSort, SortDirection, sortDescription } from '../shared/list-sort';
 import { ADMIN_CATS_PATH } from '../../../shared/navigation/routes';
@@ -71,8 +71,8 @@ import {
   pageAfterDelete,
   pageParam,
   shownRange,
-} from '../shared/admin-list';
-import { ADMIN_TEXT } from '../shared/admin-text';
+} from '../shared/admin-list.utils';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 interface CatsUrlState {

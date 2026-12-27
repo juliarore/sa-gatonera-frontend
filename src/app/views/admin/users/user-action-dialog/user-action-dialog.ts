@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { DELETE_DIALOG_TEXT, DeleteDialog } from '../delete-dialog/delete-dialog';
-import { AdminUsersService } from '../users/admin-users.service';
-import { userServerError } from '../users/utils/user-errors';
-import { USER_ACTIONS_TEXT } from '../users/user.constants';
-import { AdminUser, UserAction } from '../users/user.models';
+import { DELETE_DIALOG_TEXT, DeleteDialog } from '../../shared/delete-dialog/delete-dialog';
+import { AdminUsersService } from '../admin-users.service';
+import { userServerError } from '../user-server-error.utils';
+import { USER_ACTIONS_TEXT } from '../admin-user.constants';
+import { AdminUser, UserAction } from '../admin-user.models';
 
 const DIALOGS = {
   deactivate: {

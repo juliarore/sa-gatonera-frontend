@@ -1,6 +1,6 @@
-import { CAT_API_FIELD_ERRORS } from '../cat.constants';
-import { CatFieldError } from '../cat.models';
-import { errorCode, httpStatus } from '../../shared/http';
+import { CAT_API_FIELD_ERRORS } from './admin-cat.constants';
+import { CatFieldError } from './admin-cat.models';
+import { errorCode, httpStatus } from '../shared/http.utils';
 
 export function parseSaveError(error: unknown): {
   fieldError: CatFieldError | null;

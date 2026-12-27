@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatCard } from '../cat-card/cat-card';
-import { toCatCardImage } from '../../cats/cat-card-image';
+import { toCatCardImage } from '../../cats/cat-cover-photo';
 import { PublicCat, PublicCatsService } from '../../cats/public-cats.service';
 import { CATALOG_PATH } from '../../navigation/routes';
 import { FadeIn } from '../../motion/fade-in';

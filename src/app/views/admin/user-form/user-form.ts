@@ -19,7 +19,7 @@ import { merge, Observable, of } from 'rxjs';
 import { ROLE_LABELS } from '../../../core/auth/auth.constants';
 import { UserRole } from '../../../core/auth/auth.models';
 import { Announcer } from '../../../shared/components/announcer/announcer';
-import { collectFieldErrors } from '../../../shared/forms/field-errors';
+import { collectFieldErrors } from '../shared/field-errors';
 import {
   email,
   EMAIL_MAX_LENGTH,
@@ -29,22 +29,22 @@ import {
   PERSON_NAME_MAX_LENGTH,
   requiredText,
 } from '../../../shared/forms/validators';
-import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
+import { focusHeading } from '../../../core/focus-heading';
 import { ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { httpStatus } from '../shared/http';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { httpStatus } from '../shared/http.utils';
 import { AdminUsersService } from '../users/admin-users.service';
-import { userServerError } from '../users/utils/user-errors';
-import { generatePassword } from '../users/utils/generate-password';
+import { userServerError } from '../users/user-server-error.utils';
+import { generatePassword } from '../users/generate-password.utils';
 import {
   USER_DETAIL_TEXT,
   USER_FIELD_LABELS,
   USER_FORM_ERRORS,
   USER_FORM_TEXT,
   USER_SERVER_ERRORS,
-} from '../users/user.constants';
-import { AdminUser, UserChanges } from '../users/user.models';
+} from '../users/admin-user.constants';
+import { AdminUser, UserChanges } from '../users/admin-user.models';
 
 type UserFormMode = 'create' | 'edit';
 

@@ -1,4 +1,4 @@
-import { BELOW_NAV_QUERY, ULTRAWIDE_QUERY } from './breakpoints';
+import { BELOW_NAV_QUERY, ULTRAWIDE_QUERY } from '../navigation/breakpoints';
 
 const LOGO_WIDTHS = [192, 384, 576];
 const LOGO_BASE = 'images/logos/logo-sa-gatonera-horizontal';

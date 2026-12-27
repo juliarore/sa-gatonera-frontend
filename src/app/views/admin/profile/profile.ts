@@ -13,10 +13,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { ROLE_LABELS, ROLE_PILL_MODIFIERS } from '../../../core/auth/auth.constants';
 import { Profile as ProfileData } from '../../../core/auth/auth.models';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { focusHeading } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
 import { PROFILE_TEXT } from './profile.constants';
 import { ProfileService } from './profile.service';
 

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { ASIDE_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
+import { ASIDE_IMAGE_SIZES } from '../../../shared/components/responsive-image/image-sizes.constants';
 import { HOME_PATH, PAGE_LABELS } from '../../../shared/navigation/routes';
-import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../../shared/navigation/social-links';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../../shared/site/site-links.constants';
 import { CONTACT_PAGE_TEXT } from './contact.constants';
 import { ContactForm } from './contact-form/contact-form';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';

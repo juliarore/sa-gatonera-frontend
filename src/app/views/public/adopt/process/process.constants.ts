@@ -1,5 +1,5 @@
 import { CATALOG_PATH } from '../../../../shared/navigation/routes';
-import { CONTACT_EMAIL } from '../../../../shared/navigation/social-links';
+import { CONTACT_EMAIL } from '../../../../shared/site/site-links.constants';
 
 export const PROCESS_LINKS = {
   catalog: CATALOG_PATH,

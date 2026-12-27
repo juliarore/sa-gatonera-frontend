@@ -1,7 +1,7 @@
-import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
+import { DELETE_DIALOG_TEXT } from './delete-dialog/delete-dialog';
 import { SortDirection } from './list-sort';
-import { ADMIN_TEXT } from './admin-text';
-import { EMAIL_LABEL } from '../../../shared/forms/form-text';
+import { ADMIN_TEXT } from './admin-text.constants';
+import { EMAIL_LABEL } from '../../../shared/forms/form-messages.constants';
 
 const CHRONOLOGICAL_REQUESTS: Record<SortDirection, string> = {
   asc: 'més antigues primer',

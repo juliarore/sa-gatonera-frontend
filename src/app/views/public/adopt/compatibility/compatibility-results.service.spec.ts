@@ -5,7 +5,7 @@ import { provideRouter, Router, UrlTree } from '@angular/router';
 import { PublicCat } from '../../../../shared/cats/public-cats.service';
 import { ANSWERS_STORAGE_KEY, CompatibilityResultsService } from './compatibility-results.service';
 import { EMPTY_ANSWERS } from './recommendation-request';
-import { resultsGuard } from './results.guard';
+import { resultsGuard } from './results.guards';
 
 describe('CompatibilityResultsService', () => {
   it('asks the catalog for three cats, urgent first, keeping the required compatibility', () => {

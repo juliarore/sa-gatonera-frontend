@@ -10,10 +10,10 @@ import {
 import { filter, map, startWith } from 'rxjs';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
-import { CompactMenu } from '../../../shared/navigation/compact-menu';
-import { HEADER_LOGO, LOGO_HOME_ALT } from '../../../shared/navigation/logo';
+import { CompactMenu } from '../../../shared/navigation/compact-menu.service';
+import { HEADER_LOGO, LOGO_HOME_ALT } from '../../../shared/site/logo.constants';
 import { CATALOG_PATH, HOME_PATH } from '../../../shared/navigation/routes';
-import { MENU_ITEMS, MenuGroupItem } from './public-menu';
+import { MENU_ITEMS, MenuGroupItem } from './public-menu.constants';
 
 const HOVER_POINTER_QUERY = '(hover: hover)';
 

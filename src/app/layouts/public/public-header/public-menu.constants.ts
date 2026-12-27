@@ -1,4 +1,4 @@
-import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options';
+import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options.constants';
 import {
   ABOUT_PATH,
   ADOPTION_CONDITIONS_PATH,

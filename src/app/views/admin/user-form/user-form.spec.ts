@@ -2,10 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AdminUsersService } from '../users/admin-users.service';
-import { AdminUser } from '../users/user.models';
+import { AdminUser } from '../users/admin-user.models';
 import { of } from 'rxjs';
 import { httpError, OTHER, usersServiceStub } from '../users/users.testing';
-import { GENERATED_PASSWORD_LENGTH } from '../users/utils/generate-password';
+import { GENERATED_PASSWORD_LENGTH } from '../users/generate-password.utils';
 import { UserForm } from './user-form';
 
 describe('UserForm', () => {

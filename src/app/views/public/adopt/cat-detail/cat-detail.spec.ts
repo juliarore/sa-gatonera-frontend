@@ -5,7 +5,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, RouterOutlet } from '@angular/router';
 import { PublicCatDetail } from '../../../../shared/cats/public-cats.service';
-import { FROM_RESULTS_STATE } from '../../../../shared/navigation/results-origin';
+import { FROM_RESULTS_STATE } from '../compatibility/results-navigation-state';
 import { CATALOG_PATH, FIND_COMPANION_RESULTS_PATH } from '../../../../shared/navigation/routes';
 import { CatDetail } from './cat-detail';
 

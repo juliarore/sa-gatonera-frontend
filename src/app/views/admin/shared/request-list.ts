@@ -25,7 +25,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { StatusNoticeMessage } from '../status-notice/status-notice';
+import { StatusNoticeMessage } from './status-notice/status-notice';
 import {
   AdminPage,
   ADMIN_LIST_TEXT,
@@ -36,9 +36,9 @@ import {
   pageAfterDelete,
   pageParam,
   shownRange,
-} from './admin-list';
-import { ADMIN_TEXT } from './admin-text';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+} from './admin-list.utils';
+import { ADMIN_TEXT } from './admin-text.constants';
+import { focusHeading } from '../../../core/focus-heading';
 import { listFocus } from './list-focus';
 import { ariaSort, nextSort, SortColumn, SortDirection, sortDescription } from './list-sort';
 import { DELETE_REQUEST_TEXT } from './request.constants';

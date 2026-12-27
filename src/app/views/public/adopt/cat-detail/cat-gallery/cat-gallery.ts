@@ -16,7 +16,7 @@ import { ResponsiveImage } from '../../../../../shared/components/responsive-ima
 import {
   CAT_PHOTO_IMAGE_SIZES,
   CAT_THUMB_IMAGE_SIZES,
-} from '../../../../../shared/components/responsive-image/sizes';
+} from '../../../../../shared/components/responsive-image/image-sizes.constants';
 import { REDUCED_MOTION_QUERY } from '../../../../../shared/navigation/breakpoints';
 
 const PHOTO_WIDTH = 1272;

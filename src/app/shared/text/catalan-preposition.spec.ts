@@ -1,11 +1,11 @@
-import { ofName } from './of-name';
+import { withPreposition } from './catalan-preposition';
 
-describe('ofName', () => {
+describe('withPreposition', () => {
   it.each(['Ona', 'Hug', 'Anna', 'Àlex'])('elides before a vowel or a silent h: %s', (name) => {
-    expect(ofName(name)).toBe(`d'${name}`);
+    expect(withPreposition(name)).toBe(`d'${name}`);
   });
 
   it.each(['Bruna', 'Jaume', 'Iolanda', 'Hiena'])('keeps "de" before %s', (name) => {
-    expect(ofName(name)).toBe(`de ${name}`);
+    expect(withPreposition(name)).toBe(`de ${name}`);
   });
 });

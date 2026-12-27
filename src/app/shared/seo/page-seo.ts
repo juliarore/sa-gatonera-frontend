@@ -3,7 +3,7 @@ import { DestroyRef, inject } from '@angular/core';
 import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { DEFAULT_OG_IMAGE, PageSeo } from './page-seo.constants';
-import { SITE_URL } from './site';
+import { SITE_URL } from '../site/site-links.constants';
 
 const SITE_NAME = 'Sa Gatonera Blanes';
 const MANAGED_SELECTORS = [

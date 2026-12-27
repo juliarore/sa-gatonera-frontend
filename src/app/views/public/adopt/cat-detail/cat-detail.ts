@@ -33,7 +33,7 @@ import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadc
 import { GENDER_LABELS } from '../../../../shared/cats/cat.constants';
 import { catTags } from '../../../../shared/cats/cat-tags';
 import { PublicCatDetail, PublicCatsService } from '../../../../shared/cats/public-cats.service';
-import { cameFromResults, FROM_RESULTS_STATE } from '../../../../shared/navigation/results-origin';
+import { cameFromResults, FROM_RESULTS_STATE } from '../compatibility/results-navigation-state';
 import {
   CATALOG_PATH,
   FIND_COMPANION_RESULTS_PATH,
@@ -46,7 +46,7 @@ import { setPageSeo } from '../../../../shared/seo/page-seo';
 import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
-import { RETRY_LABEL } from '../../../../shared/text/ui-text';
+import { RETRY_LABEL } from '../../../../shared/text/ui-text.constants';
 
 type CatResult = PublicCatDetail | 'not-found' | 'error';
 

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LegalPage } from '../../../shared/components/legal-page/legal-page';
-import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text';
+import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text.constants';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../shared/seo/page-seo';
 import { PAGE_LABELS } from '../../../shared/navigation/routes';

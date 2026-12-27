@@ -16,15 +16,15 @@ import { RouterLink } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from '../../../core/auth/auth.constants';
 import { AuthService } from '../../../core/auth/auth.service';
 import { hasRole } from '../../../core/auth/auth.utils';
-import { toDisplayDateTime, toRelativeAge } from '../../../shared/cats/date';
+import { toDisplayDateTime, toRelativeAge } from '../../../shared/dates/date-format';
 import { URGENT_LABEL } from '../../../shared/cats/cat.constants';
 import { THUMBNAIL_WIDTHS } from '../../../shared/cats/cat-photo';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
-import { ADMIN_AVATAR_IMAGE_SIZES } from '../../../shared/components/responsive-image/sizes';
-import { CATS_LIST_TEXT, STATUS_LABELS } from '../cats/cat.constants';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
+import { ADMIN_AVATAR_IMAGE_SIZES } from '../../../shared/components/responsive-image/image-sizes.constants';
+import { CATS_LIST_TEXT, STATUS_LABELS } from '../cats/admin-cat.constants';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { focusHeading } from '../../../core/focus-heading';
 import { AdminDashboardService } from './admin-dashboard.service';
 import {
   CAT_STATS,
@@ -36,7 +36,7 @@ import {
   URGENT_CATS_QUERY,
 } from './dashboard.constants';
 import { AdminDashboard, PendingItem, PendingLink, PendingSummary } from './dashboard.models';
-import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
+import { ADMIN_LABELS } from '../../../layouts/admin/admin-menu.constants';
 import { APPLICANT_LABEL, CAT_LABEL } from '../adoption-requests/admin-adoption-request.constants';
 import { SENDER_LABEL, SUBJECT_LABEL } from '../contact-requests/admin-contact-request.constants';
 import {

@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { NEW_PHOTO_BASE, variantSrcset } from '../../../shared/cats/cat-photo.testing';
 import { imageUrl } from '../../../shared/cats/image-url';
 import { AdminCatsService } from './admin-cats.service';
-import { AdminCat } from './cat.models';
+import { AdminCat } from './admin-cat.models';
 import { Cats } from './cats';
 
 const NEW_CAT = {

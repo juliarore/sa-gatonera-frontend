@@ -3,10 +3,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { Pagination } from '../../../shared/components/pagination/pagination';
-import { DeleteDialog } from '../delete-dialog/delete-dialog';
+import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import { REQUEST_LIST, RequestList } from '../shared/request-list';
 import { SortHeader } from '../shared/sort-header';
-import { StatusNotice } from '../status-notice/status-notice';
+import { StatusNotice } from '../shared/status-notice/status-notice';
 import { AdminAdoptionRequestsService } from './admin-adoption-requests.service';
 import {
   ADOPTION_REQUEST_COLUMNS,

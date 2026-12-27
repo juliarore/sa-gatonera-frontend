@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COLLABORATE_LABELS } from '../../../../shared/collaborate/collaborate-options';
+import { COLLABORATE_LABELS } from '../../../../shared/collaborate/collaborate-options.constants';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
 import { DESKTOP_QUERY, TABLET_LARGE_QUERY } from '../../../../shared/navigation/breakpoints';
 import { ABOUT_IMAGES, ABOUT_LINKS } from '../about.constants';

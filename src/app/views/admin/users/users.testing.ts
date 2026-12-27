@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { AuthUser } from '../../../core/auth/auth.models';
-import { AdminUser } from './user.models';
+import { AdminUser } from './admin-user.models';
 
 const ME: AuthUser = { id: 'me', name: 'Anna Puig', email: 'anna@b.cat', role: 'admin' };
 

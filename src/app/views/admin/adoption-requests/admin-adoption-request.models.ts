@@ -1,4 +1,4 @@
-import { CatStatus } from '../cats/cat.models';
+import { CatStatus } from '../cats/admin-cat.models';
 import { ProtectionsWillingness } from '../../../shared/adoption/adoption-request.models';
 
 export type AdoptionRequestStatus = 'pending' | 'in_progress' | 'accepted' | 'rejected' | 'closed';

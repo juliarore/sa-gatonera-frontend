@@ -1,5 +1,5 @@
 import { imageUrl } from './image-url';
-import { toCatCardImage } from './cat-card-image';
+import { toCatCardImage } from './cat-cover-photo';
 import { toCatPhoto } from './cat-photo';
 import { NEW_PHOTO, NEW_PHOTO_BASE, OLD_PHOTO, photoOfWidth } from './cat-photo.testing';
 import { PublicCat } from './public-cats.service';

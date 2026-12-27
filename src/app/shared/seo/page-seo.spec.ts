@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { setPageSeo } from './page-seo';
 import { DEFAULT_OG_IMAGE, PAGE_SEO, PageSeo } from './page-seo.constants';
-import { SITE_URL } from './site';
+import { SITE_URL } from '../site/site-links.constants';
 
 let seo: PageSeo;
 

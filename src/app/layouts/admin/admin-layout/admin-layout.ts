@@ -11,7 +11,7 @@ import {
 import { filter, map, startWith } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
-import { CompactMenu } from '../../../shared/navigation/compact-menu';
+import { CompactMenu } from '../../../shared/navigation/compact-menu.service';
 import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../../core/auth/auth.constants';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
@@ -24,8 +24,8 @@ import {
   ADMIN_LOGO_ALT,
   ADMIN_MENU,
   AdminMenuItem,
-} from '../../../shared/navigation/admin-menu';
-import { AdminPageLabel } from '../../../shared/navigation/admin-page-label';
+} from '../admin-menu.constants';
+import { AdminPageLabel } from '../admin-page-label.service';
 
 @Component({
   imports: [Breadcrumb, MenuToggle, RouterOutlet, RouterLink, RouterLinkActive],

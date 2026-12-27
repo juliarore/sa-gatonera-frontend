@@ -1,4 +1,4 @@
-import { SAFETY_QUESTIONS } from '../../../../../shared/adoption/adoption-questions';
+import { SAFETY_QUESTIONS } from '../../../../../shared/adoption/adoption-questions.constants';
 import { ProtectionsWillingness } from '../../../../../shared/adoption/adoption-request.models';
 import {
   FieldErrorMessages,

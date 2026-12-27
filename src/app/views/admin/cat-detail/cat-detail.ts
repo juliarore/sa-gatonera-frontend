@@ -30,7 +30,7 @@ import {
   DELETE_CAT_TEXT,
   STATUS_LABELS,
   VISIBILITY_LABELS,
-} from '../cats/cat.constants';
+} from '../cats/admin-cat.constants';
 import {
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
@@ -44,17 +44,17 @@ import {
   CatImage,
   Characteristic,
   UpdateCatRequest,
-} from '../cats/cat.models';
-import { toInputDate } from '../../../shared/cats/date';
-import { focusHeading } from '../../../shared/navigation/focus-heading';
-import { parseSaveError } from '../cats/utils/save-error';
-import { CatForm } from '../cat-form/cat-form';
-import { CatGallery } from '../cat-gallery/cat-gallery';
-import { DeleteDialog } from '../delete-dialog/delete-dialog';
-import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
-import { ADMIN_TEXT } from '../shared/admin-text';
-import { httpStatus } from '../shared/http';
-import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
+} from '../cats/admin-cat.models';
+import { toInputDate } from '../../../shared/dates/date-format';
+import { focusHeading } from '../../../core/focus-heading';
+import { parseSaveError } from '../cats/cat-save-error.utils';
+import { CatForm } from '../cats/cat-form/cat-form';
+import { CatGallery } from '../cats/cat-gallery/cat-gallery';
+import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
+import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
+import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { httpStatus } from '../shared/http.utils';
+import { bindAdminPageLabel } from '../../../layouts/admin/admin-page-label.service';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 
 function toFormValue(cat: AdminCatDetail): UpdateCatRequest {

@@ -3,7 +3,7 @@ import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 import { PublicCat, PublicCatsService } from '../../../../shared/cats/public-cats.service';
-import { CONTACT_EMAIL } from '../../../../shared/navigation/social-links';
+import { CONTACT_EMAIL } from '../../../../shared/site/site-links.constants';
 import { AdoptionProcessPage } from './process';
 
 function text(node: Element): string {

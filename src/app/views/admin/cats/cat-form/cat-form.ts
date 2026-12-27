@@ -19,13 +19,13 @@ import {
   Validators,
 } from '@angular/forms';
 import { CatGallery } from '../cat-gallery/cat-gallery';
-import { CAT_DETAIL_TEXT, CAT_FORM_TEXT, STATUS_OPTIONS } from '../cats/cat.constants';
+import { CAT_DETAIL_TEXT, CAT_FORM_TEXT, STATUS_OPTIONS } from '../admin-cat.constants';
 import {
   ACTIVITY_LEVEL_NAMES,
   COMPATIBILITY_LABELS,
   GENDER_LABELS,
-} from '../../../shared/cats/cat.constants';
-import { ActivityLevel, CatGender, Compatibility } from '../../../shared/cats/cat.models';
+} from '../../../../shared/cats/cat.constants';
+import { ActivityLevel, CatGender, Compatibility } from '../../../../shared/cats/cat.models';
 import {
   AdoptionGroupMate,
   CatFieldError,
@@ -33,9 +33,9 @@ import {
   CatStatus,
   Characteristic,
   UpdateCatRequest,
-} from '../cats/cat.models';
-import { personName, requiredText } from '../../../shared/forms/validators';
-import { ADMIN_TEXT } from '../shared/admin-text';
+} from '../admin-cat.models';
+import { personName, requiredText } from '../../../../shared/forms/validators';
+import { ADMIN_TEXT } from '../../shared/admin-text.constants';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const NAME_MAX_LENGTH = 100;

@@ -4,7 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { AuthUser } from '../../../core/auth/auth.models';
 import { initials } from '../../../core/auth/auth.utils';
 import { AuthService } from '../../../core/auth/auth.service';
-import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
+import { bindAdminPageLabel } from '../admin-page-label.service';
 import { AdminLayout } from './admin-layout';
 
 describe('initials', () => {
