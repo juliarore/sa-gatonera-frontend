@@ -5,11 +5,12 @@ import { Profile as ProfileData } from '../../../core/auth/auth.models';
 import { Profile } from './profile';
 import { PROFILE_TEXT } from './profile.constants';
 import { ProfileService } from './profile.service';
+import { EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 const DATA: ProfileData = {
   id: '1',
-  name: 'Anna Puig',
-  email: 'anna@example.com',
+  name: EXAMPLE_USER.name,
+  email: EXAMPLE_USER.email,
   role: 'cat_manager',
   lastLoginAt: '2026-03-04T10:15:00.000Z',
 };
@@ -41,8 +42,8 @@ describe('Profile (read)', () => {
       row.querySelector('dd')!.textContent!.trim(),
     ]);
     expect(rows).toEqual([
-      ['Nom', 'Anna Puig'],
-      ['Correu electrònic', 'anna@example.com'],
+      ['Nom', EXAMPLE_USER.name],
+      ['Correu electrònic', EXAMPLE_USER.email],
       ['Rol', 'Gestor de gats'],
     ]);
   });

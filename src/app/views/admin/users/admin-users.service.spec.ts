@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../../../environments/environment';
 import { AdminUsersService } from './admin-users.service';
+import { EDITED_EXAMPLE_NAME, EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 describe('AdminUsersService', () => {
   const url = `${environment.apiUrl}/admin/users`;
@@ -24,12 +25,24 @@ describe('AdminUsersService', () => {
     ['getById', () => service.getById('2'), 'GET', `${url}/2`, null],
     [
       'create',
-      () => service.create({ name: 'A', email: 'a@b.cat', role: 'admin', password: '1234567890' }),
+      () =>
+        service.create({
+          name: EXAMPLE_USER.name,
+          email: EXAMPLE_USER.email,
+          role: 'admin',
+          password: '1234567890',
+        }),
       'POST',
       url,
-      { name: 'A', email: 'a@b.cat', role: 'admin', password: '1234567890' },
+      { name: EXAMPLE_USER.name, email: EXAMPLE_USER.email, role: 'admin', password: '1234567890' },
     ],
-    ['update', () => service.update('2', { name: 'B' }), 'PATCH', `${url}/2`, { name: 'B' }],
+    [
+      'update',
+      () => service.update('2', { name: EDITED_EXAMPLE_NAME }),
+      'PATCH',
+      `${url}/2`,
+      { name: EDITED_EXAMPLE_NAME },
+    ],
     [
       'setStatus',
       () => service.setStatus('2', false),

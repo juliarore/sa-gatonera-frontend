@@ -5,11 +5,12 @@ import { provideRouter } from '@angular/router';
 import { sessionExpiredInterceptor } from '../../../core/auth/auth.interceptors';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProfileService } from './profile.service';
+import { EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 const PROFILE = {
   id: '1',
-  name: 'Anna Puig',
-  email: 'anna@example.com',
+  name: EXAMPLE_USER.name,
+  email: EXAMPLE_USER.email,
   role: 'admin' as const,
   lastLoginAt: null,
 };
@@ -49,13 +50,13 @@ describe('ProfileService', () => {
     auth.login({ email: PROFILE.email, password: 'x' }).subscribe();
     http.expectOne(url('/api/auth/login')).flush({ ...PROFILE, name: 'Old' });
 
-    service.updateName('Anna Puig').subscribe();
+    service.updateName(EXAMPLE_USER.name).subscribe();
     const request = http.expectOne(url('/api/auth/me/name'));
     expect(request.request.method).toBe('PATCH');
-    expect(request.request.body).toEqual({ name: 'Anna Puig' });
+    expect(request.request.body).toEqual({ name: EXAMPLE_USER.name });
     request.flush(PROFILE);
 
-    expect(auth.user()?.name).toBe('Anna Puig');
+    expect(auth.user()?.name).toBe(EXAMPLE_USER.name);
   });
 
   it('sends both passwords to the password endpoint', () => {
@@ -87,7 +88,7 @@ describe('ProfileService', () => {
 
   it('expires the session on a 401 from the profile endpoints', () => {
     const expire = vi.spyOn(auth, 'expireSession').mockImplementation(() => undefined);
-    service.updateName('Anna').subscribe({ error: () => undefined });
+    service.updateName(EXAMPLE_USER.firstName).subscribe({ error: () => undefined });
     http
       .expectOne(url('/api/auth/me/name'))
       .flush(null, { status: 401, statusText: 'Unauthorized' });

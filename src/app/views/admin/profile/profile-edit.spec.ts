@@ -6,11 +6,12 @@ import { Profile as ProfileData } from '../../../core/auth/auth.models';
 import { ProfileEdit } from './profile-edit';
 import { PROFILE_SERVER_ERRORS, PROFILE_TEXT } from './profile.constants';
 import { ProfileService } from './profile.service';
+import { EDITED_EXAMPLE_NAME, EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 const DATA: ProfileData = {
   id: '1',
-  name: 'Anna Puig',
-  email: 'anna@example.com',
+  name: EXAMPLE_USER.name,
+  email: EXAMPLE_USER.email,
   role: 'cat_manager',
   lastLoginAt: null,
 };
@@ -78,7 +79,7 @@ describe('ProfileEdit', () => {
     ]);
     expect(root.querySelector('.actions a')).toBeNull();
     expect(root.querySelector('h1')!.textContent).toContain(PROFILE_TEXT.editTitle);
-    expect(input('name').value).toBe('Anna Puig');
+    expect(input('name').value).toBe(EXAMPLE_USER.name);
   });
 
   it('always shows the three password fields and no help texts', async () => {
@@ -120,9 +121,9 @@ describe('ProfileEdit', () => {
   describe('saving', () => {
     it('only the name: trims it and does not touch the password', async () => {
       await render();
-      type('name', '  Anna Pujol ');
+      type('name', `  ${EDITED_EXAMPLE_NAME} `);
       await submit();
-      expect(service.updateName).toHaveBeenCalledWith('Anna Pujol');
+      expect(service.updateName).toHaveBeenCalledWith(EDITED_EXAMPLE_NAME);
       expect(service.changePassword).not.toHaveBeenCalled();
       saved();
     });
@@ -150,7 +151,7 @@ describe('ProfileEdit', () => {
         calls.push('name');
         return of({ ...DATA, name });
       });
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       fillPasswords('old-password-1', 'new-password-1');
       await submit();
       expect(calls).toEqual(['password', 'name']);
@@ -169,7 +170,7 @@ describe('ProfileEdit', () => {
 
     it('a name identical after trimming counts as no change', async () => {
       await render();
-      type('name', ' Anna Puig  ');
+      type('name', ` ${EXAMPLE_USER.name}  `);
       await submit();
       expect(service.updateName).not.toHaveBeenCalled();
       expect(navigate).toHaveBeenCalledWith(['/admin/profile']);
@@ -178,7 +179,7 @@ describe('ProfileEdit', () => {
     it('wrong current password: shows it next to the field, focuses it and saves nothing else', async () => {
       await render();
       service.changePassword.mockReturnValue(httpError(400, 'INVALID_CURRENT_PASSWORD'));
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       fillPasswords('wrong-password', 'new-password-1');
       await submit();
       expect(service.updateName).not.toHaveBeenCalled();
@@ -186,13 +187,13 @@ describe('ProfileEdit', () => {
       expect(input('currentPassword').getAttribute('aria-invalid')).toBe('true');
       expect(errorOf('currentPassword').textContent).toContain('no és correcta');
       expect(document.activeElement).toBe(input('currentPassword'));
-      expect(input('name').value).toBe('Anna Pujol');
+      expect(input('name').value).toBe(EDITED_EXAMPLE_NAME);
     });
 
     it('name fails after the password changed: tells so, clears the password fields and stays', async () => {
       await render();
       service.updateName.mockReturnValue(httpError(500));
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       fillPasswords('old-password-1', 'new-password-1');
       await submit();
       const alert = root.querySelector<HTMLElement>('[role="alert"]')!;
@@ -213,7 +214,7 @@ describe('ProfileEdit', () => {
     it('name failure without password change does not mention the password', async () => {
       await render();
       service.updateName.mockReturnValue(httpError(400));
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       await submit();
       const alert = root.querySelector('[role="alert"]')!;
       expect(alert.textContent).toContain(PROFILE_SERVER_ERRORS.badRequest);
@@ -223,7 +224,7 @@ describe('ProfileEdit', () => {
     it('rate limit on the password shows an alert and saves nothing else', async () => {
       await render();
       service.changePassword.mockReturnValue(httpError(429));
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       fillPasswords('old-password-1', 'new-password-1');
       await submit();
       expect(root.querySelector('[role="alert"]')!.textContent).toContain(
@@ -235,7 +236,7 @@ describe('ProfileEdit', () => {
     it('marks the button busy and ignores a second submit while sending', async () => {
       await render();
       service.updateName.mockReturnValue(new Subject());
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       await submit();
       await submit();
       const button = root.querySelector('button[type="submit"]')!;
@@ -261,7 +262,7 @@ describe('ProfileEdit', () => {
 
     it('does not validate the password while the card is closed', async () => {
       await render();
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       await submit();
       expect(root.querySelector('.form-row__message')).toBeNull();
     });
@@ -283,7 +284,7 @@ describe('ProfileEdit', () => {
 
     it('only the current password filled does not save a changed name either', async () => {
       await render();
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       type('currentPassword', 'autofilled-password');
       await submit();
       expect(service.updateName).not.toHaveBeenCalled();
@@ -332,7 +333,7 @@ describe('ProfileEdit', () => {
       ],
     ])('rejects a new password that is %s', async (_l, current, next, confirm, message) => {
       await render();
-      type('name', 'Anna Pujol');
+      type('name', EDITED_EXAMPLE_NAME);
       fillPasswords(current, next, confirm);
       await submit();
       expect(service.changePassword).not.toHaveBeenCalled();

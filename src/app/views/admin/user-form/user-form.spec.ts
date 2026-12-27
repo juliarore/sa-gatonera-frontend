@@ -7,6 +7,13 @@ import { of } from 'rxjs';
 import { httpError, OTHER, usersServiceStub } from '../users/users.testing';
 import { GENERATED_PASSWORD_LENGTH } from '../users/generate-password.utils';
 import { UserForm } from './user-form';
+import {
+  FREE_EXAMPLE_EMAIL,
+  NEW_EXAMPLE_USER,
+  RENAMED_EXAMPLE_NAME,
+  SECOND_EXAMPLE_USER,
+  TAKEN_EXAMPLE_EMAIL,
+} from '../../../testing/example-users.testing';
 
 describe('UserForm', () => {
   async function render(
@@ -44,8 +51,8 @@ describe('UserForm', () => {
     };
     const errorOf = (name: string) => root.querySelector(`#user-${name}-error`)!;
     const fillNew = () => {
-      set('name', ' Carla ');
-      set('email', 'Carla@B.cat');
+      set('name', ` ${NEW_EXAMPLE_USER.name} `);
+      set('email', NEW_EXAMPLE_USER.typedEmail);
       set('role', 'request_manager');
       set('password', '1234567890');
     };
@@ -111,8 +118,8 @@ describe('UserForm', () => {
     fillNew();
     await submit();
     expect(service.create).toHaveBeenCalledWith({
-      name: 'Carla',
-      email: 'carla@b.cat',
+      name: NEW_EXAMPLE_USER.name,
+      email: NEW_EXAMPLE_USER.email,
       role: 'request_manager',
       password: '1234567890',
     });
@@ -129,11 +136,11 @@ describe('UserForm', () => {
     await submit();
     expect(errorOf('email').textContent).toContain('Ja hi ha un usuari amb aquest correu.');
     expect(document.activeElement).toBe(field('email'));
-    set('email', 'free@b.cat');
+    set('email', FREE_EXAMPLE_EMAIL);
     await submit();
     expect(errorOf('email')).toBeNull();
     expect(service.create).toHaveBeenLastCalledWith(
-      expect.objectContaining({ email: 'free@b.cat' }),
+      expect.objectContaining({ email: FREE_EXAMPLE_EMAIL }),
     );
     expect(navigate).toHaveBeenCalledWith(['/admin/users', '9'], { state: { created: true } });
   });
@@ -144,14 +151,14 @@ describe('UserForm', () => {
       OTHER,
       (stub) => stub.update.mockImplementationOnce(() => httpError(409, 'EMAIL_TAKEN')),
     );
-    set('email', 'taken@b.cat');
+    set('email', TAKEN_EXAMPLE_EMAIL);
     await submit();
     expect(errorOf('email').textContent).toContain('Ja hi ha un usuari amb aquest correu.');
     expect(document.activeElement).toBe(field('email'));
-    set('email', 'free@b.cat');
+    set('email', FREE_EXAMPLE_EMAIL);
     await submit();
     expect(errorOf('email')).toBeNull();
-    expect(service.update).toHaveBeenLastCalledWith('2', { email: 'free@b.cat' });
+    expect(service.update).toHaveBeenLastCalledWith('2', { email: FREE_EXAMPLE_EMAIL });
     expect(navigate).toHaveBeenCalledWith(['/admin/users', '2'], { state: { saved: true } });
   });
 
@@ -182,9 +189,9 @@ describe('UserForm', () => {
 
   it('sends only the changed fields', async () => {
     const { service, navigate, set, submit } = await render('/admin/users/2/edit');
-    set('name', 'Berta Nova');
+    set('name', RENAMED_EXAMPLE_NAME);
     await submit();
-    expect(service.update).toHaveBeenCalledWith('2', { name: 'Berta Nova' });
+    expect(service.update).toHaveBeenCalledWith('2', { name: RENAMED_EXAMPLE_NAME });
     expect(navigate).toHaveBeenCalledWith(['/admin/users', '2'], { state: { saved: true } });
   });
 
@@ -209,7 +216,7 @@ describe('UserForm', () => {
 
   it('shows only name, email, role and password, without status or last login', async () => {
     const { root, cards, buttons } = await render('/admin/users/2/edit');
-    expect(root.querySelector('h1')!.textContent).toBe('Editar Berta Soler');
+    expect(root.querySelector('h1')!.textContent).toBe(`Editar ${SECOND_EXAMPLE_USER.name}`);
     expect(cards()).toEqual(['Dades', 'Contrasenya']);
     const labels = root.querySelectorAll('.form-row__label');
     expect(Array.from(labels, (label) => label.textContent!.trim())).toEqual([
@@ -287,7 +294,7 @@ describe('UserForm', () => {
     const { service, set, submit, errorOf } = await render('/admin/users/2/edit', OTHER, (stub) =>
       stub.update.mockImplementation(() => httpError(409, 'EMAIL_TAKEN')),
     );
-    set('email', 'taken@b.cat');
+    set('email', TAKEN_EXAMPLE_EMAIL);
     set('password', '1234567890');
     await submit();
     expect(errorOf('email').textContent).toContain('Ja hi ha un usuari');

@@ -6,12 +6,13 @@ import { initials } from '../../../core/auth/auth.utils';
 import { AuthService } from '../../../core/auth/auth.service';
 import { bindAdminPageLabel } from '../admin-page-label.service';
 import { AdminLayout } from './admin-layout';
+import { EXAMPLE_USER, SECOND_EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 describe('initials', () => {
   it.each([
-    ['Anna Puig', 'AP'],
-    ['  anna   maria  puig ', 'AP'],
-    ['Anna', 'A'],
+    [EXAMPLE_USER.name, 'JR'],
+    ['  julia   maria  romero ', 'JR'],
+    [EXAMPLE_USER.firstName, 'J'],
     ['', ''],
   ])('%j -> %j', (name, expected) => expect(initials(name)).toBe(expected));
 });
@@ -20,8 +21,8 @@ describe('AdminLayout account block', () => {
   async function render() {
     const user = signal<AuthUser>({
       id: '1',
-      name: 'Anna Puig',
-      email: 'a@b.cat',
+      name: EXAMPLE_USER.name,
+      email: EXAMPLE_USER.email,
       role: 'content_manager',
     });
     TestBed.configureTestingModule({
@@ -45,8 +46,8 @@ describe('AdminLayout account block', () => {
     expect(identity.querySelector('a, button, [tabindex]')).toBeNull();
     expect(identity.closest('a, button')).toBeNull();
     expect(identity.querySelector('.menu__avatar')!.getAttribute('aria-hidden')).toBe('true');
-    expect(identity.querySelector('.menu__avatar')!.textContent).toBe('AP');
-    expect(identity.querySelector('.menu__name')!.textContent).toBe('Anna Puig');
+    expect(identity.querySelector('.menu__avatar')!.textContent).toBe('JR');
+    expect(identity.querySelector('.menu__name')!.textContent).toBe(EXAMPLE_USER.name);
     expect(identity.querySelector('.menu__role')!.textContent).toBe('Gestor de continguts');
   });
 
@@ -75,10 +76,10 @@ describe('AdminLayout account block', () => {
 
   it('updates the displayed name and initials when the session user changes', async () => {
     const { fixture, root, user } = await render();
-    user.update((current) => ({ ...current, name: 'Berta Soler' }));
+    user.update((current) => ({ ...current, name: SECOND_EXAMPLE_USER.name }));
     await fixture.whenStable();
-    expect(root.querySelector('.menu__name')!.textContent).toBe('Berta Soler');
-    expect(root.querySelector('.menu__avatar')!.textContent).toBe('BS');
+    expect(root.querySelector('.menu__name')!.textContent).toBe(SECOND_EXAMPLE_USER.name);
+    expect(root.querySelector('.menu__avatar')!.textContent).toBe('JP');
   });
 });
 
@@ -89,7 +90,12 @@ describe('AdminLayout users link', () => {
     ['request_manager', false],
     ['content_manager', false],
   ] as const)('is in the account block only for admins: %s', async (role, visible) => {
-    const user = signal<AuthUser>({ id: '1', name: 'Anna', email: 'a@b.cat', role });
+    const user = signal<AuthUser>({
+      id: '1',
+      name: EXAMPLE_USER.name,
+      email: EXAMPLE_USER.email,
+      role,
+    });
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -115,12 +121,17 @@ describe('AdminLayout breadcrumb', () => {
   @Component({ template: '' })
   class NamedPage {
     constructor() {
-      bindAdminPageLabel(() => 'Berta Soler');
+      bindAdminPageLabel(() => SECOND_EXAMPLE_USER.name);
     }
   }
 
   it('names the record crumb and links it from its edit page', async () => {
-    const user = signal<AuthUser>({ id: '1', name: 'Anna', email: 'a@b.cat', role: 'admin' });
+    const user = signal<AuthUser>({
+      id: '1',
+      name: EXAMPLE_USER.name,
+      email: EXAMPLE_USER.email,
+      role: 'admin',
+    });
     TestBed.configureTestingModule({
       providers: [
         provideRouter([
@@ -150,7 +161,7 @@ describe('AdminLayout breadcrumb', () => {
     );
     expect(crumbs).toEqual([
       ['Tauler', '/admin'],
-      ['Berta Soler', '/admin/users/2'],
+      [SECOND_EXAMPLE_USER.name, '/admin/users/2'],
       ['Editar', null],
     ]);
   });

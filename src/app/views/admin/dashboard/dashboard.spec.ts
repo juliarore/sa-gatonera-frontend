@@ -10,6 +10,7 @@ import { AdminDashboardService } from './admin-dashboard.service';
 import { CAT_STATS, DASHBOARD_TEXT } from './dashboard.constants';
 import { AdminDashboard, DashboardCatCounts } from './dashboard.models';
 import { Dashboard } from './dashboard';
+import { EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 const COUNTS: DashboardCatCounts = {
   available: 4,
@@ -41,7 +42,7 @@ const UNLINKED_ROLES: UserRole[] = ['request_manager', 'content_manager'];
 
 describe('Dashboard', () => {
   async function render(role: UserRole) {
-    const user: AuthUser = { id: '1', name: 'Anna Puig', email: 'a@b.cat', role };
+    const user: AuthUser = { id: '1', name: EXAMPLE_USER.name, email: EXAMPLE_USER.email, role };
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -133,7 +134,12 @@ describe('Dashboard', () => {
           {
             provide: AuthService,
             useValue: {
-              user: signal({ id: '1', name: 'Anna', email: 'a@b.cat', role: 'admin' }).asReadonly(),
+              user: signal({
+                id: '1',
+                name: EXAMPLE_USER.name,
+                email: EXAMPLE_USER.email,
+                role: 'admin',
+              }).asReadonly(),
             },
           },
           {

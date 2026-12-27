@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { AdminUsersService } from '../users/admin-users.service';
 import { httpError, OTHER, stubDialog, usersServiceStub } from '../users/users.testing';
 import { UserDetail } from './user-detail';
+import { SECOND_EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 describe('UserDetail', () => {
   beforeAll(stubDialog);
@@ -132,8 +133,8 @@ describe('UserDetail', () => {
       row.querySelector('dd')!.textContent!.trim(),
     ]);
     expect(rows).toEqual([
-      ['Nom', 'Berta Soler'],
-      ['Correu electrònic', 'berta@b.cat'],
+      ['Nom', SECOND_EXAMPLE_USER.name],
+      ['Correu electrònic', SECOND_EXAMPLE_USER.email],
       ['Rol', 'Gestor de gats'],
       ['Estat', 'Actiu'],
       ['Últim accés', 'Mai'],

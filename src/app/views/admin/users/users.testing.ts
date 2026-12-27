@@ -3,13 +3,19 @@ import { signal } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { AuthUser } from '../../../core/auth/auth.models';
 import { AdminUser } from './admin-user.models';
+import { EXAMPLE_USER, SECOND_EXAMPLE_USER } from '../../../testing/example-users.testing';
 
-const ME: AuthUser = { id: 'me', name: 'Anna Puig', email: 'anna@b.cat', role: 'admin' };
+const ME: AuthUser = {
+  id: 'me',
+  name: EXAMPLE_USER.name,
+  email: EXAMPLE_USER.email,
+  role: 'admin',
+};
 
 export const OTHER: AdminUser = {
   id: '2',
-  name: 'Berta Soler',
-  email: 'berta@b.cat',
+  name: SECOND_EXAMPLE_USER.name,
+  email: SECOND_EXAMPLE_USER.email,
   role: 'cat_manager',
   isActive: true,
   lastLoginAt: null,
