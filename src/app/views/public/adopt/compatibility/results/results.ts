@@ -33,7 +33,7 @@ import {
 import { Answers, hasScoringPreferences, toRecommendationRequest } from '../recommendation-request';
 import { rotateCards, toCatalogCards, toRecommendationCards } from './result-cards';
 import { ScoreBar } from './score-bar';
-import { RETRY_LABEL } from '../../../../../shared/text/retry-label';
+import { RETRY_LABEL } from '../../../../../shared/text/ui-text';
 
 const TAG_ROWS = 2;
 const POSITIONS = ['center', 'left', 'right'] as const;

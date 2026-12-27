@@ -33,7 +33,7 @@ import {
 import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { ADMIN_PROFILE_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { errorCode, httpStatus } from '../shared/http-status';
+import { errorCode, httpStatus } from '../shared/http';
 import {
   NAME_FORM_ERRORS,
   PASSWORD_FIELD_SERVER_ERRORS,

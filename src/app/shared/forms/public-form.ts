@@ -1,7 +1,7 @@
 import { afterNextRender, Injector, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroup } from '@angular/forms';
-import { NEW_TAB_NOTICE } from '../navigation/new-tab';
+import { NEW_TAB_NOTICE } from '../text/ui-text';
 
 export type FieldErrorMessages = Record<string, Record<string, string>>;
 
@@ -41,11 +41,7 @@ export const PERSON_FIELD_ERRORS = {
 
 export const MESSAGE_MAX_LENGTH_ERROR = 'El missatge no pot tenir més de 2.000 caràcters.';
 
-export function fieldError(
-  messages: FieldErrorMessages,
-  name: string,
-  control: AbstractControl,
-): string {
+function fieldError(messages: FieldErrorMessages, name: string, control: AbstractControl): string {
   const fieldMessages = messages[name] ?? {};
   const key = Object.keys(control.errors ?? {}).find((error) => fieldMessages[error]);
   return key ? fieldMessages[key] : (fieldMessages['required'] ?? '');

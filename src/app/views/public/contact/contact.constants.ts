@@ -4,7 +4,7 @@ import {
   PERSON_FIELD_ERRORS,
   PUBLIC_FORM_TEXT,
 } from '../../../shared/forms/public-form';
-import { NEW_TAB_NOTICE } from '../../../shared/navigation/new-tab';
+import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text';
 
 export const CONTACT_PAGE_TEXT = {
   title: 'Contacta amb nosaltres',

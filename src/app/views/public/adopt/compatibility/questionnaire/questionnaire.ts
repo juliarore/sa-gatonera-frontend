@@ -22,7 +22,7 @@ import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { CompatibilityResultsService } from '../compatibility-results.service';
 import { ANY, Answers, EMPTY_ANSWERS } from '../recommendation-request';
 import { Option, QUESTIONS } from './questions';
-import { RETRY_LABEL } from '../../../../../shared/text/retry-label';
+import { RETRY_LABEL } from '../../../../../shared/text/ui-text';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
   { label: 'Inici', link: HOME_PATH },

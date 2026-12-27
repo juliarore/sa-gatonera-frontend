@@ -1,4 +1,4 @@
-import { errorCode } from '../../shared/http-status';
+import { errorCode } from '../../shared/http';
 import { USER_SERVER_ERRORS } from '../user.constants';
 
 export function userServerError(error: unknown): { message: string; field?: 'email' } | null {

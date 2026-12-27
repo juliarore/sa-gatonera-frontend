@@ -30,7 +30,7 @@ import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label'
 import { maxTrimmedLength } from '../../../shared/forms/validators';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { focusHeading } from '../../../shared/navigation/focus-heading';
-import { httpStatus } from '../shared/http-status';
+import { httpStatus } from '../shared/http';
 import {
   DELETE_REQUEST_TEXT,
   INTERNAL_NOTES_MAX_LENGTH,

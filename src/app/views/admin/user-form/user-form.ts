@@ -33,7 +33,7 @@ import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label'
 import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { httpStatus } from '../shared/http-status';
+import { httpStatus } from '../shared/http';
 import { AdminUsersService } from '../users/admin-users.service';
 import { userServerError } from '../users/utils/user-errors';
 import { generatePassword } from '../users/utils/generate-password';

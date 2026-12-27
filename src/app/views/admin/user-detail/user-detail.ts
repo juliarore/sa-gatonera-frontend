@@ -18,7 +18,7 @@ import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label'
 import { focusHeading } from '../../../shared/navigation/focus-heading';
 import { ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { httpStatus } from '../shared/http-status';
+import { httpStatus } from '../shared/http';
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
 import { AdminUsersService } from '../users/admin-users.service';
 import { UserActionDialog } from '../user-action-dialog/user-action-dialog';

@@ -4,7 +4,7 @@ import { of, throwError } from 'rxjs';
 import { AuthUser } from '../../../core/auth/auth.models';
 import { AdminUser } from './user.models';
 
-export const ME: AuthUser = { id: 'me', name: 'Anna Puig', email: 'anna@b.cat', role: 'admin' };
+const ME: AuthUser = { id: 'me', name: 'Anna Puig', email: 'anna@b.cat', role: 'admin' };
 
 export const OTHER: AdminUser = {
   id: '2',

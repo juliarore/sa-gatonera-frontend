@@ -88,7 +88,7 @@ export class FadeInObserver implements OnDestroy {
 }
 
 @Injectable({ providedIn: 'root' })
-export class FadeInOrder {
+class FadeInOrder {
   private count = 0;
 
   next(): number {

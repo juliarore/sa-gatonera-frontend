@@ -1,4 +1,4 @@
-import { RETRY_LABEL } from '../../../shared/text/retry-label';
+import { RETRY_LABEL } from '../../../shared/text/ui-text';
 
 export const ADMIN_TEXT = {
   yes: 'Sí',

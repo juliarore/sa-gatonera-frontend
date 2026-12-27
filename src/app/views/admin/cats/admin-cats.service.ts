@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { toDisplayDate } from '../../../shared/cats/date';
-import { toHttpParams } from '../shared/admin-http';
+import { toHttpParams } from '../shared/http';
 import {
   AdminCatDetail,
   AdminCatsPage,

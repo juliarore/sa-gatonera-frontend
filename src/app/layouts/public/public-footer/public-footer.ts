@@ -10,7 +10,7 @@ import {
   PRIVACY_POLICY_PATH,
 } from '../../../shared/navigation/routes';
 import { FOOTER_LOGO } from '../../../shared/navigation/logo';
-import { NEW_TAB_NOTICE } from '../../../shared/navigation/new-tab';
+import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text';
 import { SOCIAL_LINKS } from '../../../shared/navigation/social-links';
 import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu';
 

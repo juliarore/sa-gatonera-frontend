@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { toDisplayDateTime } from '../../../shared/cats/date';
-import { toHttpParams } from './admin-http';
+import { toHttpParams } from './http';
 import { AdminPage } from './admin-list';
 
 interface Dated {

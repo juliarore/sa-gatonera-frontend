@@ -53,7 +53,7 @@ import { CatGallery } from '../cat-gallery/cat-gallery';
 import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import { StatusNotice, StatusNoticeMessage } from '../status-notice/status-notice';
 import { ADMIN_TEXT } from '../shared/admin-text';
-import { httpStatus } from '../shared/http-status';
+import { httpStatus } from '../shared/http';
 import { bindAdminPageLabel } from '../../../shared/navigation/admin-page-label';
 import { BemModifierPipe } from '../shared/bem-modifier.pipe';
 

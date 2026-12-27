@@ -1,5 +1,4 @@
 import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options';
-import { MenuLink } from '../../../shared/navigation/menu-link';
 import {
   ABOUT_PATH,
   ADOPTION_CONDITIONS_PATH,
@@ -11,6 +10,12 @@ import {
   HOME_PATH,
   NEWS_PATH,
 } from '../../../shared/navigation/routes';
+
+interface MenuLink {
+  label: string;
+  path: string;
+  fragment?: string;
+}
 
 interface MenuSingleItem extends MenuLink {
   kind: 'link';

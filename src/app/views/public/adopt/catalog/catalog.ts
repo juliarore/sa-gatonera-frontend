@@ -49,7 +49,7 @@ import { focusHeading } from '../../../../shared/navigation/focus-heading';
 import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
-import { RETRY_LABEL } from '../../../../shared/text/retry-label';
+import { RETRY_LABEL } from '../../../../shared/text/ui-text';
 
 interface CatalogQuery {
   page: number;

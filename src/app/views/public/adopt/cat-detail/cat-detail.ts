@@ -45,7 +45,7 @@ import { setPageSeo } from '../../../../shared/seo/page-seo';
 import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
-import { RETRY_LABEL } from '../../../../shared/text/retry-label';
+import { RETRY_LABEL } from '../../../../shared/text/ui-text';
 
 type CatResult = PublicCatDetail | 'not-found' | 'error';
 
