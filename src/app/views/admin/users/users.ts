@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
+  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -18,6 +19,8 @@ import { headingFocus } from '../../../core/focus-heading';
 import { ADMIN_PROFILE_PATH, ADMIN_USERS_PATH } from '../../../shared/navigation/routes';
 import { ADMIN_LIST_TEXT, deleteNotice } from '../shared/admin-list.utils';
 import { ADMIN_TEXT } from '../shared/admin-text.constants';
+import { ariaSort, nextSort, SortDirection } from '../shared/list-sort';
+import { AriaSort, SortHeader } from '../shared/sort-header';
 import { StatusNotice, StatusNoticeMessage } from '../shared/status-notice/status-notice';
 import { AdminUsersService } from './admin-users.service';
 import { UserActionDialog } from './user-action-dialog/user-action-dialog';
@@ -31,8 +34,24 @@ import {
 } from './admin-user.constants';
 import { AdminUser, UserAction } from './admin-user.models';
 
+type UsersSortColumn = 'name' | 'email' | 'role' | 'status';
+
+interface UsersSort {
+  sort: UsersSortColumn | 'default';
+  dir: SortDirection;
+}
+
+const SORT_COLUMNS: readonly UsersSortColumn[] = ['name', 'email', 'role', 'status'];
+const DEFAULT_SORT: UsersSort = { sort: 'default', dir: 'asc' };
+const SORT_TEXT: Record<UsersSortColumn, (user: AdminUser) => string> = {
+  name: (user) => user.name,
+  email: (user) => user.email,
+  role: (user) => ROLE_LABELS[user.role],
+  status: (user) => userStatus(user.isActive).label,
+};
+
 @Component({
-  imports: [RouterLink, StatusNotice, UserActionDialog],
+  imports: [RouterLink, SortHeader, StatusNotice, UserActionDialog],
   selector: 'app-users',
   templateUrl: './users.html',
   styleUrl: './users.scss',
@@ -63,7 +82,22 @@ export class Users {
   protected readonly editLabel = (name: string) => `${ADMIN_TEXT.edit} ${name}`;
   protected readonly actionLabels = USER_ACTION_LABELS;
 
+  protected readonly sortColumns = SORT_COLUMNS;
+
   protected readonly users = signal<AdminUser[] | null>(null);
+  private readonly sorting = signal(DEFAULT_SORT);
+  protected readonly sortedUsers = computed(() => {
+    const users = this.users() ?? [];
+    const { sort, dir } = this.sorting();
+    if (sort === 'default') {
+      return users;
+    }
+    const text = SORT_TEXT[sort];
+    const factor = dir === 'asc' ? 1 : -1;
+    return [...users].sort(
+      (a, b) => factor * text(a).localeCompare(text(b), 'ca', { sensitivity: 'base' }),
+    );
+  });
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
   protected readonly notice = signal<StatusNoticeMessage | null>(null);
@@ -78,6 +112,14 @@ export class Users {
       }
       this.load();
     }
+  }
+
+  protected sortBy(sort: UsersSortColumn): void {
+    this.sorting.set(nextSort(this.sorting(), sort, DEFAULT_SORT));
+  }
+
+  protected ariaSort(sort: UsersSortColumn): AriaSort {
+    return ariaSort(this.sorting(), sort);
   }
 
   protected load(): void {

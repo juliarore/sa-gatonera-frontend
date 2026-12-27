@@ -370,6 +370,10 @@
       padding-inline: var(--space-3);
     }
 
+    tr > :first-child {
+      padding-left: var(--space-6);
+    }
+
     &__link {
       @include underline-on-hover-link;
     }

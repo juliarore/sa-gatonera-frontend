@@ -43,16 +43,20 @@
           </caption>
           <thead>
             <tr>
-              <th scope="col">{{ labels.name }}</th>
-              <th scope="col">{{ labels.email }}</th>
-              <th scope="col">{{ labels.role }}</th>
-              <th scope="col">{{ labels.status }}</th>
+              @for (column of sortColumns; track column) {
+                <th
+                  appSortHeader
+                  [label]="labels[column]"
+                  [ariaSort]="ariaSort(column)"
+                  (sorted)="sortBy(column)"
+                ></th>
+              }
               <th scope="col">{{ labels.lastLogin }}</th>
               <th scope="col">{{ listText.actions }}</th>
             </tr>
           </thead>
           <tbody>
-            @for (user of items; track user.id) {
+            @for (user of sortedUsers(); track user.id) {
               @let state = status(user.isActive);
               <tr>
                 <th scope="row">

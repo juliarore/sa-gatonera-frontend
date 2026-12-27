@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, Subject } from 'rxjs';
+import { UserRole } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
+import { AdminUser } from './admin-user.models';
 import { AdminUsersService } from './admin-users.service';
 import { Users } from './users';
 import { authStub, httpError, OTHER, SELF, stubDialog, usersServiceStub } from './users.testing';
@@ -55,7 +57,7 @@ describe('Users list', () => {
     const { root } = await render();
     const headers = Array.from(root.querySelectorAll('thead th')).map((th) => [
       th.getAttribute('scope'),
-      th.textContent,
+      th.textContent!.trim(),
     ]);
     expect(headers).toEqual(
       ['Nom', 'Correu electrònic', 'Rol', 'Estat', 'Últim accés', 'Accions'].map((label) => [
@@ -143,5 +145,95 @@ describe('Users list', () => {
     const { root } = await render(() => of([{ ...SELF, id: 'ME' }]));
     const links = Array.from(root.querySelectorAll('tbody a'), (link) => link.getAttribute('href'));
     expect(links).toEqual(['/admin/profile', '/admin/profile/edit']);
+  });
+
+  describe('sorting', () => {
+    const user = (
+      id: string,
+      name: string,
+      email: string,
+      role: UserRole,
+      isActive: boolean,
+    ): AdminUser => ({ ...OTHER, id, name, email, role, isActive });
+
+    const unsorted = [
+      user('1', 'Èric', 'dos@example.org', 'request_manager', true),
+      user('2', 'berta', 'Carla@example.org', 'admin', false),
+      user('3', 'Àngels', 'èlia@example.org', 'cat_manager', true),
+      user('4', 'Carles', 'berta@example.org', 'content_manager', false),
+    ];
+    const DEFAULT_ORDER = ['1', '2', '3', '4'];
+    const HEADERS = { name: 0, email: 1, role: 2, status: 3 };
+
+    const order = (root: HTMLElement) =>
+      rows(root).map((row) =>
+        row.querySelector('.user__link')!.getAttribute('href')!.split('/').at(-1),
+      );
+    const ariaSorts = (root: HTMLElement) =>
+      Array.from(root.querySelectorAll('thead th'), (th) => th.getAttribute('aria-sort'));
+    const button = (root: HTMLElement, column: number) =>
+      root.querySelectorAll('thead th')[column].querySelector('button')!;
+
+    async function renderUnsorted() {
+      const rendered = await render(() => of(unsorted));
+      const sort = async (column: number) => {
+        button(rendered.root, column).click();
+        await rendered.fixture.whenStable();
+      };
+      return { ...rendered, sort };
+    }
+
+    it('keeps the received order until a header is used', async () => {
+      const { root } = await renderUnsorted();
+      expect(order(root)).toEqual(DEFAULT_ORDER);
+      expect(ariaSorts(root)).toEqual(['none', 'none', 'none', 'none', null, null]);
+      expect(root.querySelectorAll('thead .fa-sort')).toHaveLength(4);
+    });
+
+    it.each([
+      ['name', HEADERS.name, ['3', '2', '4', '1'], ['1', '4', '2', '3']],
+      ['email', HEADERS.email, ['4', '2', '1', '3'], ['3', '1', '2', '4']],
+      ['role', HEADERS.role, ['2', '4', '3', '1'], ['1', '3', '4', '2']],
+      ['status', HEADERS.status, ['1', '3', '2', '4'], ['2', '4', '1', '3']],
+    ])('sorts by %s both ways and then restores the order', async (_, column, asc, desc) => {
+      const { root, sort } = await renderUnsorted();
+      const expectState = (ids: string[], value: string, icon: string) => {
+        expect(order(root)).toEqual(ids);
+        const expected: (string | null)[] = ['none', 'none', 'none', 'none', null, null];
+        expected[column] = value;
+        expect(ariaSorts(root)).toEqual(expected);
+        expect(button(root, column).querySelector('i')!.classList).toContain(icon);
+      };
+      await sort(column);
+      expectState(asc, 'ascending', 'fa-sort-up');
+      await sort(column);
+      expectState(desc, 'descending', 'fa-sort-down');
+      await sort(column);
+      expectState(DEFAULT_ORDER, 'none', 'fa-sort');
+    });
+
+    it('starts ascending when another column is chosen', async () => {
+      const { root, sort } = await renderUnsorted();
+      await sort(HEADERS.name);
+      await sort(HEADERS.name);
+      await sort(HEADERS.email);
+      expect(order(root)).toEqual(['4', '2', '1', '3']);
+      expect(ariaSorts(root)).toEqual(['none', 'ascending', 'none', 'none', null, null]);
+    });
+
+    it('only reorders the rows, leaving headers, cells and count as they were', async () => {
+      const { root, sort, service } = await renderUnsorted();
+      const headers = () =>
+        Array.from(root.querySelectorAll('thead th'), (th) => th.textContent!.trim());
+      const cells = () => rows(root).map((row) => row.innerHTML.replace(/<!--.*?-->/g, ''));
+      const before = { headers: headers(), cells: cells() };
+      await sort(HEADERS.name);
+      expect(headers()).toEqual(before.headers);
+      expect(cells().sort()).toEqual([...before.cells].sort());
+      expect(root.querySelector('.card__meta')!.textContent!.trim()).toBe('4 registres');
+      expect(root.querySelectorAll('thead button')).toHaveLength(4);
+      expect(service.list).toHaveBeenCalledTimes(1);
+      expect(unsorted.map(({ id }) => id)).toEqual(DEFAULT_ORDER);
+    });
   });
 });
