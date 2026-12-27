@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-10);
-  padding: var(--space-10) var(--public-inline) calc(var(--space-10) + var(--cat-height) / 2);
+  padding: var(--space-10) var(--public-inline, 0) calc(var(--space-10) + var(--cat-height) / 2);
   text-align: center;
 
   @include bp.desktop {

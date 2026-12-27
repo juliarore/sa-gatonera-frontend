@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { ownAccountGuard, roleGuard } from './core/auth/auth.guards';
-import { ADMIN_PROFILE_PATH } from './shared/navigation/routes';
+import { ADMIN_PROFILE_PATH, PAGE_LABELS } from './shared/navigation/routes';
 import { ADMIN_LABELS } from './layouts/admin/admin-menu.constants';
 import { pageTitle } from './shared/seo/page-title';
 
@@ -154,5 +154,10 @@ export const adminRoutes: Routes = [
     data: { breadcrumb: ADMIN_LABELS.news, roles: ADMIN_SECTION_ROLES.news },
     canActivate: [roleGuard],
     loadComponent: () => import('./views/admin/news/news').then((m) => m.AdminNews),
+  },
+  {
+    path: '**',
+    title: pageTitle(PAGE_LABELS.notFound),
+    loadComponent: () => import('./views/public/not-found/not-found').then((m) => m.NotFoundPage),
   },
 ];

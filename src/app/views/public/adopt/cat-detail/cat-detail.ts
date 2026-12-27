@@ -43,6 +43,7 @@ import {
 import { catOgImage } from '../../../../shared/seo/cat-og-image';
 import { catSeoDescription } from '../../../../shared/seo/cat-description';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
+import { NotFoundPage } from '../../not-found/not-found';
 import { AdoptionForm } from './adoption-form/adoption-form';
 import { CatGallery } from './cat-gallery/cat-gallery';
 import { PairedCat } from './paired-cat/paired-cat';
@@ -53,8 +54,8 @@ type CatFailure = 'not-found' | 'error';
 type CatResult = PublicCatDetail | CatFailure;
 
 const FAILURE_TITLES: Record<CatFailure, string> = {
-  'not-found': 'Gat no disponible',
-  error: 'Error en carregar el gat',
+  'not-found': pageTitle(PAGE_LABELS.notFound),
+  error: catPageTitle('Error en carregar el gat'),
 };
 
 const ADOPTION_COST_INFO =
@@ -70,7 +71,7 @@ function catPageTitle(prefix: string): string {
 }
 
 @Component({
-  imports: [AdoptionForm, Breadcrumb, CatGallery, PairedCat, RouterLink],
+  imports: [AdoptionForm, Breadcrumb, CatGallery, NotFoundPage, PairedCat, RouterLink],
   selector: 'app-cat-detail',
   templateUrl: './cat-detail.html',
   styleUrl: './cat-detail.scss',
@@ -91,7 +92,6 @@ export class CatDetail {
   private readonly destroyRef = inject(DestroyRef);
   private restored = false;
 
-  protected readonly catalogPath = CATALOG_PATH;
   protected readonly retryLabel = RETRY_LABEL;
   protected readonly resultsPath = FIND_COMPANION_RESULTS_PATH;
   protected readonly resultsState = FROM_RESULTS_STATE;
@@ -187,7 +187,7 @@ export class CatDetail {
     this.result.set(result);
 
     if (typeof result === 'string') {
-      this.title.setTitle(catPageTitle(FAILURE_TITLES[result]));
+      this.title.setTitle(FAILURE_TITLES[result]);
       this.meta.removeTag("name='description'");
     } else {
       this.title.setTitle(catPageTitle(result.name));
@@ -198,7 +198,11 @@ export class CatDetail {
 
     if (shouldFocusHeading) {
       afterNextRender(
-        () => this.document.querySelector<HTMLElement>(`#${MAIN_CONTENT_ID} h1`)?.focus(),
+        () => {
+          const heading = this.document.querySelector<HTMLElement>(`#${MAIN_CONTENT_ID} h1`);
+          heading?.setAttribute('tabindex', '-1');
+          heading?.focus();
+        },
         { injector: this.injector },
       );
     }

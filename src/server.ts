@@ -11,6 +11,24 @@ const angularAppEngine = new AngularAppEngine({
 });
 
 const BACKEND_PREFIXES = ['/api/', '/uploads/'];
+const ADMIN_PATHNAME = /^\/admin(\/|$)/;
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+};
+
+function withSecurityHeaders(response: Response, pathname: string): Response {
+  const headers = new Headers(response.headers);
+  Object.entries(SECURITY_HEADERS).forEach(([name, value]) => headers.set(name, value));
+  if (ADMIN_PATHNAME.test(pathname)) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  const { status, statusText } = response;
+  return new Response(response.body, { status, statusText, headers });
+}
 
 /**
  * Server-side rendering handler run by the Netlify Edge Function.
@@ -24,7 +42,7 @@ export async function netlifyAppEngineHandler(request: Request): Promise<Respons
   }
 
   const result = await angularAppEngine.handle(request, getContext());
-  return result || new Response('Not found', { status: 404 });
+  return withSecurityHeaders(result || new Response('Not found', { status: 404 }), pathname);
 }
 
 /**

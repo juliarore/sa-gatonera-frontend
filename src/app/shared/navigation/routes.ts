@@ -20,6 +20,7 @@ export const ADMIN_ADOPTION_REQUESTS_PATH = `${ADMIN_PATH}/adoption-requests`;
 export const ADMIN_CONTACT_REQUESTS_PATH = `${ADMIN_PATH}/contact-requests`;
 
 export const PAGE_LABELS = {
+  notFound: 'Pàgina no trobada',
   home: 'Inici',
   catalog: 'Gats en adopció',
   findCompanion: 'Troba el teu company de vida',

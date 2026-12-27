@@ -95,7 +95,7 @@ export const routes: Routes = [
       },
       {
         matcher: publicNotFoundMatcher,
-        title: pageTitle('Pàgina no trobada'),
+        title: pageTitle(PAGE_LABELS.notFound),
         loadComponent: () =>
           import('./views/public/not-found/not-found').then((m) => m.NotFoundPage),
       },

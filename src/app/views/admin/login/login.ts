@@ -26,6 +26,7 @@ import {
 import { ADMIN_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../shared/seo/page-seo';
+import { setAdminRobots } from '../../../shared/seo/admin-robots';
 import { httpStatus } from '../shared/http.utils';
 import {
   LOGIN_FORM_ERRORS,
@@ -79,6 +80,7 @@ export class Login {
 
   constructor() {
     setPageSeo(PAGE_SEO.login);
+    setAdminRobots();
   }
 
   protected submit(): void {

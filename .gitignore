@@ -41,3 +41,10 @@ AGENTS.md
 
 # Original images used to generate the optimized variants
 /image-originals/
+
+.env*
+uploads/
+*.sql
+*.dump
+*.bak
+backups/

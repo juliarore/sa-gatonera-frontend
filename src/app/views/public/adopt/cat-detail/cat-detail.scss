@@ -7,6 +7,12 @@
   display: block;
 }
 
+:host:has(> app-not-found-page) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .cat-detail {
   @include section.section;
 

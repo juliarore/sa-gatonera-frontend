@@ -15,6 +15,7 @@ import { CompactMenu } from '../../../shared/navigation/compact-menu.service';
 import { ADMIN_SECTION_ROLES, ROLE_LABELS } from '../../../core/auth/auth.constants';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
+import { setAdminRobots } from '../../../shared/seo/admin-robots';
 import { hasRole, initials } from '../../../core/auth/auth.utils';
 import { ADMIN_LOGIN_PATH, ADMIN_PATH } from '../../../shared/navigation/routes';
 import {
@@ -43,6 +44,7 @@ export class AdminLayout {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly menu = inject(CompactMenu);
+  protected readonly keepRobots = setAdminRobots();
   protected readonly user = this.auth.user;
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly initials = initials;

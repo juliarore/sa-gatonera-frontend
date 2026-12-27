@@ -1,15 +1,24 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Location } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, RESPONSE_INIT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Meta, Title } from '@angular/platform-browser';
 import { provideRouter, Router, RouterOutlet } from '@angular/router';
 import { PublicCatDetail } from '../../../../shared/cats/public-cats.service';
 import { FROM_RESULTS_STATE } from '../compatibility/results-navigation-state';
-import { CATALOG_PATH, FIND_COMPANION_RESULTS_PATH } from '../../../../shared/navigation/routes';
+import {
+  CATALOG_PATH,
+  FIND_COMPANION_RESULTS_PATH,
+  PAGE_LABELS,
+} from '../../../../shared/navigation/routes';
+import { pageTitle } from '../../../../shared/seo/page-title';
 import { CatDetail } from './cat-detail';
 
-@Component({ imports: [RouterOutlet], template: '<router-outlet />' })
+@Component({
+  imports: [RouterOutlet],
+  template: '<main id="main-content"><router-outlet /></main>',
+})
 class Root {}
 
 const detail = (slug: string, name: string, pairedCat: PublicCatDetail['pairedCat'] = null) =>
@@ -36,6 +45,7 @@ const detail = (slug: string, name: string, pairedCat: PublicCatDetail['pairedCa
 describe('CatDetail back to results', () => {
   let http: HttpTestingController;
   let router: Router;
+  let responseInit: ResponseInit;
 
   async function settle(fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) {
     fixture.detectChanges();
@@ -57,11 +67,13 @@ describe('CatDetail back to results', () => {
     fixture.nativeElement.querySelector<HTMLAnchorElement>('.cat-detail__back');
 
   beforeEach(() => {
+    responseInit = {};
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: `${CATALOG_PATH.slice(1)}/:slug`, component: CatDetail }]),
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: RESPONSE_INIT, useValue: responseInit },
       ],
     });
     http = TestBed.inject(HttpTestingController);
@@ -111,5 +123,37 @@ describe('CatDetail back to results', () => {
     expect(TestBed.inject(Location).getState()).toMatchObject(FROM_RESULTS_STATE);
     expect(backLink(fixture)).not.toBeNull();
     expect(fixture.nativeElement.querySelector('app-breadcrumb')).toBeNull();
+  });
+
+  it('shows the 404 page with its status, title, focus and noindex for a missing cat', async () => {
+    const fixture = await open(`${CATALOG_PATH}/nobody`);
+    http
+      .expectOne(({ url }) => url.endsWith('/cats/nobody'))
+      .flush(null, { status: 404, statusText: 'Not Found' });
+    await settle(fixture);
+    const meta = TestBed.inject(Meta);
+    const element = fixture.nativeElement as HTMLElement;
+    const heading = element.querySelector<HTMLElement>('app-not-found-page h1')!;
+
+    expect(heading.textContent).toBe('Aquesta pàgina no existeix');
+    expect(element.querySelectorAll('h1')).toHaveLength(1);
+    expect(document.activeElement).toBe(heading);
+    expect(TestBed.inject(Title).getTitle()).toBe(pageTitle(PAGE_LABELS.notFound));
+    expect(router.url).toBe(`${CATALOG_PATH}/nobody`);
+    expect(responseInit.status).toBe(404);
+    expect(meta.getTag("name='robots'")?.content).toBe('noindex');
+
+    fixture.destroy();
+
+    expect(meta.getTag("name='robots'")).toBeNull();
+  });
+
+  it('stays indexable when the cat exists', async () => {
+    const fixture = await open(`${CATALOG_PATH}/mia`);
+    flushCat('mia', detail('mia', 'Mia'));
+    await settle(fixture);
+
+    expect(responseInit.status).toBeUndefined();
+    expect(TestBed.inject(Meta).getTag("name='robots'")).toBeNull();
   });
 });

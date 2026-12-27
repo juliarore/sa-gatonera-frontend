@@ -96,7 +96,7 @@
       @if (breadcrumb().length > 1) {
         <app-breadcrumb class="breadcrumb" [items]="breadcrumb()" />
       }
-      <router-outlet />
+      <router-outlet (activate)="keepRobots()" (deactivate)="keepRobots()" />
     </main>
   </div>
 </div>

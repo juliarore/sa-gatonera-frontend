@@ -11,6 +11,7 @@ import { setPageSeo } from '../../../shared/seo/page-seo';
   templateUrl: './not-found.html',
   styleUrl: './not-found.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'public public__main' },
 })
 export class NotFoundPage {
   protected readonly homePath = HOME_PATH;

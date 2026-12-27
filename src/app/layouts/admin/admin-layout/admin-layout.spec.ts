@@ -1,11 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
+import { provideRouter, Router, RouterOutlet } from '@angular/router';
 import { AuthUser } from '../../../core/auth/auth.models';
 import { initials } from '../../../core/auth/auth.utils';
 import { AuthService } from '../../../core/auth/auth.service';
 import { bindAdminPageLabel } from '../admin-page-label.service';
 import { AdminLayout } from './admin-layout';
+import { adminRoutes } from '../../../admin.routes';
 import { EXAMPLE_USER, SECOND_EXAMPLE_USER } from '../../../testing/example-users.testing';
 
 describe('initials', () => {
@@ -164,5 +166,52 @@ describe('AdminLayout breadcrumb', () => {
       [SECOND_EXAMPLE_USER.name, '/admin/users/2'],
       ['Editar', null],
     ]);
+  });
+});
+
+describe('AdminLayout unknown route', () => {
+  @Component({ template: '' })
+  class Page {}
+
+  @Component({ imports: [RouterOutlet], template: '<router-outlet />' })
+  class Root {}
+
+  it('shows the 404 page inside the layout and keeps the admin out of search engines', async () => {
+    const user = signal<AuthUser>({
+      id: '1',
+      name: EXAMPLE_USER.name,
+      email: EXAMPLE_USER.email,
+      role: 'admin',
+    });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          {
+            path: 'admin',
+            component: AdminLayout,
+            children: [{ path: 'valid', component: Page }, adminRoutes.at(-1)!],
+          },
+        ]),
+        { provide: AuthService, useValue: { user: user.asReadonly() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(Root);
+    const router = TestBed.inject(Router);
+    const robots = () => TestBed.inject(Meta).getTag("name='robots'")?.content;
+    const open = async (url: string) => {
+      await router.navigateByUrl(url);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+
+    await open('/admin/does/not-exist');
+    expect(fixture.nativeElement.querySelector('.sidebar')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-not-found-page')).not.toBeNull();
+    expect(router.url).toBe('/admin/does/not-exist');
+    expect(robots()).toBe('noindex, nofollow');
+
+    await open('/admin/valid');
+    expect(fixture.nativeElement.querySelector('app-not-found-page')).toBeNull();
+    expect(robots()).toBe('noindex, nofollow');
   });
 });

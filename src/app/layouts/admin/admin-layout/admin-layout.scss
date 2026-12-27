@@ -180,6 +180,11 @@ ol {
   flex: 1;
   padding: var(--space-6) var(--space-8) var(--space-8);
   background-color: var(--color-surface-admin);
+
+  &:has(> app-not-found-page) {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 .breadcrumb {

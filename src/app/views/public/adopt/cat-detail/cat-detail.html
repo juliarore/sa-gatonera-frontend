@@ -108,11 +108,7 @@
     <app-adoption-form [catSlug]="cat.slug" />
   </div>
 } @else if (result() === 'not-found') {
-  <div class="cat-detail cat-detail--message">
-    <h1 tabindex="-1">Aquest gat ja no està disponible</h1>
-    <p>Potser ja ha trobat una llar. Descobreix els altres gats que busquen família.</p>
-    <a class="btn btn--primary" [routerLink]="catalogPath">Veure els gats en adopció</a>
-  </div>
+  <app-not-found-page />
 } @else if (result() === 'error') {
   <div class="cat-detail cat-detail--message">
     <h1 tabindex="-1">No s'ha pogut carregar el gat</h1>
