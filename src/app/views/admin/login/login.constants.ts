@@ -1,8 +1,9 @@
 import { ADMIN_LOGO_ALT } from '../../../shared/navigation/admin-menu';
+import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-text';
 export const LOGIN_TEXT = {
   title: 'Iniciar sessió',
   backToPublic: 'Tornar a la web pública',
-  email: 'Correu electrònic',
+  email: EMAIL_LABEL,
   password: 'Contrasenya',
   submit: 'Iniciar sessió',
   sending: 'Iniciant la sessió...',
@@ -12,7 +13,7 @@ export const LOGIN_TEXT = {
 
 export const LOGIN_SERVER_ERRORS = {
   credentials: 'El correu electrònic o la contrasenya no són correctes.',
-  tooMany: "Has fet massa intents. Torna-ho a provar d'aquí a uns minuts.",
+  tooMany: FORM_ERRORS.tooManyAttempts,
   failed: "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
 } as const;
 
@@ -22,7 +23,7 @@ export const LOGIN_FORM_ERRORS: Record<string, Record<string, string>> = {
   email: {
     required: 'Introdueix el correu electrònic.',
     email: 'Introdueix un correu electrònic vàlid.',
-    maxlength: 'El correu electrònic no pot tenir més de 254 caràcters.',
+    maxlength: FORM_ERRORS.emailMaxLength,
   },
-  password: { required: 'Introdueix la contrasenya.' },
+  password: { required: FORM_ERRORS.passwordRequired },
 };

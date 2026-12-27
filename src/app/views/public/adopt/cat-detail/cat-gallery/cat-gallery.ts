@@ -17,12 +17,12 @@ import {
   CAT_PHOTO_IMAGE_SIZES,
   CAT_THUMB_IMAGE_SIZES,
 } from '../../../../../shared/components/responsive-image/sizes';
+import { REDUCED_MOTION_QUERY } from '../../../../../shared/navigation/breakpoints';
 
 const PHOTO_WIDTH = 1272;
 const PHOTO_HEIGHT = 1000;
 const THUMB_WIDTH = 204;
 const THUMB_HEIGHT = 180;
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 type GalleryDirection = 'next' | 'prev';
 

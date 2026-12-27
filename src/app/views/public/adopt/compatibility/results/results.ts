@@ -34,6 +34,7 @@ import { Answers, hasScoringPreferences, toRecommendationRequest } from '../reco
 import { rotateCards, toCatalogCards, toRecommendationCards } from './result-cards';
 import { ScoreBar } from './score-bar';
 import { RETRY_LABEL } from '../../../../../shared/text/ui-text';
+import { ALL_CATS_LABEL } from '../../../../../shared/cats/cat.constants';
 
 const TAG_ROWS = 2;
 const POSITIONS = ['center', 'left', 'right'] as const;
@@ -50,6 +51,7 @@ function isScored(answers: Answers): boolean {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Results {
+  protected readonly allCatsLabel = ALL_CATS_LABEL;
   private readonly results = inject(CompatibilityResultsService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);

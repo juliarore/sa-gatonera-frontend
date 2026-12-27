@@ -18,3 +18,18 @@ export const ADMIN_PROFILE_PATH = `${ADMIN_PATH}/profile`;
 export const ADMIN_CATS_PATH = `${ADMIN_PATH}/cats`;
 export const ADMIN_ADOPTION_REQUESTS_PATH = `${ADMIN_PATH}/adoption-requests`;
 export const ADMIN_CONTACT_REQUESTS_PATH = `${ADMIN_PATH}/contact-requests`;
+
+export const PAGE_LABELS = {
+  home: 'Inici',
+  catalog: 'Gats en adopció',
+  findCompanion: 'Troba el teu company de vida',
+  adoptionProcess: "Procés d'adopció",
+  adoptionConditions: "Condicions d'adopció",
+  collaborate: 'Col·labora',
+  collaborateTitle: 'Col·labora amb nosaltres',
+  news: 'Actualitat',
+  about: 'Sobre nosaltres',
+  contact: 'Contacte',
+  legalNotice: 'Avís legal',
+  privacyPolicy: 'Política de privacitat',
+} as const;

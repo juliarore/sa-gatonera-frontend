@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COLLABORATE_OPTIONS } from '../../../../shared/collaborate/collaborate-options';
-import { COLLABORATE_PATH } from '../../../../shared/navigation/routes';
+import { COLLABORATE_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
 import { FadeIn } from '../../../../shared/motion/fade-in';
 
 @Component({
@@ -11,6 +11,7 @@ import { FadeIn } from '../../../../shared/motion/fade-in';
   styleUrl: './home-collaborate.scss',
 })
 export class HomeCollaborate {
+  protected readonly pageLabels = PAGE_LABELS;
   protected readonly options = COLLABORATE_OPTIONS;
   protected readonly path = COLLABORATE_PATH;
 }

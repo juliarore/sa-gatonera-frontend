@@ -1,6 +1,7 @@
-import { PASSWORD_LENGTH_ERROR, PERSON_NAME_MAX_LENGTH } from '../../../shared/forms/validators';
+import { PASSWORD_LENGTH_ERROR } from '../../../shared/forms/validators';
 import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
 import { ADMIN_TEXT } from '../shared/admin-text';
+import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-text';
 
 export const PROFILE_TEXT = {
   title: ADMIN_LABELS.profile,
@@ -12,15 +13,15 @@ export const PROFILE_TEXT = {
   account: {
     title: 'Dades del compte',
     name: 'Nom',
-    email: 'Correu electrònic',
+    email: EMAIL_LABEL,
     role: 'Rol',
   },
   form: {
     dataTitle: 'Dades',
     name: 'Nom',
-    submit: 'Desar els canvis',
+    submit: ADMIN_TEXT.save,
     sending: 'Desant...',
-    cancel: 'Cancel·lar',
+    cancel: ADMIN_TEXT.cancel,
     passwordChanged: "La contrasenya sí que s'ha canviat.",
   },
   password: {
@@ -33,7 +34,7 @@ export const PROFILE_TEXT = {
 
 export const PROFILE_SERVER_ERRORS = {
   badRequest: "No s'ha pogut desar perquè alguna dada no és vàlida. Revisa el formulari.",
-  tooMany: "Has fet massa intents. Torna-ho a provar d'aquí a uns minuts.",
+  tooMany: FORM_ERRORS.tooManyAttempts,
   failed: "No s'ha pogut desar. Torna-ho a provar.",
 } as const;
 
@@ -53,8 +54,8 @@ export const SERVER_ERROR_CODES: Record<string, PasswordFieldServerError> = {
 
 export const NAME_FORM_ERRORS: Record<string, Record<string, string>> = {
   name: {
-    required: 'Introdueix el teu nom.',
-    maxlength: `El nom no pot tenir més de ${PERSON_NAME_MAX_LENGTH} caràcters.`,
+    required: FORM_ERRORS.nameRequired,
+    maxlength: FORM_ERRORS.nameMaxLength,
   },
 };
 

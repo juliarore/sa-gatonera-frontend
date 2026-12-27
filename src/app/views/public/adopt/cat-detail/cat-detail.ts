@@ -38,6 +38,7 @@ import {
   CATALOG_PATH,
   FIND_COMPANION_RESULTS_PATH,
   HOME_PATH,
+  PAGE_LABELS,
 } from '../../../../shared/navigation/routes';
 import { catOgImage } from '../../../../shared/seo/cat-og-image';
 import { catSeoDescription } from '../../../../shared/seo/cat-description';
@@ -49,7 +50,6 @@ import { RETRY_LABEL } from '../../../../shared/text/ui-text';
 
 type CatResult = PublicCatDetail | 'not-found' | 'error';
 
-const CATALOG_LABEL = 'Gats en adopció';
 const ADOPTION_COST_INFO =
   "El cost inclou les revisions veterinàries, les desparasitacions, les vacunes, els tests de leucèmia i immunodeficiència felina, el microxip i la cartilla sanitària, així com l'esterilització a partir dels 6 mesos.";
 const COST_FORMAT = new Intl.NumberFormat('es-ES', {
@@ -59,7 +59,7 @@ const COST_FORMAT = new Intl.NumberFormat('es-ES', {
 });
 
 function pageTitle(prefix: string): string {
-  return `${prefix} | ${CATALOG_LABEL} | Sa Gatonera Blanes`;
+  return `${prefix} | ${PAGE_LABELS.catalog} | Sa Gatonera Blanes`;
 }
 
 @Component({
@@ -100,8 +100,8 @@ export class CatDetail {
     return typeof result === 'object' ? result : null;
   });
   protected readonly breadcrumb = computed<BreadcrumbItem[]>(() => [
-    { label: 'Inici', link: HOME_PATH },
-    { label: CATALOG_LABEL, link: CATALOG_PATH },
+    { label: PAGE_LABELS.home, link: HOME_PATH },
+    { label: PAGE_LABELS.catalog, link: CATALOG_PATH },
     { label: this.cat()?.name ?? '' },
   ]);
   protected readonly tags = computed(() => {

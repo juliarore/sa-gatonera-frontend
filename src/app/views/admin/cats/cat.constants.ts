@@ -3,6 +3,7 @@ import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
 import { ADMIN_TEXT } from '../shared/admin-text';
 import { SortColumn, SortDirection } from '../shared/list-sort';
 import { AdminCatsSort, CatFieldError, CatStatus } from './cat.models';
+import { REQUIRED_NOTE, FORM_ERRORS } from '../../../shared/forms/form-text';
 
 export const DEFAULT_SORT: AdminCatsSort = 'entryDate';
 export const DEFAULT_SORT_DIRECTION: SortDirection = 'desc';
@@ -119,7 +120,7 @@ export const FEATURED_TEXT = {
 } as const;
 
 export const CAT_FORM_TEXT = {
-  requiredNote: 'Els camps marcats amb * són obligatoris.',
+  requiredNote: REQUIRED_NOTE,
   summary: 'Revisa els camps marcats',
   name: 'Nom',
   status: 'Estat',
@@ -130,16 +131,16 @@ export const CAT_FORM_TEXT = {
   birthDateEstimated: 'Data de naixement aproximada',
   errors: {
     required: 'Aquest camp és obligatori.',
-    nameMaxLength: 'El nom no pot tenir més de 100 caràcters.',
-    namePattern: 'El nom només pot contenir lletres, espais, guions, apòstrofs i punts.',
+    nameMaxLength: FORM_ERRORS.nameMaxLength,
+    namePattern: FORM_ERRORS.namePattern,
     invalidDate: 'Introdueix una data vàlida.',
     characteristicsRequired: 'Selecciona almenys una característica.',
   },
   pairedWith: 'Adopció conjunta amb',
   pairedNone: 'Cap',
-  save: 'Desar els canvis',
+  save: ADMIN_TEXT.save,
   saving: 'Desant...',
-  cancel: 'Cancel·lar',
+  cancel: ADMIN_TEXT.cancel,
 } as const;
 
 export const CAT_API_FIELD_ERRORS: Partial<Record<string, CatFieldError>> = {
@@ -209,7 +210,7 @@ export const IMAGE_TEXT = {
   save: 'Desar',
   confirmText: 'Segur que vols eliminar aquesta foto?',
   confirm: 'Eliminar',
-  cancel: 'Cancel·lar',
+  cancel: ADMIN_TEXT.cancel,
   errors: {
     fileType: 'Les fotos han de ser JPG, PNG o WebP.',
     fileSize: 'Cada foto pot fer com a màxim 8 MB.',

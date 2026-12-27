@@ -1,11 +1,13 @@
-import { RETRY_LABEL } from '../../../shared/text/ui-text';
+import { NEW_TAB_NOTICE, RETRY_LABEL } from '../../../shared/text/ui-text';
 
 export const ADMIN_TEXT = {
   yes: 'Sí',
   no: 'No',
   edit: 'Editar',
+  save: 'Desar els canvis',
+  cancel: 'Cancel·lar',
   retry: RETRY_LABEL,
-  newTab: (label: string) => `${label} (s'obre en una pestanya nova)`,
+  newTab: (label: string) => `${label}${NEW_TAB_NOTICE}`,
   saved: 'Canvis desats',
   closeMessage: 'Tancar el missatge',
   badRequest:

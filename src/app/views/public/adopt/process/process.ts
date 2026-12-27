@@ -4,15 +4,15 @@ import { Breadcrumb, BreadcrumbItem } from '../../../../shared/components/breadc
 import { FeaturedCats } from '../../../../shared/components/featured-cats/featured-cats';
 import { ResponsiveImage } from '../../../../shared/components/responsive-image/responsive-image';
 import { FadeIn } from '../../../../shared/motion/fade-in';
-import { HOME_PATH } from '../../../../shared/navigation/routes';
+import { HOME_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
 import { CONTACT_EMAIL } from '../../../../shared/navigation/social-links';
 import { PROCESS_IMAGES, PROCESS_LINKS } from './process.constants';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: 'Inici', link: HOME_PATH },
-  { label: "Procés d'adopció" },
+  { label: PAGE_LABELS.home, link: HOME_PATH },
+  { label: PAGE_LABELS.adoptionProcess },
 ];
 
 @Component({
@@ -23,6 +23,7 @@ const BREADCRUMB: readonly BreadcrumbItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdoptionProcessPage {
+  protected readonly pageLabels = PAGE_LABELS;
   protected readonly breadcrumb = BREADCRUMB;
   protected readonly images = PROCESS_IMAGES;
   protected readonly links = PROCESS_LINKS;

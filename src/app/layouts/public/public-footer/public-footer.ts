@@ -8,8 +8,9 @@ import {
   LEGAL_NOTICE_PATH,
   NEWS_PATH,
   PRIVACY_POLICY_PATH,
+  PAGE_LABELS,
 } from '../../../shared/navigation/routes';
-import { FOOTER_LOGO } from '../../../shared/navigation/logo';
+import { FOOTER_LOGO, LOGO_HOME_ALT } from '../../../shared/navigation/logo';
 import { NEW_TAB_NOTICE } from '../../../shared/text/ui-text';
 import { SOCIAL_LINKS } from '../../../shared/navigation/social-links';
 import { MENU_ITEMS, MenuGroupItem } from '../public-header/public-menu';
@@ -21,9 +22,9 @@ const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
     key: 'association',
     label: 'Sa Gatonera',
     links: [
-      { label: 'Sobre nosaltres', path: ABOUT_PATH },
-      { label: 'Actualitat', path: NEWS_PATH },
-      { label: 'Contacte', path: CONTACT_PATH },
+      { label: PAGE_LABELS.about, path: ABOUT_PATH },
+      { label: PAGE_LABELS.news, path: NEWS_PATH },
+      { label: PAGE_LABELS.contact, path: CONTACT_PATH },
     ],
   },
   {
@@ -31,8 +32,8 @@ const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
     key: 'legal',
     label: 'Legal',
     links: [
-      { label: 'Avís legal', path: LEGAL_NOTICE_PATH },
-      { label: 'Política de privacitat', path: PRIVACY_POLICY_PATH },
+      { label: PAGE_LABELS.legalNotice, path: LEGAL_NOTICE_PATH },
+      { label: PAGE_LABELS.privacyPolicy, path: PRIVACY_POLICY_PATH },
     ],
   },
 ];
@@ -44,6 +45,7 @@ const FOOTER_COLUMNS: readonly MenuGroupItem[] = [
   styleUrl: './public-footer.scss',
 })
 export class PublicFooter {
+  protected readonly logoAlt = LOGO_HOME_ALT;
   protected readonly logo = FOOTER_LOGO;
   protected readonly homePath = HOME_PATH;
   protected readonly topNavigation = TOP_NAVIGATION;

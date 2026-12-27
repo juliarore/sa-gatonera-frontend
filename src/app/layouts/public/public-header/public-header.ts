@@ -11,7 +11,7 @@ import { filter, map, startWith } from 'rxjs';
 import { TOP_NAVIGATION } from '../../../core/page-focus.service';
 import { MenuToggle } from '../../../shared/components/menu-toggle/menu-toggle';
 import { CompactMenu } from '../../../shared/navigation/compact-menu';
-import { HEADER_LOGO } from '../../../shared/navigation/logo';
+import { HEADER_LOGO, LOGO_HOME_ALT } from '../../../shared/navigation/logo';
 import { CATALOG_PATH, HOME_PATH } from '../../../shared/navigation/routes';
 import { MENU_ITEMS, MenuGroupItem } from './public-menu';
 
@@ -28,6 +28,7 @@ const HOVER_POINTER_QUERY = '(hover: hover)';
   },
 })
 export class PublicHeader {
+  protected readonly logoAlt = LOGO_HOME_ALT;
   private readonly router = inject(Router);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 

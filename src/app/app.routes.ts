@@ -1,7 +1,7 @@
 import { Routes, UrlMatcher } from '@angular/router';
 import { ADMIN_SECTION_ROLES } from './core/auth/auth.constants';
 import { guestGuard, ownAccountGuard, roleGuard, sessionGuard } from './core/auth/auth.guards';
-import { ADMIN_PROFILE_PATH } from './shared/navigation/routes';
+import { ADMIN_PROFILE_PATH, PAGE_LABELS } from './shared/navigation/routes';
 import { ADMIN_LABELS } from './shared/navigation/admin-menu';
 import { resultsGuard } from './views/public/adopt/compatibility/results.guard';
 const CONTACT_REQUEST_DETAIL_LABEL = 'Detall de la sol·licitud de contacte';
@@ -19,15 +19,15 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Inici | Sa Gatonera Blanes',
-        data: { title: 'Inici' },
+        title: `${PAGE_LABELS.home} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.home },
         loadComponent: () => import('./views/public/home/home').then((m) => m.Home),
       },
       { path: 'adopta', redirectTo: 'adopta/gats-adopcio', pathMatch: 'full' },
       {
         path: 'adopta/gats-adopcio',
-        title: 'Gats en adopció | Sa Gatonera Blanes',
-        data: { title: 'Gats en adopció' },
+        title: `${PAGE_LABELS.catalog} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.catalog },
         loadComponent: () => import('./views/public/adopt/catalog/catalog').then((m) => m.Catalog),
       },
       {
@@ -37,8 +37,8 @@ export const routes: Routes = [
       },
       {
         path: 'adopta/troba-el-teu-company',
-        title: 'Troba el teu company de vida | Sa Gatonera Blanes',
-        data: { title: 'Troba el teu company de vida' },
+        title: `${PAGE_LABELS.findCompanion} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.findCompanion },
         loadComponent: () =>
           import('./views/public/adopt/compatibility/questionnaire/questionnaire').then(
             (m) => m.Questionnaire,
@@ -53,15 +53,15 @@ export const routes: Routes = [
       },
       {
         path: 'adopta/proces-adopcio',
-        title: "Procés d'adopció | Sa Gatonera Blanes",
-        data: { title: "Procés d'adopció" },
+        title: `${PAGE_LABELS.adoptionProcess} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.adoptionProcess },
         loadComponent: () =>
           import('./views/public/adopt/process/process').then((m) => m.AdoptionProcessPage),
       },
       {
         path: 'adopta/condicions-adopcio',
-        title: "Condicions d'adopció | Sa Gatonera Blanes",
-        data: { title: "Condicions d'adopció" },
+        title: `${PAGE_LABELS.adoptionConditions} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.adoptionConditions },
         loadComponent: () =>
           import('./views/public/adopt/conditions/conditions').then(
             (m) => m.AdoptionConditionsPage,
@@ -69,38 +69,38 @@ export const routes: Routes = [
       },
       {
         path: 'colabora',
-        title: 'Col·labora amb nosaltres | Sa Gatonera Blanes',
-        data: { title: 'Col·labora amb nosaltres' },
+        title: `${PAGE_LABELS.collaborateTitle} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.collaborateTitle },
         loadComponent: () =>
           import('./views/public/collaborate/collaborate').then((m) => m.CollaboratePage),
       },
       {
         path: 'actualitat',
-        title: 'Actualitat | Sa Gatonera Blanes',
-        data: { title: 'Actualitat' },
+        title: `${PAGE_LABELS.news} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.news },
         loadComponent: () => import('./views/public/news/news').then((m) => m.NewsPage),
       },
       {
         path: 'sobre-nosaltres',
-        title: 'Sobre nosaltres | Sa Gatonera Blanes',
-        data: { title: 'Sobre nosaltres' },
+        title: `${PAGE_LABELS.about} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.about },
         loadComponent: () => import('./views/public/about/about').then((m) => m.AboutPage),
       },
       {
         path: 'contacte',
-        title: 'Contacte | Sa Gatonera Blanes',
-        data: { title: 'Contacte' },
+        title: `${PAGE_LABELS.contact} | Sa Gatonera Blanes`,
+        data: { title: PAGE_LABELS.contact },
         loadComponent: () => import('./views/public/contact/contact').then((m) => m.ContactPage),
       },
       {
         path: 'avis-legal',
-        title: 'Avís legal | Sa Gatonera Blanes',
+        title: `${PAGE_LABELS.legalNotice} | Sa Gatonera Blanes`,
         loadComponent: () =>
           import('./views/public/legal-notice/legal-notice').then((m) => m.LegalNotice),
       },
       {
         path: 'politica-privacitat',
-        title: 'Política de privacitat | Sa Gatonera Blanes',
+        title: `${PAGE_LABELS.privacyPolicy} | Sa Gatonera Blanes`,
         loadComponent: () =>
           import('./views/public/privacy-policy/privacy-policy').then((m) => m.PrivacyPolicy),
       },

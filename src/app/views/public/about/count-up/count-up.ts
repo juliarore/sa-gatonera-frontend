@@ -10,9 +10,9 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { REDUCED_MOTION_QUERY } from '../../../../shared/navigation/breakpoints';
 
 const DURATION = 1200;
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const GROUPED_FORMAT = new Intl.NumberFormat('ca', { useGrouping: true });
 const PLAIN_FORMAT = new Intl.NumberFormat('ca', { useGrouping: false });
 

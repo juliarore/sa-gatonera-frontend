@@ -9,8 +9,7 @@
         <div class="featured__text">
           <h2 class="featured__title" id="featured-title">Gats que busquen una llar</h2>
           <p>
-            Descobreix els gats que busquen una família. Cadascun té la seva història i tots
-            mereixen l'oportunitat de trobar una llar on sentir-se estimats.
+            {{ intro }}
           </p>
         </div>
 
@@ -34,7 +33,7 @@
           }
         </ul>
 
-        <a class="btn btn--primary" [routerLink]="catalogPath">Veure tots els gats en adopció</a>
+        <a class="btn btn--primary" [routerLink]="catalogPath">{{ allCatsLabel }}</a>
       </section>
     } @else {
       <div class="featured__content" aria-hidden="true">

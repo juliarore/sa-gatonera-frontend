@@ -14,6 +14,7 @@ import { toCatCardImage } from '../../cats/cat-card-image';
 import { PublicCat, PublicCatsService } from '../../cats/public-cats.service';
 import { CATALOG_PATH } from '../../navigation/routes';
 import { FadeIn } from '../../motion/fade-in';
+import { CATALOG_INTRO, ALL_CATS_LABEL } from '../../cats/cat.constants';
 
 type LoadState = 'loading' | 'ready' | 'hidden';
 
@@ -24,6 +25,8 @@ type LoadState = 'loading' | 'ready' | 'hidden';
   styleUrl: './featured-cats.scss',
 })
 export class FeaturedCats {
+  protected readonly allCatsLabel = ALL_CATS_LABEL;
+  protected readonly intro = CATALOG_INTRO;
   readonly divider = input(false, { transform: booleanAttribute });
   readonly fadeIn = input(false, { transform: booleanAttribute });
 

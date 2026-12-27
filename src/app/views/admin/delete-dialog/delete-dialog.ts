@@ -12,11 +12,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
+import { ADMIN_TEXT } from '../shared/admin-text';
 
 export const DELETE_DIALOG_TEXT = {
   confirm: 'Eliminar',
   deleting: 'Eliminant...',
-  cancel: 'Cancel·lar',
+  cancel: ADMIN_TEXT.cancel,
 } as const;
 
 @Component({

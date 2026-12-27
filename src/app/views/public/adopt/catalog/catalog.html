@@ -11,10 +11,9 @@
   />
   <div class="catalog__intro hero-intro">
     <app-breadcrumb [items]="breadcrumb" />
-    <h1>Gats en adopció</h1>
+    <h1>{{ pageLabels.catalog }}</h1>
     <p>
-      Descobreix els gats que busquen una família. Cadascun té la seva història i tots mereixen
-      l'oportunitat de trobar una llar on sentir-se estimats.
+      {{ intro }}
     </p>
   </div>
 </section>
@@ -54,7 +53,9 @@
         @if (state() !== 'error') {
           <span class="catalog__separator" aria-hidden="true">·</span>
         }
-        <button type="button" class="link-button" (click)="clearFilters()">Netejar filtres</button>
+        <button type="button" class="link-button" (click)="clearFilters()">
+          {{ clearFiltersLabel }}
+        </button>
       </span>
 
       <app-dropdown
@@ -110,7 +111,9 @@
   } @else if (hasFilters()) {
     <div class="state" role="status">
       <p>No s'ha trobat cap gat amb aquests filtres.</p>
-      <button type="button" class="link-button" (click)="clearFilters()">Netejar filtres</button>
+      <button type="button" class="link-button" (click)="clearFilters()">
+        {{ clearFiltersLabel }}
+      </button>
     </div>
   } @else {
     <p class="catalog__message">Ara mateix no hi ha gats en adopció.</p>

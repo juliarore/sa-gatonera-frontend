@@ -13,7 +13,7 @@
       Cap gat coincideix amb les teves preferències, però molts altres esperen una família.
       Descobreix tots els gats que estan en adopció.
     </p>
-    <a class="btn btn--primary" [routerLink]="catalogPath">Veure tots els gats en adopció</a>
+    <a class="btn btn--primary" [routerLink]="catalogPath">{{ allCatsLabel }}</a>
     <ng-container *ngTemplateOutlet="repeatLink" />
   } @else {
     @if (noMatch()) {
@@ -101,7 +101,7 @@
       }
     </div>
 
-    <a class="btn btn--primary" [routerLink]="catalogPath">Veure tots els gats en adopció</a>
+    <a class="btn btn--primary" [routerLink]="catalogPath">{{ allCatsLabel }}</a>
     <ng-container *ngTemplateOutlet="repeatLink" />
   }
   <app-announcer [message]="announcement()" />

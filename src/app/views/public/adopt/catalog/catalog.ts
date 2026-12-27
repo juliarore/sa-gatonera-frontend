@@ -46,10 +46,11 @@ import {
 } from '../../../../shared/cats/public-cats.service';
 import { BELOW_TABLET_QUERY } from '../../../../shared/navigation/breakpoints';
 import { focusHeading } from '../../../../shared/navigation/focus-heading';
-import { CATALOG_PATH, HOME_PATH } from '../../../../shared/navigation/routes';
+import { CATALOG_PATH, HOME_PATH, PAGE_LABELS } from '../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../shared/seo/page-seo';
-import { RETRY_LABEL } from '../../../../shared/text/ui-text';
+import { RETRY_LABEL, CLEAR_FILTERS_LABEL } from '../../../../shared/text/ui-text';
+import { CATALOG_INTRO } from '../../../../shared/cats/cat.constants';
 
 interface CatalogQuery {
   page: number;
@@ -63,8 +64,8 @@ const PAGE_SIZES = { phone: 6, default: 12 } as const;
 const EAGER_IMAGES = 3;
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: 'Inici', link: HOME_PATH },
-  { label: 'Gats en adopció' },
+  { label: PAGE_LABELS.home, link: HOME_PATH },
+  { label: PAGE_LABELS.catalog },
 ];
 
 const SORT_OPTIONS: readonly FilterOption<CatsSort>[] = [
@@ -104,6 +105,9 @@ function toSort(value: string | null): CatsSort {
   styleUrl: './catalog.scss',
 })
 export class Catalog {
+  protected readonly clearFiltersLabel = CLEAR_FILTERS_LABEL;
+  protected readonly intro = CATALOG_INTRO;
+  protected readonly pageLabels = PAGE_LABELS;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publicCats = inject(PublicCatsService);

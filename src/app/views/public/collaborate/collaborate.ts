@@ -5,15 +5,20 @@ import { filter } from 'rxjs';
 import { Breadcrumb, BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../shared/components/responsive-image/responsive-image';
 import { COLLABORATE_LABELS } from '../../../shared/collaborate/collaborate-options';
-import { CONTACT_FORM_ANCHOR, CONTACT_PATH, HOME_PATH } from '../../../shared/navigation/routes';
+import {
+  CONTACT_FORM_ANCHOR,
+  CONTACT_PATH,
+  HOME_PATH,
+  PAGE_LABELS,
+} from '../../../shared/navigation/routes';
 import { FadeIn } from '../../../shared/motion/fade-in';
 import { COLLABORATE_CONTACT_PARAMS, COLLABORATE_IMAGES } from './collaborate.constants';
 import { PAGE_SEO } from '../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../shared/seo/page-seo';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: 'Inici', link: HOME_PATH },
-  { label: 'Col·labora' },
+  { label: PAGE_LABELS.home, link: HOME_PATH },
+  { label: PAGE_LABELS.collaborate },
 ];
 
 @Component({
@@ -24,6 +29,7 @@ const BREADCRUMB: readonly BreadcrumbItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CollaboratePage {
+  protected readonly pageLabels = PAGE_LABELS;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly breadcrumb = BREADCRUMB;

@@ -9,6 +9,7 @@ import {
   FIND_COMPANION_PATH,
   HOME_PATH,
   NEWS_PATH,
+  PAGE_LABELS,
 } from '../../../shared/navigation/routes';
 
 interface MenuLink {
@@ -31,29 +32,29 @@ export interface MenuGroupItem {
 type MenuItem = MenuSingleItem | MenuGroupItem;
 
 export const MENU_ITEMS: readonly MenuItem[] = [
-  { kind: 'link', label: 'Inici', path: HOME_PATH },
+  { kind: 'link', label: PAGE_LABELS.home, path: HOME_PATH },
   {
     kind: 'group',
     key: 'adopt',
     label: 'Adopta',
     links: [
-      { label: 'Gats en adopció', path: CATALOG_PATH },
-      { label: 'Troba el teu company de vida', path: FIND_COMPANION_PATH },
-      { label: "Procés d'adopció", path: ADOPTION_PROCESS_PATH },
-      { label: "Condicions d'adopció", path: ADOPTION_CONDITIONS_PATH },
+      { label: PAGE_LABELS.catalog, path: CATALOG_PATH },
+      { label: PAGE_LABELS.findCompanion, path: FIND_COMPANION_PATH },
+      { label: PAGE_LABELS.adoptionProcess, path: ADOPTION_PROCESS_PATH },
+      { label: PAGE_LABELS.adoptionConditions, path: ADOPTION_CONDITIONS_PATH },
     ],
   },
   {
     kind: 'group',
     key: 'collaborate',
-    label: 'Col·labora',
+    label: PAGE_LABELS.collaborate,
     links: [
       { label: COLLABORATE_LABELS.donate, path: COLLABORATE_PATH },
       { label: COLLABORATE_LABELS.volunteer, path: COLLABORATE_PATH, fragment: 'voluntariat' },
       { label: COLLABORATE_LABELS.member, path: COLLABORATE_PATH, fragment: 'socis' },
     ],
   },
-  { kind: 'link', label: 'Actualitat', path: NEWS_PATH },
-  { kind: 'link', label: 'Sobre nosaltres', path: ABOUT_PATH },
-  { kind: 'link', label: 'Contacte', path: CONTACT_PATH },
+  { kind: 'link', label: PAGE_LABELS.news, path: NEWS_PATH },
+  { kind: 'link', label: PAGE_LABELS.about, path: ABOUT_PATH },
+  { kind: 'link', label: PAGE_LABELS.contact, path: CONTACT_PATH },
 ];

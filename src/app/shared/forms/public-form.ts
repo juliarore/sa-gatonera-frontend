@@ -2,14 +2,15 @@ import { afterNextRender, Injector, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { NEW_TAB_NOTICE } from '../text/ui-text';
+import { REQUIRED_NOTE, EMAIL_LABEL, FORM_ERRORS } from './form-text';
 
 export type FieldErrorMessages = Record<string, Record<string, string>>;
 
 export const PUBLIC_FORM_TEXT = {
-  requiredNote: 'Els camps marcats amb * són obligatoris.',
+  requiredNote: REQUIRED_NOTE,
   firstName: 'Nom',
   lastName: 'Cognoms',
-  email: 'Correu electrònic',
+  email: EMAIL_LABEL,
   message: 'Missatge',
   sending: 'Enviant...',
   retry: 'Tornar a enviar',
@@ -23,9 +24,9 @@ export const PRIVACY_CONSENT_TEXT = {
 
 export const PERSON_FIELD_ERRORS = {
   firstName: {
-    required: 'Introdueix el teu nom.',
-    personName: 'El nom només pot contenir lletres, espais, guions, apòstrofs i punts.',
-    maxlength: 'El nom no pot tenir més de 100 caràcters.',
+    required: FORM_ERRORS.nameRequired,
+    personName: FORM_ERRORS.namePattern,
+    maxlength: FORM_ERRORS.nameMaxLength,
   },
   lastName: {
     required: 'Introdueix els teus cognoms.',
@@ -34,8 +35,8 @@ export const PERSON_FIELD_ERRORS = {
   },
   email: {
     required: 'Introdueix el teu correu electrònic.',
-    email: 'Introdueix un correu electrònic vàlid (p. ex. nom@exemple.com).',
-    maxlength: 'El correu electrònic no pot tenir més de 254 caràcters.',
+    email: FORM_ERRORS.emailInvalid,
+    maxlength: FORM_ERRORS.emailMaxLength,
   },
 } as const;
 

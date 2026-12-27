@@ -53,3 +53,7 @@ export const COMPATIBILITY_TAG_LABELS = {
   compatibleWithDogs: 'Compatible amb gossos',
   compatibleWithChildren: 'Compatible amb infants',
 } as const;
+
+export const CATALOG_INTRO =
+  "Descobreix els gats que busquen una família. Cadascun té la seva història i tots mereixen l'oportunitat de trobar una llar on sentir-se estimats.";
+export const ALL_CATS_LABEL = 'Veure tots els gats en adopció';

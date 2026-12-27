@@ -1,12 +1,9 @@
 import { ADMIN_LABELS } from '../../../shared/navigation/admin-menu';
-import {
-  EMAIL_MAX_LENGTH,
-  PASSWORD_LENGTH_ERROR,
-  PERSON_NAME_MAX_LENGTH,
-} from '../../../shared/forms/validators';
+import { EMAIL_MAX_LENGTH, PASSWORD_LENGTH_ERROR } from '../../../shared/forms/validators';
 import { UserAction } from './user.models';
 import { ofName } from '../../../shared/text/of-name';
 import { ADMIN_TEXT } from '../shared/admin-text';
+import { EMAIL_LABEL, FORM_ERRORS } from '../../../shared/forms/form-text';
 
 export const USER_SERVER_ERRORS: Record<string, { message: string; field?: 'email' }> = {
   EMAIL_TAKEN: { message: 'Ja hi ha un usuari amb aquest correu.', field: 'email' },
@@ -31,7 +28,7 @@ export function userStatus(isActive: boolean): { label: string; modifier: string
 
 export const USER_FIELD_LABELS = {
   name: 'Nom',
-  email: 'Correu electrònic',
+  email: EMAIL_LABEL,
   role: 'Rol',
   status: 'Estat',
   lastLogin: 'Últim accés',
@@ -81,9 +78,9 @@ export const USER_FORM_TEXT = {
   passwordFailed: "No s'ha pogut canviar la contrasenya. Torna-ho a provar.",
   dataSaved: "Les dades sí que s'han desat.",
   rolePlaceholder: 'Tria un rol',
-  submit: 'Desar els canvis',
+  submit: ADMIN_TEXT.save,
   sending: 'Desant...',
-  cancel: 'Cancel·lar',
+  cancel: ADMIN_TEXT.cancel,
 } as const;
 
 export const USER_ACTIONS_TEXT = {
@@ -114,16 +111,16 @@ export const USER_ACTION_LABELS: Record<UserAction, (name: string) => string> = 
 export const USER_FORM_ERRORS: Record<string, Record<string, string>> = {
   name: {
     required: 'Introdueix el nom.',
-    maxlength: `El nom no pot tenir més de ${PERSON_NAME_MAX_LENGTH} caràcters.`,
+    maxlength: FORM_ERRORS.nameMaxLength,
   },
   email: {
     required: 'Introdueix el correu.',
-    email: 'Introdueix un correu electrònic vàlid (p. ex. nom@exemple.com).',
+    email: FORM_ERRORS.emailInvalid,
     maxlength: `El correu no pot tenir més de ${EMAIL_MAX_LENGTH} caràcters.`,
   },
   role: { required: 'Tria un rol.' },
   password: {
-    required: 'Introdueix la contrasenya.',
+    required: FORM_ERRORS.passwordRequired,
     minlength: PASSWORD_LENGTH_ERROR,
     maxlength: PASSWORD_LENGTH_ERROR,
   },

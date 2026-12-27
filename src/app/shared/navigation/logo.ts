@@ -17,3 +17,4 @@ export const HEADER_LOGO = {
   sizes: `${ULTRAWIDE_QUERY} 192px, ${BELOW_NAV_QUERY} 132px, 168px`,
 };
 export const FOOTER_LOGO = { ...LOGO, sizes: `${BELOW_NAV_QUERY} 168px, 192px` };
+export const LOGO_HOME_ALT = 'Sa Gatonera Blanes, inici';

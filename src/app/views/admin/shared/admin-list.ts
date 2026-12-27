@@ -1,6 +1,7 @@
 import { Signal } from '@angular/core';
 import { debounceTime, filter, map, OperatorFunction, pipe } from 'rxjs';
 import { SEARCH_DELAY_MS } from '../../../shared/forms/search';
+import { CLEAR_FILTERS_LABEL } from '../../../shared/text/ui-text';
 
 export const PAGE_SIZE = 10;
 
@@ -23,7 +24,7 @@ const RECORD_NOUN: CountNoun = { one: 'registre', other: 'registres' };
 
 export const ADMIN_LIST_TEXT = {
   filtersTitle: 'Cerca i filtres',
-  clearFilters: 'Netejar filtres',
+  clearFilters: CLEAR_FILTERS_LABEL,
   allStatuses: 'Tots els estats',
   actions: 'Accions',
   records: (total: number) => `${total} ${counted(total, RECORD_NOUN)}`,

@@ -16,7 +16,11 @@ import { PublicCatsService } from '../../../../../shared/cats/public-cats.servic
 import { Breadcrumb, BreadcrumbItem } from '../../../../../shared/components/breadcrumb/breadcrumb';
 import { ResponsiveImage } from '../../../../../shared/components/responsive-image/responsive-image';
 import { focusHeading } from '../../../../../shared/navigation/focus-heading';
-import { FIND_COMPANION_RESULTS_PATH, HOME_PATH } from '../../../../../shared/navigation/routes';
+import {
+  FIND_COMPANION_RESULTS_PATH,
+  HOME_PATH,
+  PAGE_LABELS,
+} from '../../../../../shared/navigation/routes';
 import { PAGE_SEO } from '../../../../../shared/seo/page-seo.constants';
 import { setPageSeo } from '../../../../../shared/seo/page-seo';
 import { CompatibilityResultsService } from '../compatibility-results.service';
@@ -25,8 +29,8 @@ import { Option, QUESTIONS } from './questions';
 import { RETRY_LABEL } from '../../../../../shared/text/ui-text';
 
 const BREADCRUMB: readonly BreadcrumbItem[] = [
-  { label: 'Inici', link: HOME_PATH },
-  { label: 'Troba el teu company de vida' },
+  { label: PAGE_LABELS.home, link: HOME_PATH },
+  { label: PAGE_LABELS.findCompanion },
 ];
 
 @Component({
@@ -37,6 +41,7 @@ const BREADCRUMB: readonly BreadcrumbItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Questionnaire {
+  protected readonly pageLabels = PAGE_LABELS;
   private readonly catsService = inject(PublicCatsService);
   private readonly results = inject(CompatibilityResultsService);
   private readonly router = inject(Router);

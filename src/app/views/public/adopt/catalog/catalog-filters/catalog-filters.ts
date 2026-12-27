@@ -33,6 +33,7 @@ import {
 } from '../../../../../shared/cats/public-cats.service';
 import { SEARCH_DELAY_MS } from '../../../../../shared/forms/search';
 import { countSelected, DEFAULT_SORT, EMPTY_FILTERS } from './filter-params';
+import { CLEAR_FILTERS_LABEL } from '../../../../../shared/text/ui-text';
 
 const URGENT_FILTER_LABEL = 'Adopció urgent';
 const ALL_GENDERS_LABEL = 'Tots';
@@ -54,6 +55,7 @@ function toOptions<T extends string>(labels: Record<T, string>) {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatalogFilters {
+  protected readonly clearFiltersLabel = CLEAR_FILTERS_LABEL;
   private readonly document = inject(DOCUMENT);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly openButton = viewChild.required<ElementRef<HTMLButtonElement>>('openButton');

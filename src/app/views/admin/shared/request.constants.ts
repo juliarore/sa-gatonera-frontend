@@ -1,5 +1,7 @@
 import { DELETE_DIALOG_TEXT } from '../delete-dialog/delete-dialog';
 import { SortDirection } from './list-sort';
+import { ADMIN_TEXT } from './admin-text';
+import { EMAIL_LABEL } from '../../../shared/forms/form-text';
 
 const CHRONOLOGICAL_REQUESTS: Record<SortDirection, string> = {
   asc: 'més antigues primer',
@@ -62,7 +64,7 @@ export const REQUEST_DETAIL_TEXT = {
   person: {
     firstName: 'Nom',
     lastName: 'Cognoms',
-    email: 'Correu electrònic',
+    email: EMAIL_LABEL,
     privacy: 'Política de privacitat',
     privacyAccepted: (date: string) => `Acceptada el ${date}`,
   },
@@ -72,7 +74,7 @@ export const REQUEST_DETAIL_TEXT = {
     notes: 'Notes internes',
     noNotes: 'Sense notes',
     notesTooLong: 'Les notes internes no poden tenir més de 5.000 caràcters.',
-    save: 'Desar els canvis',
+    save: ADMIN_TEXT.save,
   },
   message: { title: 'Missatge' },
   pageTitle: requestPageTitle,
