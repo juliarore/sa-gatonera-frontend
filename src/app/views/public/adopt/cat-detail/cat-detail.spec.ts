@@ -166,6 +166,17 @@ describe('CatDetail back to results', () => {
     expect(element.querySelector('h1')?.textContent).toContain('Mia');
   });
 
+  it('describes the cat without its story, however long', async () => {
+    const fixture = await open(`${CATALOG_PATH}/mia`);
+    flushCat('mia', { ...detail('mia', 'Mia'), story: 'Una història llarga. '.repeat(50) });
+    await settle(fixture);
+    const meta = TestBed.inject(Meta);
+    const description = 'Coneix la Mia, una gata en adopció a Sa Gatonera, a Blanes (1 any).';
+
+    expect(meta.getTag("name='description'")?.content).toBe(description);
+    expect(meta.getTag("property='og:description'")?.content).toBe(description);
+  });
+
   it('stays indexable when the cat exists', async () => {
     const fixture = await open(`${CATALOG_PATH}/mia`);
     flushCat('mia', detail('mia', 'Mia'));

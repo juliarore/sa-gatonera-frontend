@@ -1,43 +1,37 @@
+import { CatGender } from '../cats/cat.models';
 import { catSeoDescription } from './cat-description';
 
 describe('catSeoDescription', () => {
-  const cat = {
-    name: 'Nina',
-    gender: 'female',
-    ageLabel: '1 any',
-    story: 'Una gateta dolça.',
-  } as const;
+  const sentence = (subject: string, age: string) =>
+    `Coneix ${subject} en adopció a Sa Gatonera, a Blanes${age}.`;
 
-  it('starts with the fixed sentence and appends the story', () => {
-    expect(catSeoDescription(cat)).toBe(
-      'Coneix Nina, una gata en adopció a Sa Gatonera, a Blanes (1 any). Una gateta dolça.',
+  it.each([
+    ['Rayo', 'male', 'en Rayo, un gat'],
+    ['Dana', 'female', 'la Dana, una gata'],
+    ['Aina', 'female', "l'Aina, una gata"],
+    ['Òscar', 'male', "l'Òscar, un gat"],
+    ['Hug', 'male', "l'Hug, un gat"],
+    ['Hera', 'female', "l'Hera, una gata"],
+  ] as const)('describes %s (%s)', (name, gender, subject) => {
+    expect(catSeoDescription({ name, gender, ageLabel: '3 anys' })).toBe(
+      sentence(subject, ' (3 anys)'),
+    );
+    expect(catSeoDescription({ name, gender, ageLabel: 'aprox. 3 anys' })).toBe(
+      sentence(subject, ' (aprox. 3 anys)'),
     );
   });
 
-  it('uses the masculine noun for males', () => {
-    expect(catSeoDescription({ ...cat, gender: 'male', ageLabel: '9 anys' })).toContain(
-      ', un gat en adopció',
+  it('omits the parentheses without age', () => {
+    expect(catSeoDescription({ name: 'Rayo', gender: 'male', ageLabel: '' })).toBe(
+      sentence('en Rayo, un gat', ''),
     );
   });
 
-  it('returns only the first sentence without story', () => {
-    expect(catSeoDescription({ ...cat, story: '  ' })).toBe(
-      'Coneix Nina, una gata en adopció a Sa Gatonera, a Blanes (1 any).',
+  it('uses the masculine form without gender', () => {
+    const gender = undefined as unknown as CatGender;
+
+    expect(catSeoDescription({ name: 'Rayo', gender, ageLabel: '3 anys' })).toBe(
+      sentence('en Rayo, un gat', ' (3 anys)'),
     );
-  });
-
-  it('cuts at a word boundary within 155 characters with an ellipsis', () => {
-    const result = catSeoDescription({ ...cat, story: 'paraula '.repeat(50) });
-
-    expect(result.length).toBeLessThanOrEqual(155);
-    expect(result.endsWith('paraula…')).toBe(true);
-  });
-
-  it('does not cut a story that fits', () => {
-    const story = 'a'.repeat(155 - 65 - 1);
-    const result = catSeoDescription({ ...cat, story });
-
-    expect(result).toHaveLength(155);
-    expect(result.endsWith('…')).toBe(false);
   });
 });
