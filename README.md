@@ -15,7 +15,7 @@ Aquest repositori conté només el frontend. L'API és en un repositori independ
 
 - Node.js 24 (versió 24.15 o superior)
 - npm
-- El backend en funcionament
+- El backend en funcionament (vegeu el README de `sa-gatonera-backend`)
 
 ## Posada en marxa
 
@@ -50,3 +50,7 @@ En local pot aparèixer l'avís `Missing Netlify-specific environment variable`.
 | `npm start`     | Inicia el servidor de desenvolupament (equivalent a `ng serve`) |
 | `npm run build` | Compila l'aplicació (equivalent a `ng build`)                   |
 | `npm test`      | Executa els tests (equivalent a `ng test`)                      |
+
+## Desplegament
+
+Desplegat a Netlify amb la configuració de `netlify.toml`, que també redirigeix `/api` i `/uploads` al backend.
